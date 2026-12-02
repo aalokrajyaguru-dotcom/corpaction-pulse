@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorpAction Pulse | BSE &amp; NSE Special Situations Tracker — Created by Aalok Rajyaguru</title>
+  <meta name="description" content="Daily 4:30 PM IST BSE, NSE & SEBI corporate actions tracker for demergers, buybacks, OFS, acquisitions, and delistings with line-by-line disclosures and plain-English playbooks. Created by Aalok Rajyaguru." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.15);
+      --badge-bg: rgba(99, 102, 241, 0.18);
+      --badge-text: #a5b4fc;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-text: #fcd34d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    input[type="search"] { cursor: text; min-width: 210px; }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
+    .banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .countdown {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      white-space: nowrap;
+    }
+    .company { font-size: 1.08rem; font-weight: 700; margin-top: 8px; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .summary { font-size: 0.9rem; color: var(--text); }
+    .dates-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .dates-row span { color: var(--muted); display: block; font-size: 0.72rem; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 1120px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 820px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    .pane {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pane h3 { font-size: 0.95rem; margin-bottom: 10px; }
+    .clause-item {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .clause-item.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .playbook-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .playbook-box h4 { margin-bottom: 6px; font-size: 0.95rem; }
+    footer {
+      max-width: 1240px;
+      margin: 36px auto 28px;
+      padding: 18px 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>CorpAction Pulse — Created by Aalok Rajyaguru</h1>
+        <p>BSE, NSE &amp; SEBI Special Situations Tracker • Daily 4:30 PM IST &amp; Weekend Digest</p>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search company, ticker, or deal..." />
+        <button id="modeToggle" type="button">Mode: Weekday 4:30 PM</button>
+        <button id="themeToggle" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <div id="modeBannerText">
+        <strong>Weekday 4:30 PM IST Feed:</strong> Showing all active corporate actions whose Record Date / bidding window has not yet passed (BSE, NSE &amp; SEBI filings).
+      </div>
+      <div id="dealCountText"></div>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="grid" id="dealsGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="deepDiveModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p class="meta" id="modalMeta"></p>
+        </div>
+        <button id="closeModal" type="button">Close (Esc)</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="pane">
+          <h3>Left: Original BSE / NSE / SEBI Disclosure Clauses</h3>
+          <div id="leftClauses"></div>
+        </div>
+        <div class="pane">
+          <h3>Right: Line-by-Line Plain-English Explanation</h3>
+          <div id="rightClauses"></div>
+        </div>
+      </div>
+
+      <div class="playbook-box">
+        <h4>Course of Action &amp; Investor Math</h4>
+        <p id="modalPlaybook"></p>
+      </div>
+
+      <div class="playbook-box">
+        <h4>Critical Deal Watchlist, Hidden Rules &amp; SEBI Disclosures</h4>
+        <p id="modalWatchlist"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>CorpAction Pulse</strong> — Created by Aalok Rajyaguru</div>
+    <div>For educational &amp; research purposes only. Verify official BSE, NSE &amp; SEBI filings before acting.</div>
+  </footer>
+
+  <script>
+    const DEALS = [
+      {
+        id: "hal-ofs",
+        company: "Hindustan Aeronautics Ltd (HAL)",
+        ticker: "NSE: HAL | BSE: 541154",
+        category: "OFS",
+        announcedToday: true,
+        announcedDate: "2026-12-02",
+        recordDate: "2026-12-10",
+        daysLeft: 8,
+        summary: "Offer for Sale (OFS) of promoter equity stake with a dedicated Retail quota, floor price disclosure, and T+1 settlement rules.",
+        playbook: "In an OFS, check the floor price and retail discount (if offered). Retail orders up to ₹2,00,000 get priority allocation in the 10% reserved retail pool on T+1. Compare the discounted floor price against live market price before bidding.",
+        watchlist: "Bidding above ₹2,00,000 shifts your order out of the retail category into non-retail allocation. Unallotted margin is released per exchange clearing timelines; short-term capital gains rules apply on subsequent sale.",
+        clauses: [
+          {
+            original: "Clause 1 — Seller & Offer Size: Promoter proposes to sell up to 1.50% of paid-up equity capital via Stock Exchange Offer for Sale mechanism under SEBI OFS circulars.",
+            plain: "The promoter is selling up to 1.50% of shares directly on the exchange platform rather than through a traditional secondary offering."
+          },
+          {
+            original: "Clause 2 — Bidding Window (T & T+1): Non-retail bids open on Day T; Retail investors place bids on Day T+1 during market hours with 100% upfront margin.",
+            plain: "Retail investors bid on T+1 and must have full cash/margin available upfront when placing the order."
+          },
+          {
+            original: "Clause 3 — Retail Reservation & Price Cap: Minimum 10% of offer size reserved for retail investors; single retail bid value cannot exceed ₹2,00,000.",
+            plain: "At least 10% of the shares on offer are set aside for retail investors, provided your total bid amount stays at or below ₹2 lakh."
+          }
+        ]
+      },
+      {
+        id: "demerger-infra",
+        company: "Bharat Heavy & Grid Systems Ltd",
+        ticker: "NSE: BHGRID | BSE: 500103",
+        category: "Demergers",
+        announcedToday: true,
+        announcedDate: "2026-12-02",
+        recordDate: "2026-12-14",
+        daysLeft: 12,
+        summary: "Vertical demerger of the Grid Transmission & Smart Metering undertaking into a separately listed entity on BSE and NSE.",
+        playbook: "Holders on or before the ex-date/record date become eligible to receive shares of the demerged entity in the approved swap ratio once listing formalities complete. Track cost-of-acquisition split ratios notified under Income Tax rules.",
+        watchlist: "Between the ex-date and listing of the demerged company, the parent stock price adjusts for the carved-out business. Fractional entitlements, if any, are consolidated and paid out in cash.",
+        clauses: [
+          {
+            original: "Clause 1 — Demerged Undertaking: Transfer and vesting of Grid Transmission & Smart Metering Division as a going concern into Resulting Co.",
+            plain: "The grid and smart-metering division is being carved out into a separate company with its own assets, liabilities, and employees."
+          },
+          {
+            original: "Clause 2 — Share Entitlement Ratio: 1 equity share of Resulting Co (face value ₹2) for every 3 equity shares held in Demerged Co as on Record Date.",
+            plain: "For every 3 shares you hold on the Record Date, you will get 1 share of the newly separated company."
+          }
+        ]
+      },
+      {
+        id: "buyback-tech",
+        company: "Kaveri Digital Solutions Ltd",
+        ticker: "NSE: KAVERIDIG | BSE: 532819",
+        category: "Buybacks",
+        announcedToday: false,
+        announcedDate: "2026-11-26",
+        recordDate: "2026-12-08",
+        daysLeft: 6,
+        summary: "Tender-offer share buyback at a fixed premium price with 15% statutory reservation for small/retail shareholders.",
+        playbook: "Small shareholders (holding shares worth up to ₹2,00,000 on the record date) qualify for the 15% reserved category. Acceptance ratio depends on total shares tendered by retail holders versus the reserved quota.",
+        watchlist: "Buying shares after the ex-date will not qualify for the record date. Check tender window dates, broker tender charges, and current tax treatment on buyback proceeds.",
+        clauses: [
+          {
+            original: "Clause 1 — Tender Price & Size: Company proposes buyback of equity shares via tender offer route at ₹850 per share in cash.",
+            plain: "The company is offering to buy back shares at ₹850 each directly through the exchange tender window."
+          },
+          {
+            original: "Clause 2 — Reserved Category: 15% of the number of shares proposed to be bought back shall be reserved for small shareholders.",
+            plain: "15% of the buyback pool is ring-fenced for retail/small investors holding up to ₹2 lakh worth of shares on the record date."
+          }
+        ]
+      },
+      {
+        id: "acq-pharma",
+        company: "Narmada Biologics Ltd",
+        ticker: "NSE: NARMADABIO | BSE: 540211",
+        category: "Acquisitions & Mergers",
+        announcedToday: false,
+        announcedDate: "2026-11-24",
+        recordDate: "2026-12-18",
+        daysLeft: 16,
+        summary: "Strategic acquisition of specialty injectables manufacturing unit and open-offer / disclosure filings under SEBI SAST.",
+        playbook: "Review deal valuation, debt assumption, regulatory/CCI/stock-exchange approvals, and expected EPS accretion or dilution before forming a view.",
+        watchlist: "Acquisitions can face approval delays or condition changes; always read the full exchange filing for conditions precedent and termination clauses.",
+        clauses: [
+          {
+            original: "Clause 1 — Transaction Scope: Acquisition of 100% stake in target formulations unit pursuant to Business Transfer / Share Purchase Agreement.",
+            plain: "The company is acquiring full ownership of the target unit under a formal agreement."
+          }
+        ]
+      },
+      {
+        id: "delist-ind",
+        company: "Saurashtra Precision Components Ltd",
+        ticker: "NSE: SAUPREC | BSE: 513405",
+        category: "Delisting",
+        announcedToday: false,
+        announcedDate: "2026-11-20",
+        recordDate: "2026-12-11",
+        daysLeft: 9,
+        summary: "Voluntary delisting proposal and board/exchange scrutiny under SEBI (Delisting of Equity Shares) Regulations.",
+        playbook: "Understand whether the delisting is fixed-price or reverse-book-building based, and evaluate floor/indicative pricing against liquidity and exit options.",
+        watchlist: "If a company delists and you do not tender or exit in time, shares become unlisted and much harder to sell.",
+        clauses: [
+          {
+            original: "Clause 1 — Voluntary Delisting Notice: Proposal submitted to seek voluntary delisting of equity shares from recognized stock exchanges.",
+            plain: "The company wants to remove its shares from stock exchange trading, subject to shareholder and regulatory approvals."
+          }
+        ]
+      }
+    ];
+
+    const CATEGORIES = ["All Active Deals", "Announced Today", "Demergers", "Buybacks", "OFS", "Acquisitions & Mergers", "Delisting"];
+    let activeCategory = "All Active Deals";
+    let weekendMode = false;
+
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("dealsGrid");
+    const searchEl = document.getElementById("searchInput");
+    const modeToggleEl = document.getElementById("modeToggle");
+    const themeToggleEl = document.getElementById("themeToggle");
+    const modeBannerEl = document.getElementById("modeBannerText");
+    const dealCountEl = document.getElementById("dealCountText");
+    const modalEl = document.getElementById("deepDiveModal");
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat === "All Active Deals"
+          ? DEALS.length
+          : cat === "Announced Today"
+          ? DEALS.filter(d => d.announcedToday).length
+          : DEALS.filter(d => d.category === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (activeCategory === cat ? " active" : "");
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderTabs();
+          renderDeals();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderDeals() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = DEALS.filter(d => {
+        const matchesCat =
+          activeCategory === "All Active Deals" ||
+          (activeCategory === "Announced Today" && d.announcedToday) ||
+          d.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          d.company.toLowerCase().includes(q) ||
+          d.ticker.toLowerCase().includes(q) ||
+          d.category.toLowerCase().includes(q) ||
+          d.summary.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      modeBannerEl.innerHTML = weekendMode
+        ? "<strong>Weekend Digest (Sat–Sun):</strong> Weekly recap of major corporate actions &amp; upcoming Record Dates across BSE, NSE &amp; SEBI."
+        : "<strong>Weekday 4:30 PM IST Feed:</strong> Showing all active corporate actions whose Record Date / bidding window has not yet passed.";
+      dealCountEl.textContent = `${filtered.length} active deal(s) shown`;
+
+      gridEl.innerHTML = filtered.map(d => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">${d.category}${d.announcedToday ? " • Announced Today" : ""}</span>
+              <span class="countdown">${d.daysLeft}d to Record Date</span>
+            </div>
+            <div class="company">${d.company}</div>
+            <div class="meta">${d.ticker}</div>
+            <p class="summary" style="margin-top:10px;">${d.summary}</p>
+          </div>
+          <div>
+            <div class="dates-row" style="margin-bottom:12px;">
+              <div><span>Announced</span><strong>${d.announcedDate}</strong></div>
+              <div><span>Record Date</span><strong>${d.recordDate}</strong></div>
+            </div>
+            <button type="button" class="primary" style="width:100%;" onclick="openDeepDive('${d.id}')">
+              Open Split-Screen Deep Dive &amp; Playbook
+            </button>
+          </div>
+        </article>
+      `).join("") || `<p class="meta">No matching corporate actions found.</p>`;
+    }
+
+    window.openDeepDive = function(id) {
+      const deal = DEALS.find(x => x.id === id);
+      if (!deal) return;
+      document.getElementById("modalTitle").textContent = `${deal.company} — ${deal.category}`;
+      document.getElementById("modalMeta").textContent = `${deal.ticker} • Announced: ${deal.announcedDate} • Record Date: ${deal.recordDate}`;
+
+      const leftEl = document.getElementById("leftClauses");
+      const rightEl = document.getElementById("rightClauses");
+      leftEl.innerHTML = "";
+      rightEl.innerHTML = "";
+
+      deal.clauses.forEach((c, idx) => {
+        const lItem = document.createElement("div");
+        lItem.className = "clause-item";
+        lItem.dataset.idx = idx;
+        lItem.textContent = c.original;
+
+        const rItem = document.createElement("div");
+        rItem.className = "clause-item";
+        rItem.dataset.idx = idx;
+        rItem.textContent = c.plain;
+
+        const highlightPair = (active) => {
+          lItem.classList.toggle("highlight", active);
+          rItem.classList.toggle("highlight", active);
+        };
+
+        lItem.addEventListener("mouseenter", () => highlightPair(true));
+        lItem.addEventListener("mouseleave", () => highlightPair(false));
+        rItem.addEventListener("mouseenter", () => highlightPair(true));
+        rItem.addEventListener("mouseleave", () => highlightPair(false));
+
+        leftEl.appendChild(lItem);
+        rightEl.appendChild(rItem);
+      });
+
+      document.getElementById("modalPlaybook").textContent = deal.playbook;
+      document.getElementById("modalWatchlist").textContent = deal.watchlist;
+      modalEl.classList.add("open");
+      modalEl.setAttribute("aria-hidden", "false");
+    };
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+      modalEl.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    searchEl.addEventListener("input", renderDeals);
+    modeToggleEl.addEventListener("click", () => {
+      weekendMode = !weekendMode;
+      modeToggleEl.textContent = weekendMode ? "Mode: Weekend Digest" : "Mode: Weekday 4:30 PM";
+      renderDeals();
+    });
+    themeToggleEl.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggleEl.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+    });
+
+    renderTabs();
+    renderDeals();
+  </script>
+</body>
+</html>
