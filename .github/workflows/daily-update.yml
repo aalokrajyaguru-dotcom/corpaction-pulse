@@ -1,0 +1,31 @@
+name: Daily CorpAction Update
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # 11:00 UTC = 4:30 PM IST daily
+  workflow_dispatch: # Lets you click "Run workflow" manually to test right away
+
+permissions:
+  contents: write
+
+jobs:
+  update-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run daily update script
+        run: python update_actions.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || (git commit -m "chore: daily corporate actions update" && git push)
