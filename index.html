@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CorpAction Pulse | BSE &amp; NSE Special Situations Tracker — Created by Aalok Rajyaguru</title>
-  <meta name="description" content="Daily 4:30 PM IST BSE, NSE & SEBI corporate actions tracker for demergers, buybacks, OFS, acquisitions, and delistings with line-by-line disclosures and plain-English playbooks. Created by Aalok Rajyaguru." />
+  <meta name="description" content="Daily 4:30 PM IST BSE, NSE &amp; SEBI corporate actions tracker for demergers, buybacks, OFS, acquisitions, and delistings with line-by-line disclosures and plain-English playbooks. Created by Aalok Rajyaguru." />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -312,7 +312,7 @@
   </footer>
 
   <script>
-    const DEALS = [
+    const DEFAULT_DEALS = [
       {
         id: "hal-ofs",
         company: "Hindustan Aeronautics Ltd (HAL)",
@@ -339,92 +339,11 @@
             plain: "At least 10% of the shares on offer are set aside for retail investors, provided your total bid amount stays at or below ₹2 lakh."
           }
         ]
-      },
-      {
-        id: "demerger-infra",
-        company: "Bharat Heavy & Grid Systems Ltd",
-        ticker: "NSE: BHGRID | BSE: 500103",
-        category: "Demergers",
-        announcedToday: true,
-        announcedDate: "2026-12-02",
-        recordDate: "2026-12-14",
-        daysLeft: 12,
-        summary: "Vertical demerger of the Grid Transmission & Smart Metering undertaking into a separately listed entity on BSE and NSE.",
-        playbook: "Holders on or before the ex-date/record date become eligible to receive shares of the demerged entity in the approved swap ratio once listing formalities complete. Track cost-of-acquisition split ratios notified under Income Tax rules.",
-        watchlist: "Between the ex-date and listing of the demerged company, the parent stock price adjusts for the carved-out business. Fractional entitlements, if any, are consolidated and paid out in cash.",
-        clauses: [
-          {
-            original: "Clause 1 — Demerged Undertaking: Transfer and vesting of Grid Transmission & Smart Metering Division as a going concern into Resulting Co.",
-            plain: "The grid and smart-metering division is being carved out into a separate company with its own assets, liabilities, and employees."
-          },
-          {
-            original: "Clause 2 — Share Entitlement Ratio: 1 equity share of Resulting Co (face value ₹2) for every 3 equity shares held in Demerged Co as on Record Date.",
-            plain: "For every 3 shares you hold on the Record Date, you will get 1 share of the newly separated company."
-          }
-        ]
-      },
-      {
-        id: "buyback-tech",
-        company: "Kaveri Digital Solutions Ltd",
-        ticker: "NSE: KAVERIDIG | BSE: 532819",
-        category: "Buybacks",
-        announcedToday: false,
-        announcedDate: "2026-11-26",
-        recordDate: "2026-12-08",
-        daysLeft: 6,
-        summary: "Tender-offer share buyback at a fixed premium price with 15% statutory reservation for small/retail shareholders.",
-        playbook: "Small shareholders (holding shares worth up to ₹2,00,000 on the record date) qualify for the 15% reserved category. Acceptance ratio depends on total shares tendered by retail holders versus the reserved quota.",
-        watchlist: "Buying shares after the ex-date will not qualify for the record date. Check tender window dates, broker tender charges, and current tax treatment on buyback proceeds.",
-        clauses: [
-          {
-            original: "Clause 1 — Tender Price & Size: Company proposes buyback of equity shares via tender offer route at ₹850 per share in cash.",
-            plain: "The company is offering to buy back shares at ₹850 each directly through the exchange tender window."
-          },
-          {
-            original: "Clause 2 — Reserved Category: 15% of the number of shares proposed to be bought back shall be reserved for small shareholders.",
-            plain: "15% of the buyback pool is ring-fenced for retail/small investors holding up to ₹2 lakh worth of shares on the record date."
-          }
-        ]
-      },
-      {
-        id: "acq-pharma",
-        company: "Narmada Biologics Ltd",
-        ticker: "NSE: NARMADABIO | BSE: 540211",
-        category: "Acquisitions & Mergers",
-        announcedToday: false,
-        announcedDate: "2026-11-24",
-        recordDate: "2026-12-18",
-        daysLeft: 16,
-        summary: "Strategic acquisition of specialty injectables manufacturing unit and open-offer / disclosure filings under SEBI SAST.",
-        playbook: "Review deal valuation, debt assumption, regulatory/CCI/stock-exchange approvals, and expected EPS accretion or dilution before forming a view.",
-        watchlist: "Acquisitions can face approval delays or condition changes; always read the full exchange filing for conditions precedent and termination clauses.",
-        clauses: [
-          {
-            original: "Clause 1 — Transaction Scope: Acquisition of 100% stake in target formulations unit pursuant to Business Transfer / Share Purchase Agreement.",
-            plain: "The company is acquiring full ownership of the target unit under a formal agreement."
-          }
-        ]
-      },
-      {
-        id: "delist-ind",
-        company: "Saurashtra Precision Components Ltd",
-        ticker: "NSE: SAUPREC | BSE: 513405",
-        category: "Delisting",
-        announcedToday: false,
-        announcedDate: "2026-11-20",
-        recordDate: "2026-12-11",
-        daysLeft: 9,
-        summary: "Voluntary delisting proposal and board/exchange scrutiny under SEBI (Delisting of Equity Shares) Regulations.",
-        playbook: "Understand whether the delisting is fixed-price or reverse-book-building based, and evaluate floor/indicative pricing against liquidity and exit options.",
-        watchlist: "If a company delists and you do not tender or exit in time, shares become unlisted and much harder to sell.",
-        clauses: [
-          {
-            original: "Clause 1 — Voluntary Delisting Notice: Proposal submitted to seek voluntary delisting of equity shares from recognized stock exchanges.",
-            plain: "The company wants to remove its shares from stock exchange trading, subject to shareholder and regulatory approvals."
-          }
-        ]
       }
     ];
+
+    let DEALS = [...DEFAULT_DEALS];
+    let lastUpdatedLabel = "";
 
     const CATEGORIES = ["All Active Deals", "Announced Today", "Demergers", "Buybacks", "OFS", "Acquisitions & Mergers", "Delisting"];
     let activeCategory = "All Active Deals";
@@ -479,7 +398,7 @@
       modeBannerEl.innerHTML = weekendMode
         ? "<strong>Weekend Digest (Sat–Sun):</strong> Weekly recap of major corporate actions &amp; upcoming Record Dates across BSE, NSE &amp; SEBI."
         : "<strong>Weekday 4:30 PM IST Feed:</strong> Showing all active corporate actions whose Record Date / bidding window has not yet passed.";
-      dealCountEl.textContent = `${filtered.length} active deal(s) shown`;
+      dealCountEl.textContent = `${filtered.length} active deal(s)${lastUpdatedLabel ? " • Updated: " + lastUpdatedLabel : ""}`;
 
       gridEl.innerHTML = filtered.map(d => `
         <article class="card">
@@ -567,8 +486,25 @@
       themeToggleEl.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
     });
 
-    renderTabs();
-    renderDeals();
+    async function loadLiveActions() {
+      try {
+        const res = await fetch(`./actions.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error("actions.json not ready");
+        const data = await res.json();
+        if (Array.isArray(data.deals) && data.deals.length > 0) {
+          DEALS = data.deals;
+        }
+        if (data.last_updated_ist) {
+          lastUpdatedLabel = data.last_updated_ist;
+        }
+      } catch (_) {
+        // Keeps DEFAULT_DEALS if actions.json hasn't been populated yet
+      }
+      renderTabs();
+      renderDeals();
+    }
+
+    loadLiveActions();
   </script>
 </body>
 </html>
