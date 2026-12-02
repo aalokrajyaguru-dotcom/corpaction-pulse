@@ -1,5 +1,33 @@
 {
-  "last_updated_ist": "2026-12-03 00:37 IST",
-  "status": "Scheduled daily refresh active",
-  "items": []
+  "last_updated_ist": "03 Dec 2026, 12:46 AM IST",
+  "source_status": "Fallback Feed (HTTPError)",
+  "deals": [
+    {
+      "id": "hal-ofs",
+      "company": "Hindustan Aeronautics Ltd (HAL)",
+      "ticker": "NSE: HAL | BSE: 541154",
+      "category": "OFS",
+      "announcedToday": false,
+      "announcedDate": "2026-12-02",
+      "recordDate": "2026-12-10",
+      "daysLeft": 7,
+      "summary": "Offer for Sale (OFS) of promoter equity stake with a dedicated Retail quota, floor price disclosure, and T+1 settlement rules.",
+      "playbook": "In an OFS, check the floor price and retail discount (if offered). Retail orders up to ₹2,00,000 get priority allocation in the 10% reserved retail pool on T+1. Compare the discounted floor price against live market price before bidding.",
+      "watchlist": "Bidding above ₹2,00,000 shifts your order out of the retail category into non-retail allocation. Unallotted margin is released per exchange clearing timelines; short-term capital gains rules apply on subsequent sale.",
+      "clauses": [
+        {
+          "original": "Clause 1 — Seller & Offer Size: Promoter proposes to sell up to 1.50% of paid-up equity capital via Stock Exchange Offer for Sale mechanism under SEBI OFS circulars.",
+          "plain": "The promoter is selling up to 1.50% of shares directly on the exchange platform rather than through a traditional secondary offering."
+        },
+        {
+          "original": "Clause 2 — Bidding Window (T & T+1): Non-retail bids open on Day T; Retail investors place bids on Day T+1 during market hours with 100% upfront margin.",
+          "plain": "Retail investors bid on T+1 and must have full cash/margin available upfront when placing the order."
+        },
+        {
+          "original": "Clause 3 — Retail Reservation & Price Cap: Minimum 10% of offer size reserved for retail investors; single retail bid value cannot exceed ₹2,00,000.",
+          "plain": "At least 10% of the shares on offer are set aside for retail investors, provided your total bid amount stays at or below ₹2 lakh."
+        }
+      ]
+    }
+  ]
 }
