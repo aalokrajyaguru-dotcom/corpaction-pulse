@@ -1,6 +1,6 @@
 {
-  "last_updated_ist": "03 Dec 2026, 04:28 PM IST",
-  "source_status": "BSE: HTTPError 403 (Forbidden) | NSE: 5 items",
+  "last_updated_ist": "03 Dec 2026, 04:44 PM IST",
+  "source_status": "BSE: blocked/unavailable (RuntimeError: api-ann:403 | api-ca:403 | www-ann:JSONDecodeError) | NSE: HTTPError 403 (Forbidden)",
   "deals": [
     {
       "id": "nse-sukhjits-08-Dec-2026-0",
