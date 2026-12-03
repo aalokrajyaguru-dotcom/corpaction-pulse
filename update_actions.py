@@ -7,9 +7,16 @@ from bse import BSE  # pip install -U bse
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ACTIONS_PATH = "actions.json"
+SCRIPS_FILE = "bse_scrips.json"  # Optional: ["505192", "532540", ...]
 
-# Change this cutoff date if you only want newer/upcoming corporate actions (e.g., 2026-01-01)
+# Keep events from this date onward (adjust if you want a narrower window)
 MIN_KEEP_DATE = datetime(2025, 1, 1).date()
+
+DEFAULT_SCRIPS = [
+    "505192",  # SML Mahindra Ltd
+    "532540",  # TCS
+    "500209",  # Infosys
+]
 
 
 def is_dividend_text(text: str) -> bool:
@@ -66,14 +73,43 @@ def normalize_company_key(name: str) -> str:
 
 def map_category(purpose: str) -> str:
     p = (purpose or "").lower()
+
+    if is_dividend_text(p):
+        return "Excluded"
+
+    # Rights Issue
+    if any(k in p for k in ["right issue", "rights issue", "right of equity", "rights entitlement"]):
+        return "Rights Issue"
+
+    # Preferential Issue / Warrants / QIP / Allotment
+    if any(k in p for k in ["preferential", "preference share", "issue of warrants", "warrant", "qip"]):
+        return "Preferential Issue"
+
+    # Buyback / OFS / Delisting
+    if any(k in p for k in ["buyback", "buy-back", "offer for sale", "delist"]):
+        return "Buyback / OFS / Delisting"
+    if re.search(r"\bofs\b", p):
+        return "Buyback / OFS / Delisting"
+
+    # Demerger / Spin-off / Merger / Scheme
+    if any(
+        k in p
+        for k in [
+            "demerger",
+            "spin off",
+            "spin-off",
+            "spinoff",
+            "amalgamation",
+            "merger",
+            "scheme of arrangement",
+        ]
+    ):
+        return "Demerger / Spin-off"
+
+    # Split / Bonus
     if any(k in p for k in ["bonus", "split", "sub-division", "sub division", "stock split"]):
         return "Split / Bonus"
-    if any(k in p for k in ["buyback", "buy-back", "ofs", "offer for sale", "delist"]):
-        return "Buyback / OFS / Delisting"
-    if any(k in p for k in ["demerger", "amalgamation", "merger", "scheme"]):
-        return "Demerger / Merger"
-    if any(k in p for k in ["rights", "right issue"]):
-        return "Rights Issue"
+
     return "Corporate Action"
 
 
@@ -96,7 +132,9 @@ def parse_bse_row(row: dict, scrip_code: str):
     payment_date = (row.get("payment_date") or "").strip()
 
     category = map_category(purpose)
-    if not should_keep_item(purpose, ex_date=ex_date, record_date=record_date, category=category):
+    if category == "Excluded" or not should_keep_item(
+        purpose, ex_date=ex_date, record_date=record_date, category=category
+    ):
         return None
 
     slug_date = re.sub(r"[^0-9a-zA-Z]+", "", ex_date or record_date or "undated")
@@ -154,6 +192,25 @@ def load_actions_file(path: str) -> dict:
     if not isinstance(data.get("deals"), list):
         data["deals"] = []
     return data
+
+
+def get_scrip_list() -> list[str]:
+    env_scrips = os.environ.get("BSE_SCRIPS", "").strip()
+    if env_scrips:
+        return [s.strip() for s in env_scrips.split(",") if s.strip()]
+
+    if os.path.exists(SCRIPS_FILE):
+        try:
+            with open(SCRIPS_FILE, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            if isinstance(loaded, list):
+                cleaned = [str(s).strip() for s in loaded if str(s).strip()]
+                if cleaned:
+                    return cleaned
+        except Exception:
+            pass
+
+    return DEFAULT_SCRIPS
 
 
 def sync_bse_to_actions(
@@ -229,7 +286,6 @@ def sync_bse_to_actions(
 
 
 if __name__ == "__main__":
-    # Pass BSE scrip codes (e.g., "532540" for TCS) or symbols (e.g., "infy")
-    sample_scrips = ["532540", "infy"]
-    result = sync_bse_to_actions(sample_scrips)
+    scrips = get_scrip_list()
+    result = sync_bse_to_actions(scrips)
     print(result["source_status"])
