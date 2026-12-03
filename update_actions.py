@@ -1,41 +1,69 @@
 from datetime import datetime, timedelta, timezone
+import inspect
 import json
 import os
 import re
+import urllib.parse
 
-from bse import BSE  # pip install -U bse
+import requests
+
+try:
+    from bse import BSE
+    HAS_BSE = True
+except ImportError:
+    BSE = None
+    HAS_BSE = False
 
 IST = timezone(timedelta(hours=5, minutes=30))
+now_ist = datetime.now(IST)
+today_ist = now_ist.date()
+
 ACTIONS_PATH = "actions.json"
-SCRIPS_FILE = "bse_scrips.json"  # Optional list of scrip codes/symbols
 
-# Keep events from this date onward (adjust if you want a narrower window)
-MIN_KEEP_DATE = datetime(2025, 1, 1).date()
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
-# Add or remove BSE scrip codes here as needed
-DEFAULT_SCRIPS = [
-    "505192",  # SML Mahindra Ltd
-    "532540",  # TCS
-]
+BSE_HEADERS = {
+    "User-Agent": BROWSER_UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.bseindia.com/corporates/corporate_act",
+    "Origin": "https://www.bseindia.com",
+}
+
+NSE_HEADERS = {
+    "User-Agent": BROWSER_UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+}
 
 
-def is_dividend(text: str) -> bool:
+def is_dividend(text):
     t = (text or "").lower()
     return bool(re.search(r"\b(dividend|div\.?|interim\s*div|final\s*div|special\s*div)\b", t))
 
 
-def parse_loose_date(date_str: str):
+def parse_loose_date(date_str):
     if not date_str:
         return None
     s = str(date_str).strip()
-    formats = [
+    if s in ("-", "N/A", "TBA", "TBA (See PDF)", "None", "null"):
+        return None
+    s = s.split("T")[0].strip()
+    formats = (
+        "%Y-%m-%d",
         "%d %b %Y",
         "%d-%b-%Y",
         "%d/%m/%Y",
-        "%Y-%m-%d",
         "%d-%m-%Y",
         "%b %d, %Y",
-    ]
+        "%d %B %Y",
+        "%d-%B-%Y",
+        "%Y%m%d",
+    )
     for fmt in formats:
         try:
             return datetime.strptime(s, fmt).date()
@@ -44,50 +72,53 @@ def parse_loose_date(date_str: str):
     return None
 
 
-def map_category(purpose: str):
-    p = (purpose or "").strip()
-    low = p.lower()
-
-    if is_dividend(low):
+def map_category(text):
+    low = (text or "").strip().lower()
+    if not low or is_dividend(low):
         return None
 
-    # Rights & Preferential issues (including warrants / QIP / preference shares)
     if re.search(
-        r"\b(rights?|right\s+issue|rights\s+issue|preferential|preference|warrants?|qip)\b",
+        r"\b(rights?|right\s+issue|rights\s+issue|rights?\s+entitlement|preferential|preference|warrants?|qip)\b",
         low,
     ):
         return "Rights / Preference"
 
-    # Buyback / OFS / Delisting
     if re.search(r"\b(buy\s*-?\s*back|offer\s+for\s+sale|ofs|delist\w*)\b", low):
         return "Buyback / OFS / Delisting"
 
-    # Demerger / Spin-off / Merger / Scheme
     if re.search(
-        r"\b(demerger|spin\s*-?\s*off|spinoff|amalgamation|merger|scheme\s+of\s+arrangement)\b",
+        r"\b(demerger|spin\s*-?\s*off|spinoff|amalgamation|merger|scheme\s+of\s+arrangement|open\s+offer|takeover|acquisition)\b",
         low,
     ):
         return "Demerger / Spin-off"
 
-    # Bonus / Split
-    if re.search(r"\b(bonus|split|sub\s*-?\s*division|stock\s+split)\b", low):
+    if re.search(r"\b(bonus|split|sub\s*-?\s*division|stock\s+split|consolidation)\b", low):
         return "Split / Bonus"
 
-    return "Corporate Action"
+    return None
 
 
-def should_keep_deal(purpose_or_summary: str, ex_date: str = "", record_date: str = "", category: str = "") -> bool:
-    if is_dividend(category) or is_dividend(purpose_or_summary):
-        return False
+def is_active_not_expired(ex_date_str, rec_date_str, ann_date_str=""):
+    rec_dt = parse_loose_date(rec_date_str)
+    ex_dt = parse_loose_date(ex_date_str)
 
-    effective_date = parse_loose_date(ex_date) or parse_loose_date(record_date)
-    if effective_date and effective_date < MIN_KEEP_DATE:
-        return False
+    # Strict rule: if Record Date is known and already passed before today, exclude it
+    if rec_dt is not None:
+        return rec_dt >= today_ist
 
-    return True
+    # If only Ex-Date is known and already passed before today, exclude it
+    if ex_dt is not None:
+        return ex_dt >= today_ist
+
+    # For Reg 30 announcements with TBA Record Date, keep only recent (last 2 days)
+    ann_dt = parse_loose_date(ann_date_str)
+    if ann_dt is not None:
+        return ann_dt >= (today_ist - timedelta(days=2))
+
+    return False
 
 
-def normalize_company_key(name: str) -> str:
+def normalize_company_key(name):
     cleaned = (name or "").lower()
     cleaned = re.sub(
         r"\b(limited|ltd|india|the|co|company|corp|corporation|pvt|private)\b",
@@ -98,188 +129,339 @@ def normalize_company_key(name: str) -> str:
     return cleaned
 
 
-def build_dedup_key(company: str, category: str, ex_date: str, record_date: str) -> tuple:
-    date_part = (ex_date or record_date or "").strip()
+def build_dedup_key(company, category, ex_date, record_date):
+    dt = parse_loose_date(record_date) or parse_loose_date(ex_date)
+    date_part = dt.isoformat() if dt else (record_date or ex_date or "").strip()
     return (normalize_company_key(company), category, date_part)
 
 
-def parse_bse_row(row: dict, scrip_code: str):
-    company = (
-        row.get("long_name")
-        or row.get("short_name")
-        or row.get("SCRIP_NAME")
-        or str(scrip_code)
-    ).strip()
-    symbol = (row.get("short_name") or str(scrip_code)).strip()
-    purpose = (row.get("Purpose") or row.get("purpose") or "").strip()
-    ex_date = (row.get("Ex_date") or row.get("exDate") or "").strip()
-    record_date = (row.get("RD_Date") or row.get("recordDate") or "").strip()
-    payment_date = (row.get("payment_date") or "").strip()
-
-    category = map_category(purpose)
-    if not category:
-        return None
-
-    if not should_keep_deal(purpose, ex_date=ex_date, record_date=record_date, category=category):
-        return None
-
-    slug_date = re.sub(r"[^0-9a-zA-Z]+", "", ex_date or record_date or "undated")
-    deal_id = f"bse-{scrip_code}-{slug_date}-{re.sub(r'[^a-z0-9]+', '-', category.lower()).strip('-')}"
-
-    summary_bits = [purpose] if purpose else [category]
-    if ex_date:
-        summary_bits.append(f"Ex-Date: {ex_date}")
-    if record_date:
-        summary_bits.append(f"Record Date: {record_date}")
-    if payment_date:
-        summary_bits.append(f"Payment Date: {payment_date}")
-
+def make_deal_obj(source, deal_id, company, ticker, category, ex_date, rec_date, summary, pdf_url):
     return {
         "id": deal_id,
         "company": company,
-        "ticker": f"BSE:{symbol} ({scrip_code})",
+        "ticker": ticker,
         "category": category,
-        "exDate": ex_date,
-        "recordDate": record_date,
-        "summary": " | ".join(summary_bits),
-        "playbook": "",
-        "watchlist": False,
-        "clauses": [],
-        "fullFilingDocument": "",
-        "source": "BSE",
+        "exDate": ex_date or "-",
+        "recordDate": rec_date or "-",
+        "summary": summary,
+        "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: " + pdf_url,
+        "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+        "clauses": [
+            {
+                "original": source + " Filing (" + ticker + "): " + summary,
+                "plain": "Category: " + category + ". Key Date: " + (rec_date or ex_date or "See PDF") + ". Open the official filing link to read signed terms.",
+            }
+        ],
+        "fullFilingDocument": (
+            "Company: " + company + "\n"
+            "Exchange: " + ticker + "\n"
+            "Category: " + category + "\n"
+            "Ex-Date: " + (ex_date or "-") + "\n"
+            "Record / Key Date: " + (rec_date or "-") + "\n"
+            "Summary: " + summary + "\n"
+            "Official Link: " + pdf_url
+        ),
+        "source": source,
     }
 
 
-def clean_existing_deals(deals: list) -> tuple[list, int]:
-    cleaned = []
-    removed = 0
+def fetch_nse_all():
+    deals = []
+    sess = requests.Session()
+    sess.headers.update(NSE_HEADERS)
+    sess.get("https://www.nseindia.com/companies-listing/corporate-filings-actions", timeout=15)
+
+    from_s = today_ist.strftime("%d-%m-%Y")
+    to_s = (today_ist + timedelta(days=45)).strftime("%d-%m-%Y")
+
+    # 1. NSE Market-Wide Corporate Actions
+    ca_url = "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=" + from_s + "&to_date=" + to_s
+    r_ca = sess.get(ca_url, timeout=20)
+    r_ca.raise_for_status()
+    ca_rows = r_ca.json()
+
+    if isinstance(ca_rows, list):
+        for idx, row in enumerate(ca_rows):
+            purpose = (row.get("subject") or "").strip()
+            cat = map_category(purpose)
+            if not cat:
+                continue
+            ex_str = (row.get("exDate") or "-").strip()
+            rec_str = (row.get("recDate") or "-").strip()
+            if rec_str in ("-", "") and ex_str not in ("-", ""):
+                rec_str = ex_str
+            if not is_active_not_expired(ex_str, rec_str):
+                continue
+            sym = (row.get("symbol") or "").strip()
+            comp = (row.get("comp") or sym or "NSE Company").strip()
+            link = "https://www.nseindia.com/get-quotes/equity?symbol=" + urllib.parse.quote(sym)
+            summary = purpose + " | Ex-Date: " + ex_str + " | Record Date: " + rec_str
+            deals.append(
+                make_deal_obj(
+                    "NSE",
+                    "nse-ca-" + (sym.lower() or str(idx)) + "-" + rec_str,
+                    comp,
+                    "NSE: " + sym if sym else "NSE",
+                    cat,
+                    ex_str,
+                    rec_str,
+                    summary,
+                    link,
+                )
+            )
+
+    # 2. NSE Market-Wide Corporate Announcements (last 2 days for Buybacks, OFS, Rights, Pref, Demergers)
+    ann_from = (today_ist - timedelta(days=2)).strftime("%d-%m-%Y")
+    ann_url = "https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=" + ann_from + "&to_date=" + from_s
+    try:
+        r_ann = sess.get(ann_url, timeout=20)
+        if r_ann.status_code == 200:
+            ann_rows = r_ann.json()
+            if isinstance(ann_rows, list):
+                for idx, row in enumerate(ann_rows):
+                    desc = (row.get("desc") or "").strip()
+                    txt = (row.get("attchmntText") or "").strip()
+                    cat = map_category(desc + " " + txt)
+                    if not cat or cat == "Split / Bonus":
+                        continue
+                    sym = (row.get("symbol") or "").strip()
+                    comp = (row.get("sm_name") or sym or "NSE Company").strip()
+                    ann_dt_str = (row.get("sort_date") or row.get("an_dt") or today_ist.isoformat())[:10]
+                    pdf_url = (row.get("attchmntFile") or "").strip()
+                    if not pdf_url:
+                        pdf_url = "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=" + urllib.parse.quote(sym)
+                    rec_match = re.search(r"record\s+date[^0-9]{0,20}(\d{1,2}[-/ ][A-Za-z]{3,9}[-/ ]202\d)", txt, re.I)
+                    rec_label = rec_match.group(1) if rec_match else "TBA (See PDF)"
+                    if not is_active_not_expired("", rec_label, ann_dt_str):
+                        continue
+                    seq = str(row.get("seq_id") or idx)
+                    summary = (desc + ": " + txt).strip(": ")[:260]
+                    deals.append(
+                        make_deal_obj(
+                            "NSE",
+                            "nse-ann-" + (sym.lower() or str(idx)) + "-" + seq,
+                            comp,
+                            "NSE: " + sym if sym else "NSE",
+                            cat,
+                            ann_dt_str,
+                            rec_label,
+                            summary,
+                            pdf_url,
+                        )
+                    )
+    except Exception:
+        pass
+
+    return deals
+
+
+def fetch_bse_all():
+    deals = []
+
+    # 1. Market-wide BSE Corporate Actions (using requests session or bse package)
+    f_str = today_ist.strftime("%Y%m%d")
+    t_str = (today_ist + timedelta(days=45)).strftime("%Y%m%d")
+    ca_url = (
+        "https://api.bseindia.com/BseIndiaAPI/api/DefaultData/w"
+        "?scripcode=&Fdate=" + f_str + "&TDate=" + t_str +
+        "&Purposecode=&ddlcategorys=E&ddlindustrys=&segment=0&strSearch=S"
+    )
+
+    ca_rows = []
+    if HAS_BSE:
+        with BSE(download_folder="./") as bse:
+            # Try market-wide bse.actions() if scripcode is optional in installed bse version
+            try:
+                sig = inspect.signature(bse.actions)
+                params = sig.parameters
+                if "scripcode" in params and params["scripcode"].default is not inspect.Parameter.empty:
+                    kwargs = {}
+                    if "from_date" in params:
+                        kwargs["from_date"] = today_ist
+                    if "to_date" in params:
+                        kwargs["to_date"] = today_ist + timedelta(days=45)
+                    res = bse.actions(**kwargs)
+                    if isinstance(res, list):
+                        ca_rows = res
+            except Exception:
+                ca_rows = []
+
+            # Fallback to direct DefaultData/w using requests if bse.actions didn't return market-wide rows
+            if not ca_rows:
+                try:
+                    sess = getattr(bse, "session", None) or requests.Session()
+                    r = sess.get(ca_url, headers=BSE_HEADERS, timeout=20)
+                    if r.status_code == 200:
+                        data = r.json()
+                        if isinstance(data, list):
+                            ca_rows = data
+                except Exception:
+                    pass
+
+            for idx, row in enumerate(ca_rows):
+                if not isinstance(row, dict):
+                    continue
+                purpose = (row.get("Purpose") or row.get("purpose") or "").strip()
+                cat = map_category(purpose)
+                if not cat:
+                    continue
+                comp = (row.get("long_name") or row.get("Long_Name") or row.get("short_name") or "").strip()
+                sym = (row.get("short_name") or "").strip()
+                scrip = str(row.get("scrip_code") or row.get("Scrip_code") or "").strip()
+                ex_str = (row.get("Ex_date") or row.get("exdate") or "-").strip()
+                rec_str = (row.get("RD_Date") or row.get("BCRD_FROM") or ex_str or "-").strip()
+                if not is_active_not_expired(ex_str, rec_str):
+                    continue
+                if not comp:
+                    comp = "BSE Scrip " + scrip
+                ticker = ("BSE: " + sym + " (" + scrip + ")") if sym and scrip else ("BSE: " + (scrip or sym))
+                pdf_url = "https://www.bseindia.com/corporates/corporate_act"
+                summary = purpose + " | Ex-Date: " + ex_str + " | Record Date: " + rec_str
+                deals.append(
+                    make_deal_obj(
+                        "BSE",
+                        "bse-ca-" + (scrip or str(idx)) + "-" + rec_str.replace(" ", ""),
+                        comp,
+                        ticker,
+                        cat,
+                        ex_str,
+                        rec_str,
+                        summary,
+                        pdf_url,
+                    )
+                )
+
+            # 2. Market-wide BSE Corporate Announcements (first 5 pages for Buybacks, OFS, Rights, Pref, Demergers)
+            for page in range(1, 6):
+                try:
+                    res = bse.announcements(page_no=page)
+                except TypeError:
+                    break
+                except Exception:
+                    break
+                table = res.get("Table") if isinstance(res, dict) else None
+                if not table:
+                    break
+                for idx, row in enumerate(table):
+                    subj = (row.get("NEWSSUB") or row.get("HEADLINE") or "").strip()
+                    cat = map_category(subj)
+                    if not cat or cat == "Split / Bonus":
+                        continue
+                    comp = (row.get("SLONGNAME") or "").strip()
+                    scrip = str(row.get("SCRIP_CD") or "").strip()
+                    dt_raw = (row.get("NEWS_DT") or row.get("DT_TM") or today_ist.isoformat())[:10]
+                    rec_match = re.search(r"record\s+date[^0-9]{0,20}(\d{1,2}[-/ ][A-Za-z]{3,9}[-/ ]202\d)", subj, re.I)
+                    rec_label = rec_match.group(1) if rec_match else "TBA (See PDF)"
+                    if not is_active_not_expired("", rec_label, dt_raw):
+                        continue
+                    attach = (row.get("ATTACHMENTNAME") or "").strip()
+                    if attach:
+                        pdf_url = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/" + urllib.parse.quote(attach)
+                    else:
+                        pdf_url = "https://www.bseindia.com/corporates/ann.html"
+                    news_id = str(row.get("NEWSID") or (str(page) + "-" + str(idx)))
+                    deals.append(
+                        make_deal_obj(
+                            "BSE",
+                            "bse-ann-" + (scrip or str(idx)) + "-" + news_id,
+                            comp or ("BSE Scrip " + scrip),
+                            "BSE: " + scrip if scrip else "BSE",
+                            cat,
+                            dt_raw,
+                            rec_label,
+                            subj[:260],
+                            pdf_url,
+                        )
+                    )
+
+    return deals
+
+
+def purge_and_deduplicate(deals):
+    merged = {}
     for d in deals:
         if not isinstance(d, dict):
             continue
-
-        raw_cat = (d.get("category") or "").strip()
         summary = (d.get("summary") or "").strip()
+        raw_cat = (d.get("category") or "").strip()
         ex_date = (d.get("exDate") or "").strip()
-        record_date = (d.get("recordDate") or "").strip()
+        rec_date = (d.get("recordDate") or "").strip()
 
-        if not should_keep_deal(summary, ex_date=ex_date, record_date=record_date, category=raw_cat):
-            removed += 1
+        if is_dividend(raw_cat) or is_dividend(summary):
             continue
 
-        remapped = map_category(f"{raw_cat} {summary}")
-        if not remapped:
-            removed += 1
+        mapped = map_category(raw_cat + " " + summary)
+        if not mapped:
             continue
 
-        d["category"] = remapped
-        cleaned.append(d)
+        if not is_active_not_expired(ex_date, rec_date, ex_date):
+            continue
 
-    return cleaned, removed
+        d["category"] = mapped
+        key = build_dedup_key(d.get("company", ""), mapped, ex_date, rec_date)
+
+        if key not in merged:
+            merged[key] = d
+        else:
+            existing = merged[key]
+            # Merge NSE + BSE ticker labels cleanly without duplicating the card
+            t1 = existing.get("ticker", "")
+            t2 = d.get("ticker", "")
+            if t2 and t2 not in t1:
+                existing["ticker"] = t1 + " | " + t2
+            # Prefer real PDF links over generic portal URLs
+            if "AttachLive" in d.get("playbook", "") or "nsearchives" in d.get("playbook", ""):
+                existing["playbook"] = d["playbook"]
+                existing["fullFilingDocument"] = d.get("fullFilingDocument", existing.get("fullFilingDocument", ""))
+
+    def sort_key(item):
+        dt = parse_loose_date(item.get("recordDate")) or parse_loose_date(item.get("exDate"))
+        return (0 if dt else 1, dt.isoformat() if dt else "9999-99-99", item.get("company", ""))
+
+    return sorted(merged.values(), key=sort_key)
 
 
-def load_actions_file(path: str) -> dict:
-    if not os.path.exists(path):
-        return {"updatedAt": "", "lastUpdated": "", "updated_at": "", "source_status": "", "deals": []}
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    if not isinstance(data, dict):
-        return {"updatedAt": "", "lastUpdated": "", "updated_at": "", "source_status": "", "deals": []}
-    if not isinstance(data.get("deals"), list):
-        data["deals"] = []
-    return data
+def main():
+    collected = []
+    status_parts = []
 
-
-def get_scrip_list() -> list[str]:
-    env_scrips = os.environ.get("BSE_SCRIPS", "").strip()
-    if env_scrips:
-        return [s.strip() for s in env_scrips.split(",") if s.strip()]
-
-    if os.path.exists(SCRIPS_FILE):
+    for label, fn in (("BSE", fetch_bse_all), ("NSE", fetch_nse_all)):
         try:
-            with open(SCRIPS_FILE, "r", encoding="utf-8") as f:
-                loaded = json.load(f)
-            if isinstance(loaded, list):
-                cleaned = [str(s).strip() for s in loaded if str(s).strip()]
-                if cleaned:
-                    return cleaned
+            items = fn()
+            collected.extend(items)
+            status_parts.append(label + ": " + str(len(items)) + " raw")
+        except Exception as exc:
+            status_parts.append(label + ": err(" + type(exc).__name__ + ")")
+
+    existing_deals = []
+    if os.path.exists(ACTIONS_PATH):
+        try:
+            with open(ACTIONS_PATH, "r", encoding="utf-8") as f:
+                prev = json.load(f)
+            if isinstance(prev, dict) and isinstance(prev.get("deals"), list):
+                existing_deals = prev["deals"]
         except Exception:
-            pass
+            existing_deals = []
 
-    return DEFAULT_SCRIPS
+    # If live fetch got items, clean + deduplicate them; otherwise clean expired/dividend items out of existing_deals
+    raw_pool = collected if collected else existing_deals
+    final_deals = purge_and_deduplicate(raw_pool)
 
-
-def stamp_time(payload: dict, now_str: str) -> None:
-    payload["updatedAt"] = now_str
-    payload["lastUpdated"] = now_str
-    payload["updated_at"] = now_str
-
-
-def sync_bse_to_actions(scrip_codes: list[str], actions_path: str = ACTIONS_PATH) -> dict:
-    payload = load_actions_file(actions_path)
-    now_str = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
-
-    existing_deals, removed_count = clean_existing_deals(payload["deals"])
-
-    seen_keys = {
-        build_dedup_key(
-            d.get("company", ""),
-            d.get("category", "Corporate Action"),
-            d.get("exDate", ""),
-            d.get("recordDate", ""),
-        )
-        for d in existing_deals
+    now_str = now_ist.strftime("%d %b %Y, %I:%M %p IST")
+    payload = {
+        "updatedAt": now_str,
+        "lastUpdated": now_str,
+        "updated_at": now_str,
+        "last_updated_ist": now_str,
+        "source_status": " | ".join(status_parts) + " | Active Unique: " + str(len(final_deals)),
+        "deals": final_deals,
     }
 
-    added = 0
-    fetched_items = []
-
-    try:
-        with BSE(download_folder="./") as bse:
-            for raw_code in scrip_codes:
-                code = str(raw_code).strip()
-                if not code:
-                    continue
-                if not code.isdigit():
-                    resolved = bse.getScripCode(code)
-                    if not resolved:
-                        continue
-                    code = str(resolved).strip()
-
-                rows = bse.actions(scripcode=code)
-                if isinstance(rows, list):
-                    for r in rows:
-                        if isinstance(r, dict):
-                            item = parse_bse_row(r, code)
-                            if item:
-                                fetched_items.append(item)
-
-        for item in fetched_items:
-            key = build_dedup_key(
-                item["company"], item["category"], item["exDate"], item["recordDate"]
-            )
-            if key not in seen_keys:
-                seen_keys.add(key)
-                existing_deals.append(item)
-                added += 1
-
-        payload["deals"] = existing_deals
-        stamp_time(payload, now_str)
-        payload["source_status"] = (
-            f"BSE sync ok (+{added} new, -{removed_count} removed, {len(existing_deals)} total deals)"
-        )
-    except Exception as exc:
-        payload["deals"] = existing_deals
-        stamp_time(payload, now_str)
-        payload["source_status"] = (
-            f"BSE sync skipped ({type(exc).__name__}: {exc}); existing deals preserved"
-        )
-
-    with open(actions_path, "w", encoding="utf-8") as f:
+    with open(ACTIONS_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    return payload
+    print(payload["source_status"], "|", now_str)
 
 
 if __name__ == "__main__":
-    result = sync_bse_to_actions(get_scrip_list())
-    print(result["source_status"], "|", result["updatedAt"])
+    main()
