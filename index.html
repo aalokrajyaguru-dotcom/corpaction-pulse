@@ -116,7 +116,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 18px;
     }
     .card {
@@ -170,7 +170,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 12px;
       z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
@@ -178,56 +178,75 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 1120px;
+      max-width: 1180px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    @media (max-width: 820px) {
-      .split-grid { grid-template-columns: 1fr; }
-    }
-    .pane {
+    .split-wrapper {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
     }
-    .pane h3 { font-size: 0.95rem; margin-bottom: 10px; }
+    .split-headers, .clause-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .split-headers {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .split-headers h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .clause-pair {
+      margin-bottom: 10px;
+      align-items: stretch;
+    }
+    .clause-pair:last-child { margin-bottom: 0; }
     .clause-item {
-      padding: 10px;
+      padding: 10px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      word-break: break-word;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .clause-item.highlight {
+    .clause-pair.highlight .clause-item {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+    @media (max-width: 640px) {
+      .modal { padding: 12px; }
+      .split-wrapper { padding: 8px; }
+      .split-headers, .clause-pair { gap: 6px; }
+      .split-headers h3 { font-size: 0.76rem; }
+      .clause-item { padding: 8px; font-size: 0.76rem; line-height: 1.4; }
     }
     .playbook-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px 16px;
       margin-bottom: 14px;
       font-size: 0.9rem;
     }
@@ -283,15 +302,12 @@
         <button id="closeModal" type="button">Close (Esc)</button>
       </div>
 
-      <div class="split-grid">
-        <div class="pane">
-          <h3>Left: Original BSE / NSE / SEBI Disclosure Clauses</h3>
-          <div id="leftClauses"></div>
+      <div class="split-wrapper">
+        <div class="split-headers">
+          <h3>Left: Original BSE / NSE / SEBI Clause</h3>
+          <h3>Right: Plain-English Meaning</h3>
         </div>
-        <div class="pane">
-          <h3>Right: Line-by-Line Plain-English Explanation</h3>
-          <div id="rightClauses"></div>
-        </div>
+        <div id="pairedClauses"></div>
       </div>
 
       <div class="playbook-box">
@@ -430,34 +446,33 @@
       document.getElementById("modalTitle").textContent = `${deal.company} — ${deal.category}`;
       document.getElementById("modalMeta").textContent = `${deal.ticker} • Announced: ${deal.announcedDate} • Record Date: ${deal.recordDate}`;
 
-      const leftEl = document.getElementById("leftClauses");
-      const rightEl = document.getElementById("rightClauses");
-      leftEl.innerHTML = "";
-      rightEl.innerHTML = "";
+      const pairedEl = document.getElementById("pairedClauses");
+      pairedEl.innerHTML = "";
 
-      deal.clauses.forEach((c, idx) => {
+      deal.clauses.forEach(c => {
+        const pair = document.createElement("div");
+        pair.className = "clause-pair";
+
         const lItem = document.createElement("div");
         lItem.className = "clause-item";
-        lItem.dataset.idx = idx;
         lItem.textContent = c.original;
 
         const rItem = document.createElement("div");
         rItem.className = "clause-item";
-        rItem.dataset.idx = idx;
         rItem.textContent = c.plain;
 
-        const highlightPair = (active) => {
-          lItem.classList.toggle("highlight", active);
-          rItem.classList.toggle("highlight", active);
-        };
+        pair.addEventListener("mouseenter", () => pair.classList.add("highlight"));
+        pair.addEventListener("mouseleave", () => pair.classList.remove("highlight"));
+        pair.addEventListener("click", () => {
+          document.querySelectorAll(".clause-pair.highlight").forEach(el => {
+            if (el !== pair) el.classList.remove("highlight");
+          });
+          pair.classList.toggle("highlight");
+        });
 
-        lItem.addEventListener("mouseenter", () => highlightPair(true));
-        lItem.addEventListener("mouseleave", () => highlightPair(false));
-        rItem.addEventListener("mouseenter", () => highlightPair(true));
-        rItem.addEventListener("mouseleave", () => highlightPair(false));
-
-        leftEl.appendChild(lItem);
-        rightEl.appendChild(rItem);
+        pair.appendChild(lItem);
+        pair.appendChild(rItem);
+        pairedEl.appendChild(pair);
       });
 
       document.getElementById("modalPlaybook").textContent = deal.playbook;
