@@ -9,19 +9,19 @@ IST = timezone(timedelta(hours=5, minutes=30))
 ACTIONS_PATH = "actions.json"
 SCRIPS_FILE = "bse_scrips.json"  # Optional list of scrip codes/symbols
 
-# Keep events from this date onward
+# Keep events from this date onward (adjust if you want a narrower window)
 MIN_KEEP_DATE = datetime(2025, 1, 1).date()
 
-# Update this list with the exact BSE scrips you want tracked
+# Add or remove BSE scrip codes here as needed
 DEFAULT_SCRIPS = [
     "505192",  # SML Mahindra Ltd
     "532540",  # TCS
 ]
 
 
-def is_dividend_text(text: str) -> bool:
+def is_dividend(text: str) -> bool:
     t = (text or "").lower()
-    return bool(re.search(r"\b(dividend|interim div|final div|special div)\b", t))
+    return bool(re.search(r"\b(dividend|div\.?|interim\s*div|final\s*div|special\s*div)\b", t))
 
 
 def parse_loose_date(date_str: str):
@@ -44,16 +44,43 @@ def parse_loose_date(date_str: str):
     return None
 
 
-def should_keep_item(text_blob: str, ex_date: str = "", record_date: str = "", category: str = "") -> bool:
-    if (category or "").strip().lower() == "dividend":
-        return False
-    if is_dividend_text(text_blob):
+def map_category(purpose: str):
+    p = (purpose or "").strip()
+    low = p.lower()
+
+    if is_dividend(low):
+        return None
+
+    # Rights & Preferential issues (including warrants / QIP / preference shares)
+    if re.search(
+        r"\b(rights?|right\s+issue|rights\s+issue|preferential|preference|warrants?|qip)\b",
+        low,
+    ):
+        return "Rights / Preference"
+
+    # Buyback / OFS / Delisting
+    if re.search(r"\b(buy\s*-?\s*back|offer\s+for\s+sale|ofs|delist\w*)\b", low):
+        return "Buyback / OFS / Delisting"
+
+    # Demerger / Spin-off / Merger / Scheme
+    if re.search(
+        r"\b(demerger|spin\s*-?\s*off|spinoff|amalgamation|merger|scheme\s+of\s+arrangement)\b",
+        low,
+    ):
+        return "Demerger / Spin-off"
+
+    # Bonus / Split
+    if re.search(r"\b(bonus|split|sub\s*-?\s*division|stock\s+split)\b", low):
+        return "Split / Bonus"
+
+    return "Corporate Action"
+
+
+def should_keep_deal(purpose_or_summary: str, ex_date: str = "", record_date: str = "", category: str = "") -> bool:
+    if is_dividend(category) or is_dividend(purpose_or_summary):
         return False
 
-    parsed_ex = parse_loose_date(ex_date)
-    parsed_rd = parse_loose_date(record_date)
-    effective_date = parsed_ex or parsed_rd
-
+    effective_date = parse_loose_date(ex_date) or parse_loose_date(record_date)
     if effective_date and effective_date < MIN_KEEP_DATE:
         return False
 
@@ -69,57 +96,6 @@ def normalize_company_key(name: str) -> str:
     )
     cleaned = re.sub(r"[^a-z0-9]+", "", cleaned)
     return cleaned
-
-
-def map_category(purpose: str) -> str:
-    p = (purpose or "").lower()
-
-    if is_dividend_text(p):
-        return "Excluded"
-
-    # Rights / Preference
-    if any(
-        k in p
-        for k in [
-            "right issue",
-            "rights issue",
-            "right of equity",
-            "rights entitlement",
-            "preferential",
-            "preference share",
-            "issue of warrants",
-            "warrant",
-            "qip",
-        ]
-    ):
-        return "Rights / Preference"
-
-    # Buyback / OFS / Delisting
-    if any(k in p for k in ["buyback", "buy-back", "offer for sale", "delist"]) or re.search(
-        r"\bofs\b", p
-    ):
-        return "Buyback / OFS / Delisting"
-
-    # Demerger / Spin-off / Merger
-    if any(
-        k in p
-        for k in [
-            "demerger",
-            "spin off",
-            "spin-off",
-            "spinoff",
-            "amalgamation",
-            "merger",
-            "scheme of arrangement",
-        ]
-    ):
-        return "Demerger / Spin-off"
-
-    # Split / Bonus
-    if any(k in p for k in ["bonus", "split", "sub-division", "sub division", "stock split"]):
-        return "Split / Bonus"
-
-    return "Corporate Action"
 
 
 def build_dedup_key(company: str, category: str, ex_date: str, record_date: str) -> tuple:
@@ -141,9 +117,10 @@ def parse_bse_row(row: dict, scrip_code: str):
     payment_date = (row.get("payment_date") or "").strip()
 
     category = map_category(purpose)
-    if category == "Excluded" or not should_keep_item(
-        purpose, ex_date=ex_date, record_date=record_date, category=category
-    ):
+    if not category:
+        return None
+
+    if not should_keep_deal(purpose, ex_date=ex_date, record_date=record_date, category=category):
         return None
 
     slug_date = re.sub(r"[^0-9a-zA-Z]+", "", ex_date or record_date or "undated")
@@ -173,36 +150,40 @@ def parse_bse_row(row: dict, scrip_code: str):
     }
 
 
-def purge_unwanted_deals(deals: list) -> tuple[list, int]:
-    kept = []
+def clean_existing_deals(deals: list) -> tuple[list, int]:
+    cleaned = []
     removed = 0
     for d in deals:
         if not isinstance(d, dict):
             continue
-        cat = (d.get("category") or "").strip()
-        summary = d.get("summary", "")
-        ex_date = d.get("exDate", "")
-        record_date = d.get("recordDate", "")
 
-        # Normalize legacy category names if present
-        if cat in ("Rights Issue", "Preferential Issue"):
-            d["category"] = "Rights / Preference"
-            cat = "Rights / Preference"
+        raw_cat = (d.get("category") or "").strip()
+        summary = (d.get("summary") or "").strip()
+        ex_date = (d.get("exDate") or "").strip()
+        record_date = (d.get("recordDate") or "").strip()
 
-        if not should_keep_item(summary, ex_date=ex_date, record_date=record_date, category=cat):
+        if not should_keep_deal(summary, ex_date=ex_date, record_date=record_date, category=raw_cat):
             removed += 1
             continue
-        kept.append(d)
-    return kept, removed
+
+        remapped = map_category(f"{raw_cat} {summary}")
+        if not remapped:
+            removed += 1
+            continue
+
+        d["category"] = remapped
+        cleaned.append(d)
+
+    return cleaned, removed
 
 
 def load_actions_file(path: str) -> dict:
     if not os.path.exists(path):
-        return {"updatedAt": "", "source_status": "", "deals": []}
+        return {"updatedAt": "", "lastUpdated": "", "updated_at": "", "source_status": "", "deals": []}
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
-        return {"updatedAt": "", "source_status": "", "deals": []}
+        return {"updatedAt": "", "lastUpdated": "", "updated_at": "", "source_status": "", "deals": []}
     if not isinstance(data.get("deals"), list):
         data["deals"] = []
     return data
@@ -227,17 +208,17 @@ def get_scrip_list() -> list[str]:
     return DEFAULT_SCRIPS
 
 
-def sync_bse_to_actions(
-    scrip_codes: list[str],
-    actions_path: str = ACTIONS_PATH,
-    purge_existing_unwanted: bool = True,
-) -> dict:
-    payload = load_actions_file(actions_path)
-    existing_deals = payload["deals"]
+def stamp_time(payload: dict, now_str: str) -> None:
+    payload["updatedAt"] = now_str
+    payload["lastUpdated"] = now_str
+    payload["updated_at"] = now_str
 
-    removed_count = 0
-    if purge_existing_unwanted:
-        existing_deals, removed_count = purge_unwanted_deals(existing_deals)
+
+def sync_bse_to_actions(scrip_codes: list[str], actions_path: str = ACTIONS_PATH) -> dict:
+    payload = load_actions_file(actions_path)
+    now_str = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
+
+    existing_deals, removed_count = clean_existing_deals(payload["deals"])
 
     seen_keys = {
         build_dedup_key(
@@ -247,7 +228,6 @@ def sync_bse_to_actions(
             d.get("recordDate", ""),
         )
         for d in existing_deals
-        if isinstance(d, dict)
     }
 
     added = 0
@@ -283,12 +263,13 @@ def sync_bse_to_actions(
                 added += 1
 
         payload["deals"] = existing_deals
-        payload["updatedAt"] = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
+        stamp_time(payload, now_str)
         payload["source_status"] = (
             f"BSE sync ok (+{added} new, -{removed_count} removed, {len(existing_deals)} total deals)"
         )
     except Exception as exc:
         payload["deals"] = existing_deals
+        stamp_time(payload, now_str)
         payload["source_status"] = (
             f"BSE sync skipped ({type(exc).__name__}: {exc}); existing deals preserved"
         )
@@ -300,6 +281,5 @@ def sync_bse_to_actions(
 
 
 if __name__ == "__main__":
-    scrips = get_scrip_list()
-    result = sync_bse_to_actions(scrips)
-    print(result["source_status"])
+    result = sync_bse_to_actions(get_scrip_list())
+    print(result["source_status"], "|", result["updatedAt"])
