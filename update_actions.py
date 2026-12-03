@@ -1,12 +1,12 @@
 from datetime import datetime, timezone, timedelta
 import gzip
+import http.cookiejar
 import json
 from pathlib import Path
 import time
-import urllib.request
 import urllib.error
 import urllib.parse
-import http.cookiejar
+import urllib.request
 
 IST = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(IST)
@@ -206,4 +206,52 @@ def fetch_nse_corporate_actions():
             "exDate": ex_dt,
             "recordDate": rec_dt,
             "summary": f"{purpose} (Ex-Date: {ex_dt} | Record Date: {rec_dt})",
-            "playbook": f"Check T+1 settlement cut-off ahead of Ex-Date ({ex_dt})
+            "playbook": f"Check T+1 settlement cut-off ahead of Ex-Date ({ex_dt}) and Record Date ({rec_dt}) on NSE India.",
+            "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
+            "clauses": [
+                {
+                    "original": f"NSE Corporate Action ({symbol}): {purpose} | Ex: {ex_dt} | Record: {rec_dt}",
+                    "plain": f"Classified under {bucket}. Confirm T+1 eligibility before the Ex-Date.",
+                }
+            ],
+            "fullFilingDocument": f"Company: {comp}\nSymbol: {symbol}\nPurpose: {purpose}\nEx-Date: {ex_dt}\nRecord Date: {rec_dt}",
+        })
+    return deals
+
+
+def main():
+    collected = []
+    status = []
+
+    for label, fn in [("BSE", fetch_bse_announcements), ("NSE", fetch_nse_corporate_actions)]:
+        try:
+            items = fn()
+            collected.extend(items)
+            status.append(f"{label}: {len(items)} items")
+        except urllib.error.HTTPError as exc:
+            status.append(f"{label}: HTTPError {exc.code} ({exc.reason})")
+        except Exception as exc:
+            status.append(f"{label}: blocked/unavailable ({type(exc).__name__}: {exc})")
+
+    out_path = Path("actions.json")
+    existing_deals = []
+    if out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            raw_deals = prev.get("deals")
+            existing_deals = raw_deals if isinstance(raw_deals, list) else []
+        except Exception:
+            existing_deals = []
+
+    final_deals = collected if collected else existing_deals
+
+    payload = {
+        "last_updated_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
+        "source_status": " | ".join(status),
+        "deals": final_deals,
+    }
+    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
