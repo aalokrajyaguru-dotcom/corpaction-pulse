@@ -1,6 +1,8 @@
 from datetime import datetime, timezone, timedelta
+import gzip
 import json
 from pathlib import Path
+import time
 import urllib.request
 import urllib.error
 import urllib.parse
@@ -10,12 +12,28 @@ IST = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(IST)
 today_ist = now_ist.date()
 
-BSE_HEADERS = {
+BSE_PAGE_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+}
+
+BSE_API_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://www.bseindia.com/corporates/ann.html",
+    "Accept-Encoding": "gzip, deflate",
+    "Referer": "https://www.bseindia.com/",
     "Origin": "https://www.bseindia.com",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
 }
 
 NSE_HEADERS = {
@@ -24,6 +42,14 @@ NSE_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
 }
+
+
+def _read_response(resp) -> str:
+    raw_bytes = resp.read()
+    encoding = (resp.headers.get("Content-Encoding") or "").lower()
+    if "gzip" in encoding:
+        raw_bytes = gzip.decompress(raw_bytes)
+    return raw_bytes.decode("utf-8", errors="replace")
 
 
 def classify_action(text: str):
@@ -55,11 +81,28 @@ def fetch_bse_announcements():
 
     cj = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-    opener.addheaders = list(BSE_HEADERS.items())
 
-    opener.open("https://www.bseindia.com/corporates/ann.html", timeout=15).read()
+    page_req = urllib.request.Request("https://www.bseindia.com/corporates/ann.html", headers=BSE_PAGE_HEADERS)
+    with opener.open(page_req, timeout=15) as resp:
+        _read_response(resp)
 
-    raw = opener.open(url, timeout=20).read().decode("utf-8")
+    time.sleep(1)
+
+    last_err = None
+    raw = ""
+    for attempt in range(2):
+        try:
+            api_req = urllib.request.Request(url, headers=BSE_API_HEADERS)
+            with opener.open(api_req, timeout=20) as resp:
+                raw = _read_response(resp)
+            break
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if attempt == 0:
+                time.sleep(2)
+            else:
+                raise last_err
+
     data = json.loads(raw)
 
     deals = []
