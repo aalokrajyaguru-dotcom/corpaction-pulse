@@ -129,8 +129,81 @@ def fetch_bse_announcements():
     to_str = today_ist.strftime("%Y%m%d")
     to_iso = (today_ist + timedelta(days=30)).strftime("%Y%m%d")
 
+    ann_qs = f"?pageno=1&strCat=-1&strPrevDate={from_str}&strScrip=&strSearch=P&strToDate={to_str}&strType=C&subcategory=-1"
+    ca_qs = f"?fdate={today_ist.strftime('%Y%m%d')}&tdate={to_iso}&Purposecode=&Segment=Equity&Scripcode=&page=1"
+
     candidate_urls = [
-        (
-            "api-ann",
-            "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
-            f"?pageno=1&str
+        ("api-ann", "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w" + ann_qs),
+        ("api-ca", "https://api.bseindia.com/BseIndiaAPI/api/CorpActions/w" + ca_qs),
+        ("www-ann", "https://www.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w" + ann_qs),
+    ]
+
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+
+    for warm_url in [
+        "https://www.bseindia.com/",
+        "https://www.bseindia.com/corporates/ann.html",
+    ]:
+        try:
+            page_req = urllib.request.Request(warm_url, headers=BSE_PAGE_HEADERS)
+            with opener.open(page_req, timeout=15) as resp:
+                _read_response(resp)
+            time.sleep(0.8)
+        except Exception:
+            pass
+
+    errors = []
+    for tag, url in candidate_urls:
+        try:
+            api_req = urllib.request.Request(url, headers=BSE_API_HEADERS)
+            with opener.open(api_req, timeout=20) as resp:
+                raw = _read_response(resp)
+            data = json.loads(raw)
+            if isinstance(data, dict):
+                rows = data.get("Table") or data.get("table") or data.get("data") or []
+            elif isinstance(data, list):
+                rows = data
+            else:
+                rows = []
+            return _parse_bse_rows(rows)
+        except urllib.error.HTTPError as exc:
+            errors.append(f"{tag}:{exc.code}")
+        except Exception as exc:
+            errors.append(f"{tag}:{type(exc).__name__}")
+
+    raise RuntimeError(" | ".join(errors))
+
+
+def fetch_nse_corporate_actions():
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    opener.addheaders = list(NSE_HEADERS.items())
+    opener.open("https://www.nseindia.com/companies-listing/corporate-filings-actions", timeout=15).read()
+
+    to_dt = today_ist + timedelta(days=30)
+    url = (
+        "https://www.nseindia.com/api/corporates-corporateActions"
+        f"?index=equities&from_date={today_ist.strftime('%d-%m-%Y')}&to_date={to_dt.strftime('%d-%m-%Y')}"
+    )
+    rows = json.loads(opener.open(url, timeout=20).read().decode("utf-8"))
+
+    deals = []
+    for idx, row in enumerate(rows if isinstance(rows, list) else []):
+        purpose = (row.get("subject") or "").strip()
+        bucket = classify_action(purpose)
+        if not bucket:
+            continue
+        symbol = (row.get("symbol") or "").strip()
+        comp = (row.get("comp") or symbol or "NSE Listed Company").strip()
+        ex_dt = (row.get("exDate") or "-").strip()
+        rec_dt = (row.get("recDate") or ex_dt or "-").strip()
+        deals.append({
+            "id": f"nse-{symbol.lower() or idx}-{ex_dt}-{idx}",
+            "company": comp,
+            "ticker": f"NSE: {symbol}" if symbol else "NSE",
+            "category": bucket,
+            "exDate": ex_dt,
+            "recordDate": rec_dt,
+            "summary": f"{purpose} (Ex-Date: {ex_dt} | Record Date: {rec_dt})",
+            "playbook": f"Check T+1 settlement cut-off ahead of Ex-Date ({ex_dt})
