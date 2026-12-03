@@ -1,6 +1,6 @@
 {
   "last_updated_ist": "03 Dec 2026, 04:44 PM IST",
-  "source_status": "BSE sync ok (+0 new, -135 removed, 4 total deals)",
+  "source_status": "BSE sync ok (+1 new, -0 removed, 5 total deals)",
   "deals": [
     {
       "id": "nse-sukhjits-08-Dec-2026-0",
@@ -69,7 +69,21 @@
       "clauses": [],
       "fullFilingDocument": "",
       "source": "BSE"
+    },
+    {
+      "id": "bse-505192-20Nov2026-rights-issue",
+      "company": "SML Mahindra Ltd",
+      "ticker": "BSE:SMLMAH (505192)",
+      "category": "Rights Issue",
+      "exDate": "20 Nov 2026",
+      "recordDate": "20 Nov 2026",
+      "summary": "Right Issue of Equity Shares | Ex-Date: 20 Nov 2026 | Record Date: 20 Nov 2026",
+      "playbook": "",
+      "watchlist": false,
+      "clauses": [],
+      "fullFilingDocument": "",
+      "source": "BSE"
     }
   ],
-  "updatedAt": "2026-12-03 17:26 IST"
+  "updatedAt": "2026-12-03 17:37 IST"
 }
