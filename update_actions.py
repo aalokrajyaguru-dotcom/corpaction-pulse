@@ -7,15 +7,15 @@ from bse import BSE  # pip install -U bse
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ACTIONS_PATH = "actions.json"
-SCRIPS_FILE = "bse_scrips.json"  # Optional: ["505192", "532540", ...]
+SCRIPS_FILE = "bse_scrips.json"  # Optional list of scrip codes/symbols
 
-# Keep events from this date onward (adjust if you want a narrower window)
+# Keep events from this date onward
 MIN_KEEP_DATE = datetime(2025, 1, 1).date()
 
+# Update this list with the exact BSE scrips you want tracked
 DEFAULT_SCRIPS = [
     "505192",  # SML Mahindra Ltd
     "532540",  # TCS
-    "500209",  # Infosys
 ]
 
 
@@ -77,21 +77,30 @@ def map_category(purpose: str) -> str:
     if is_dividend_text(p):
         return "Excluded"
 
-    # Rights Issue
-    if any(k in p for k in ["right issue", "rights issue", "right of equity", "rights entitlement"]):
-        return "Rights Issue"
-
-    # Preferential Issue / Warrants / QIP / Allotment
-    if any(k in p for k in ["preferential", "preference share", "issue of warrants", "warrant", "qip"]):
-        return "Preferential Issue"
+    # Rights / Preference
+    if any(
+        k in p
+        for k in [
+            "right issue",
+            "rights issue",
+            "right of equity",
+            "rights entitlement",
+            "preferential",
+            "preference share",
+            "issue of warrants",
+            "warrant",
+            "qip",
+        ]
+    ):
+        return "Rights / Preference"
 
     # Buyback / OFS / Delisting
-    if any(k in p for k in ["buyback", "buy-back", "offer for sale", "delist"]):
-        return "Buyback / OFS / Delisting"
-    if re.search(r"\bofs\b", p):
+    if any(k in p for k in ["buyback", "buy-back", "offer for sale", "delist"]) or re.search(
+        r"\bofs\b", p
+    ):
         return "Buyback / OFS / Delisting"
 
-    # Demerger / Spin-off / Merger / Scheme
+    # Demerger / Spin-off / Merger
     if any(
         k in p
         for k in [
@@ -170,10 +179,15 @@ def purge_unwanted_deals(deals: list) -> tuple[list, int]:
     for d in deals:
         if not isinstance(d, dict):
             continue
-        cat = d.get("category", "")
+        cat = (d.get("category") or "").strip()
         summary = d.get("summary", "")
         ex_date = d.get("exDate", "")
         record_date = d.get("recordDate", "")
+
+        # Normalize legacy category names if present
+        if cat in ("Rights Issue", "Preferential Issue"):
+            d["category"] = "Rights / Preference"
+            cat = "Rights / Preference"
 
         if not should_keep_item(summary, ex_date=ex_date, record_date=record_date, category=cat):
             removed += 1
