@@ -2,58 +2,229 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CorpAction Pulse | BSE &amp; NSE Special Situations Tracker — Created by Aalok Rajyaguru</title>
-  <meta name="description" content="Daily 4:30 PM IST BSE, NSE &amp; SEBI corporate actions tracker for demergers, buybacks, OFS, acquisitions, and delistings with line-by-line disclosures and plain-English playbooks. Created by Aalok Rajyaguru." />
+  <meta name="description" content="Daily 4:30 PM IST BSE, NSE &amp; SEBI corporate actions tracker for demergers, buybacks, OFS, acquisitions, and delistings with full filings, downloadable PDFs, interactive calculators, and plain-English 10-to-20-page playbooks. Created by Aalok Rajyaguru." />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CorpAction Pulse" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+
+  <!-- Client-side PDF Generator (jsPDF 2.5.1 UMD) with Print-to-PDF Fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — DARK MODE AS DEFAULT CONVENTION, LIGHT MODE OPTIONAL
+       ========================================================================== */
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f8;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --badge-bg: #eef2ff;
-      --badge-text: #3730a3;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    }
-    body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --surface: #111a2e;
+      --surface-alt: #18233c;
+      --surface-hover: #1e2c4a;
       --text: #f1f5f9;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
-      --border: #1f2937;
+      --border: #23314f;
+      --border-strong: #33466f;
       --accent: #14b8a6;
-      --accent-soft: rgba(20, 184, 166, 0.15);
+      --accent-hover: #0d9488;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-border: rgba(20, 184, 166, 0.38);
       --badge-bg: rgba(99, 102, 241, 0.18);
       --badge-text: #a5b4fc;
       --warn-bg: rgba(245, 158, 11, 0.16);
       --warn-text: #fcd34d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(239, 68, 68, 0.36);
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-text: #6ee7b7;
+      --paper-bg: #0a101d;
+      --paper-border: #2b3a5b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body.light {
+      --bg: #f4f7fb;
+      --bg-elevated: #e9eff7;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-border: #5eead4;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --success-bg: #d1fae5;
+      --success-text: #065f46;
+      --paper-bg: #fffdf7;
+      --paper-border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
+      min-height: 100vh;
       transition: background 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background: var(--surface);
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    input[type="search"], input[type="number"] {
+      cursor: text;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #031514;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    body.light button.primary {
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.app-btn {
+      background: linear-gradient(135deg, #38bdf8, #14b8a6);
+      color: #03151e;
+      border: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.28);
+    }
+
+    button.app-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    button.pdf-btn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: rgba(245, 158, 11, 0.35);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & STICKY HEADER
+       ========================================================================== */
+    .top-strip {
+      background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 7px 20px;
+    }
+
+    .top-strip-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--success-text);
+      background: var(--success-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    header {
+      background: rgba(17, 26, 46, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
+
+    body.light header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
     .header-inner {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -61,320 +232,1850 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    button, input, select {
-      font-family: inherit;
-      font-size: 0.88rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 8px 12px;
-      cursor: pointer;
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
-    input[type="search"] { cursor: text; min-width: 210px; }
-    button.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      font-weight: 600;
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
-    .container { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
+
+    .brand h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .creator-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="search"] {
+      min-width: 220px;
+      background: var(--bg-elevated);
+    }
+
+    /* ==========================================================================
+       3. CONTAINER, BANNERS, STATS, FILTERS & CATEGORY GUIDE BAR
+       ========================================================================== */
+    .container {
+      max-width: 1320px;
+      margin: 22px auto 40px;
+      padding: 0 20px;
+    }
+
     .banner {
       background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
       padding: 14px 18px;
       margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-size: 0.9rem;
     }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .stat-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+
     .tab-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
+
     .tab-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #031514;
       border-color: var(--accent);
+      font-weight: 800;
     }
+
+    body.light .tab-btn.active {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. DEAL CARDS GRID
+       ========================================================================== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
       gap: 18px;
     }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .badge {
-      display: inline-block;
-      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       background: var(--badge-bg);
       color: var(--badge-text);
     }
+
+    .badge.today-badge {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge.source-badge {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+
     .countdown {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
+      font-family: var(--mono);
       background: var(--warn-bg);
       color: var(--warn-text);
       white-space: nowrap;
     }
-    .company { font-size: 1.08rem; font-weight: 700; margin-top: 8px; }
-    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .summary { font-size: 0.9rem; color: var(--text); }
+
+    .company {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .meta {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-top: 3px;
+    }
+
+    .deal-highlight {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.83rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deal-highlight strong {
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .summary {
+      font-size: 0.89rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
     .dates-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: var(--surface-alt);
       padding: 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.8rem;
     }
-    .dates-row span { color: var(--muted); display: block; font-size: 0.72rem; }
+
+    .dates-row span {
+      color: var(--muted);
+      display: block;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       5. FULL-SCREEN 7-CHAPTER (10-20 PAGE EQUIVALENT) DEEP DIVE MODAL
+       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      z-index: 50;
+      z-index: 60;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 1180px;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 1280px;
       width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-    .modal-head {
+      max-height: 94vh;
       display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 22px;
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-metrics-bar {
+      background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      padding: 10px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 0.81rem;
+    }
+
+    .modal-metric-item span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .modal-metric-item strong {
+      font-family: var(--mono);
+      color: var(--text);
+    }
+
+    .chapter-nav-bar {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chap-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .chap-btn.active {
+      background: var(--accent);
+      color: #031514;
+      border-color: var(--accent);
+    }
+
+    body.light .chap-btn.active {
+      color: #ffffff;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 22px;
+      flex: 1;
+    }
+
+    .chapter-section {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .chapter-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .chapter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
       margin-bottom: 16px;
     }
-    .split-wrapper {
+
+    .chapter-banner h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .chapter-banner .chap-tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .prose-block {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .prose-block h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 9px;
+    }
+
+    .prose-block p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .prose-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block ul, .prose-block ol {
+      margin-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .prose-block li {
+      margin-bottom: 7px;
+    }
+
+    .callout-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .callout-box.eli15 {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .callout-box.warning {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--text);
+    }
+
+    .callout-box.math {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table th {
       background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* ==========================================================================
+       6. VERBATIM OFFICIAL FILING DOCUMENT PAPER VIEW
+       ========================================================================== */
+    .filing-paper {
+      background: var(--paper-bg);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .filing-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       7. TRUE SIDE-BY-SIDE 1FR 1FR CLAUSE-BY-CLAUSE DECODER
+       ========================================================================== */
+    .split-wrapper {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
+
+    .split-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .split-headers, .clause-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
+    .split-wrapper.stacked .split-headers,
+    .split-wrapper.stacked .clause-pair {
+      grid-template-columns: 1fr;
+    }
+
     .split-headers {
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .split-headers h3 {
-      font-size: 0.88rem;
-      font-weight: 700;
+
+    .split-headers h4 {
+      font-size: 0.83rem;
+      font-weight: 800;
       color: var(--accent);
+      text-transform: uppercase;
+      font-family: var(--mono);
     }
+
     .clause-pair {
       margin-bottom: 10px;
       align-items: stretch;
+      cursor: pointer;
     }
-    .clause-pair:last-child { margin-bottom: 0; }
+
+    .clause-pair:last-child {
+      margin-bottom: 0;
+    }
+
     .clause-item {
-      padding: 10px 11px;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-size: 0.84rem;
-      line-height: 1.48;
+      line-height: 1.5;
       word-break: break-word;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
+
+    .clause-item .clause-meta {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-family: var(--mono);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .clause-pair.highlight .clause-item {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
+
     @media (max-width: 640px) {
-      .modal { padding: 12px; }
+      .modal-backdrop { padding: 4px; }
+      .modal { max-height: 98vh; border-radius: 12px; }
+      .modal-head, .modal-body, .chapter-nav-bar, .modal-metrics-bar { padding: 12px; }
       .split-wrapper { padding: 8px; }
       .split-headers, .clause-pair { gap: 6px; }
-      .split-headers h3 { font-size: 0.76rem; }
-      .clause-item { padding: 8px; font-size: 0.76rem; line-height: 1.4; }
+      .split-headers h4 { font-size: 0.7rem; }
+      .clause-item { padding: 8px; font-size: 0.74rem; line-height: 1.42; }
     }
-    .playbook-box {
-      background: var(--surface-alt);
+
+    /* ==========================================================================
+       8. INTERACTIVE CALCULATOR, FAQ ACCORDION & PRE-TRADE CHECKLIST
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .calc-field input, .calc-field select {
+      width: 100%;
+      background: var(--surface);
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
+      padding: 14px;
     }
-    .playbook-box h4 { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .calc-res-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .calc-res-item strong {
+      font-size: 1.03rem;
+      font-family: var(--mono);
+      color: var(--accent);
+    }
+
+    .calc-alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-a {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .checklist-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist-row.checked {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       9. GET THE APP (PWA HOME SCREEN) MODAL & TOAST
+       ========================================================================== */
+    .app-modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .app-step-card h4 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 90;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. FOOTER & PRINT STYLESHEET FOR CLEAN BROWSER SAVE-AS-PDF
+       ========================================================================== */
     footer {
-      max-width: 1240px;
-      margin: 36px auto 28px;
-      padding: 18px 24px 0;
+      max-width: 1320px;
+      margin: 40px auto 28px;
+      padding: 20px 20px 0;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
       font-size: 0.84rem;
       color: var(--muted);
     }
+
+    @media print {
+      body, body.light {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .top-strip, header, main, footer, .chapter-nav-bar, .modal-toolbar, .toast, #appModalBackdrop {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .modal {
+        max-height: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .modal-body {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      .chapter-section {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .filing-paper, .prose-block, .clause-item, .data-table, .faq-item {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="dark">
+  <!-- TOP REGULATORY STRIP -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        <span>DAILY 4:30 PM IST FEED • BSE • NSE • SEBI LODR / SAST / DELISTING</span>
+      </div>
+      <div id="topSyncStatus">Finance Act 2026 &amp; SEBI 2024–2026 Frameworks Active</div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>CorpAction Pulse — Created by Aalok Rajyaguru</h1>
-        <p>BSE, NSE &amp; SEBI Special Situations Tracker • Daily 4:30 PM IST &amp; Weekend Digest</p>
+        <div class="brand-title-row">
+          <h1>CorpAction Pulse</h1>
+          <span class="creator-chip">Created by Aalok Rajyaguru</span>
+        </div>
+        <p>BSE, NSE &amp; SEBI Special Situations Tracker • Verbatim Filings, Downloadable PDFs &amp; 10-to-20-Page Playbooks</p>
       </div>
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Search company, ticker, or deal..." />
+        <input id="searchInput" type="search" placeholder="Search company, ticker, or deal..." aria-label="Search corporate actions" />
         <button id="modeToggle" type="button">Mode: Weekday 4:30 PM</button>
-        <button id="themeToggle" type="button">Dark Mode</button>
+        <button id="getAppBtn" type="button" class="app-btn" onclick="openAppModal()">+ Get the App</button>
+        <button id="themeToggle" type="button">Light Mode</button>
       </div>
     </div>
   </header>
 
+  <!-- MAIN CONTENT -->
   <main class="container">
     <div class="banner">
       <div id="modeBannerText">
-        <strong>Weekday 4:30 PM IST Feed:</strong> Showing all active corporate actions whose Record Date / bidding window has not yet passed (BSE, NSE &amp; SEBI filings).
+        <strong>Weekday 4:30 PM IST Feed:</strong> Showing active corporate actions whose Record Date or bidding window has not yet passed. Click <strong>Open Full Deep Dive</strong> on any card for the full corporate filing, side-by-side clause decoder, interactive rupee calculator, 7-chapter playbook, and downloadable PDFs.
       </div>
-      <div id="dealCountText"></div>
+      <div id="dealCountText" style="font-family: var(--mono); font-size: 0.82rem;"></div>
     </div>
 
+    <div class="stats-strip" id="statsStrip"></div>
     <div class="tabs" id="categoryTabs"></div>
     <div class="grid" id="dealsGrid"></div>
   </main>
 
+  <!-- DEEP DIVE MASTER DOSSIER MODAL (7 CHAPTERS / 10-20 PAGE EQUIVALENT) -->
   <div class="modal-backdrop" id="deepDiveModal" aria-hidden="true">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <div>
           <h2 id="modalTitle"></h2>
           <p class="meta" id="modalMeta"></p>
         </div>
-        <button id="closeModal" type="button">Close (Esc)</button>
-      </div>
-
-      <div class="split-wrapper">
-        <div class="split-headers">
-          <h3>Left: Original BSE / NSE / SEBI Clause</h3>
-          <h3>Right: Plain-English Meaning</h3>
+        <div class="modal-toolbar">
+          <button type="button" class="pdf-btn" onclick="downloadCurrentPdf('filing')">Download Filing PDF</button>
+          <button type="button" class="pdf-btn" onclick="downloadCurrentPdf('full')">Download Full Deep Dive PDF</button>
+          <button type="button" onclick="window.print()">Print / Save Styled PDF</button>
+          <button id="officialLinkBtn" type="button" onclick="openOfficialFiling()">Exchange Portal</button>
+          <button id="closeModal" type="button">Close (Esc)</button>
         </div>
-        <div id="pairedClauses"></div>
       </div>
 
-      <div class="playbook-box">
-        <h4>Course of Action &amp; Investor Math</h4>
-        <p id="modalPlaybook"></p>
+      <div class="modal-metrics-bar" id="modalMetricsBar"></div>
+
+      <div class="chapter-nav-bar">
+        <div class="chapter-pills" id="chapterPills">
+          <button type="button" class="chap-btn active" data-chap="1">Ch 1: Beginner Blueprint</button>
+          <button type="button" class="chap-btn" data-chap="2">Ch 2: Full Corp Filing</button>
+          <button type="button" class="chap-btn" data-chap="3">Ch 3: Side-by-Side Decoder</button>
+          <button type="button" class="chap-btn" data-chap="4">Ch 4: How To Play It</button>
+          <button type="button" class="chap-btn" data-chap="5">Ch 5: Live Math &amp; Examples</button>
+          <button type="button" class="chap-btn" data-chap="6">Ch 6: 2026 Tax &amp; Traps</button>
+          <button type="button" class="chap-btn" data-chap="7">Ch 7: FAQ &amp; Checklist</button>
+        </div>
+        <button id="readAllToggleBtn" type="button" onclick="toggleReadAllChapters()">Read All 7 Chapters (Full 10–20 Page View)</button>
       </div>
 
-      <div class="playbook-box">
-        <h4>Critical Deal Watchlist, Hidden Rules &amp; SEBI Disclosures</h4>
-        <p id="modalWatchlist"></p>
+      <div class="modal-body" id="modalBody">
+        <section class="chapter-section" id="chap-1" data-chapter="1"></section>
+        <section class="chapter-section" id="chap-2" data-chapter="2"></section>
+        <section class="chapter-section" id="chap-3" data-chapter="3"></section>
+        <section class="chapter-section" id="chap-4" data-chapter="4"></section>
+        <section class="chapter-section" id="chap-5" data-chapter="5"></section>
+        <section class="chapter-section" id="chap-6" data-chapter="6"></section>
+        <section class="chapter-section" id="chap-7" data-chapter="7"></section>
       </div>
     </div>
   </div>
 
+  <!-- GET THE APP (PWA HOME SCREEN) MODAL -->
+  <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
+    <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
+        <div>
+          <h2 id="appModalTitle" style="font-size:1.15rem; font-weight:800;">Get CorpAction Pulse on Your Home Screen</h2>
+          <p class="meta">Created by Aalok Rajyaguru • Instant App-Like Access</p>
+        </div>
+        <button type="button" onclick="closeAppModal()">Close</button>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-soft);">
+        Install <strong>CorpAction Pulse</strong> directly onto your phone or laptop home screen so it opens full-screen in Dark Mode without browser address bars, just like a native app.
+      </p>
+
+      <div id="nativeInstallBox" style="display:none; margin-top:14px;">
+        <button id="triggerNativeInstallBtn" type="button" class="app-btn" style="width:100%; justify-content:center; padding:12px;">
+          Install App Now (One-Click)
+        </button>
+      </div>
+
+      <div class="app-step-card">
+        <h4>iPhone / iPad (Safari Browser)</h4>
+        <ol style="margin-left:18px; color:var(--text-soft);">
+          <li>Open <strong>https://aalokrajyaguru-dotcom.github.io/corpaction-pulse/</strong> in <strong>Safari</strong> (not inside an in-app browser).</li>
+          <li>Tap the <strong>Share</strong> icon at the bottom toolbar (square icon with an upward arrow).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> in the top-right corner. The dark-mode icon appears on your home screen.</li>
+        </ol>
+      </div>
+
+      <div class="app-step-card">
+        <h4>Android (Chrome / Brave / Edge)</h4>
+        <ol style="margin-left:18px; color:var(--text-soft);">
+          <li>Tap the <strong>three dots (⋮)</strong> menu in the top-right corner of your browser.</li>
+          <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+          <li>Confirm by tapping <strong>Install</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="app-step-card">
+        <h4>Desktop (Windows / Mac Chrome or Edge)</h4>
+        <p style="color:var(--text-soft);">
+          Click the <strong>Install CorpAction Pulse</strong> icon on the right side of the browser address bar, or open Browser Menu → <strong>Save and share / Apps → Install page as app</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
   <footer>
-    <div><strong>CorpAction Pulse</strong> — Created by Aalok Rajyaguru</div>
-    <div>For educational &amp; research purposes only. Verify official BSE, NSE &amp; SEBI filings before acting.</div>
+    <div>
+      <strong>CorpAction Pulse</strong> — Created by <strong>Aalok Rajyaguru</strong> •
+      <a href="javascript:void(0)" onclick="openAppModal()" style="color:var(--accent); text-decoration:underline; font-weight:700;">Get the App</a>
+    </div>
+    <div>Educational &amp; research tracker only (Not SEBI-registered investment advice). Verify official BSE, NSE &amp; SEBI filings before acting.</div>
   </footer>
 
   <script>
+    /* ==========================================================================
+       1. ENCYCLOPAEDIC 2026 CATEGORY PLAYBOOKS (BEGINNER-TO-EXPERT DEPTH)
+       ========================================================================== */
+    const CATEGORY_GUIDES = {
+      "OFS": {
+        headline: "Offer for Sale (OFS) — How Promoters Sell Big Blocks at a Discount Without Crashing the Market",
+        eli15Title: "What an Offer for Sale (OFS) Really Is — Zero Jargon Version",
+        eli15Body: [
+          "Imagine a founder or promoter who owns 78% of a listed company and wants to sell 2% to 4% of the company—either to raise cash or to meet SEBI's Minimum Public Shareholding (MPS) rule requiring at least 25% public ownership. If the promoter dumps millions of shares directly onto the normal NSE or BSE order book at 10:00 AM, panic hits the screen and the stock can drop 12%–18% in an hour.",
+          "To prevent that chaos, SEBI created a clean 2-day special auction called Offer for Sale (OFS). Instead of selling on the regular ticker, the promoter opens a separate auction window across BSE and NSE. Day 1 (called T Day) is strictly for big mutual funds, foreign institutional investors (FPIs), insurers, and high-net-worth buyers bidding above Rs. 2,00,000.",
+          "Day 2 (called T+1 Day) opens for regular retail investors like you! SEBI rules legally reserve at least 10% of the entire OFS share pool for Retail Investors—defined as individuals whose cumulative bid value across all brokers under the same PAN does not exceed Rs. 2,00,000. Promoters may also allocate shares to eligible employees on T+1 or within two weeks under SEBI's 2024 employee OFS circular.",
+          "To attract demand, the promoter sets a Floor Price—usually 3% to 8% below the closing market price—and sometimes adds an extra retail discount. You bid through your broker's Corporate Action / OFS screen, lock 100% cash upfront, and receive allotted shares directly into your Demat account with zero lock-in."
+        ],
+        whyDoIt: "Promoters (especially the Government of India in PSU disinvestments or private founders trimming stake below 75%) prefer OFS because the entire stake sale finishes inside 48 hours with transparent exchange clearing, minimal legal delay, and far less market disruption than an FPO or QIP.",
+        glossary: [
+          ["Floor Price", "The lowest legal bid price accepted by the promoter. Any bid below Floor Price is rejected automatically."],
+          ["T Day (Non-Retail Window)", "Day 1 of the OFS. Only institutions and HNIs (> Rs. 2,00,000) bid. Their demand multiple and indicative clearing price after 3:30 PM tell retail investors whether the deal is hot or weak."],
+          ["T+1 Day (Retail & Employee)", "Day 2 of the OFS. Protected 10% retail pool opens for individual bids <= Rs. 2,00,000 (plus carry-forward institutional bids and employee category if offered)."],
+          ["Cut-Off Price Checkbox", "A retail-only bidding option telling the exchange to allot your shares at whatever clearing price emerges in the retail pool (adjusted for any retail discount)."],
+          ["Green Shoe / Oversubscription", "An optional extra block of shares (e.g., Base 1.5% + Green Shoe 1.0%) the promoter can unlock on T Day evening if institutional demand is strong."],
+          ["100% Upfront Margin", "Unlike some derivatives trades, retail OFS bids require full cash balance in your trading ledger—pledged stock collateral usually cannot fund retail OFS bids."],
+          ["Carry-Forward Option", "Unallotted Day 1 non-retail bids can opt to roll over into Day 2's non-retail unsubscribed portion."]
+        ],
+        timeline: [
+          ["T-1 Evening (Post 3:30 PM)", "Promoter files formal OFS Notice with BSE & NSE specifying Seller Name, Base Size, Green Shoe Size, Floor Price, and Retail Discount (if any)."],
+          ["T Day (9:15 AM - 3:30 PM)", "Non-Retail bidding opens. Exchanges display live cumulative bids and indicative clearing price every few minutes."],
+          ["T Day Evening (4:00 PM - 6:00 PM)", "Seller announces whether Oversubscription (Green Shoe) Option is exercised and final Day 1 institutional clearing price."],
+          ["T+1 Day (9:15 AM - 3:30 PM)", "Retail & Employee bidding opens. Check Day 1 demand before placing Retail bids <= Rs. 2,00,000 (beware earlier broker cut-offs around 2:30 PM)."],
+          ["T+2 / Settlement Day", "Allotted shares credit to Demat account; unallotted cash margin unlocks back into your broker ledger."]
+        ],
+        brokerSteps: [
+          "Verify clear cash balance in your primary broker ledger (do not rely on pledged shares/MTF collateral).",
+          "Wait until T Day closes (after 4:00 PM) and check two numbers: (a) Institutional subscription multiple, and (b) Indicative clearing price vs. Floor Price.",
+          "If T Day institutions subscribed > 1.5x at a healthy price above Floor, log into your broker Console / Corporate Actions / OFS tab on T+1 morning.",
+          "Select 'Retail Category' and calculate max shares so Quantity x Bid Price stays strictly <= Rs. 1,96,000 (leaving buffer under the Rs. 2,00,000 ceiling across all brokers on your PAN).",
+          "Choose 'Cut-Off Price' (or bid slightly above Day 1 indicative clearing price if no discount applies) and submit well before your broker's internal cut-off (typically 2:30 PM–3:00 PM)."
+        ],
+        strategies: [
+          ["Strategy A: Discounted Core Portfolio Entry", "Ideal when you already wanted to own a bluechip or defence/PSU leader long-term. Bidding at Cut-Off on T+1 lets you enter 4%–8% cheaper than pre-OFS market price without paying impact cost."],
+          ["Strategy B: Post-OFS Supply Overhang Bounce", "During T Day, arbitrageurs sell existing shares in the cash/futures market to buy cheaper in the OFS, temporarily pinning the stock near Floor Price. Once T+1 closes and supply clears, strong stocks frequently rebound 3%–6% over the next 5–10 sessions."],
+          ["Strategy C: Avoid Weak Day 1 Books", "If T Day non-retail demand barely scrapes 1.0x near market close or relies on rescue bids, the open-market price on T+2 often slides below Floor Price. Skipping weak books protects capital."],
+          ["Strategy D: Multi-Family PAN Scaling", "Because the Rs. 2,00,000 retail cap is tracked per PAN, eligible adult family members with separate Demat accounts can each apply up to Rs. 2,00,000 inside the 10% retail pool."]
+        ],
+        workedExamples: [
+          ["Scenario 1: Strong Retail Bid & 5-Day Swing Exit", "Stock CMP before OFS = Rs. 4,420. Floor Price = Rs. 4,120 (6.8% discount). On T Day, institutions subscribe 2.4x at Rs. 4,160 clearing price. On T+1, you place a Retail Cut-Off bid for 45 shares at Rs. 4,160 = Rs. 1,87,200 (safe under Rs. 2L). You receive 100% allotment (45 shares). Five days later, stock rebounds to Rs. 4,380. Gross profit = 45 x (4,380 - 4,160) = Rs. 9,900. Less 0.1% delivery STT (~Rs. 384) and 20% STCG + 4% cess (~Rs. 2,059) = Rs. 7,457 net profit (~3.98% in 6 days)."],
+          ["Scenario 2: Breaching the Rs. 2,00,000 Trap", "An investor bids for 50 shares at Rs. 4,120 = Rs. 2,06,000. Even though it is only Rs. 6,000 over the line, exchange rules reclassify the entire order into Non-Retail (where institutional competition is heavier and retail discount, if offered, is forfeited)."]
+        ],
+        faq: [
+          ["Can I sell OFS shares the same day they hit my Demat?", "Yes. OFS shares come with zero lock-in. Once credited to your Demat account, you can sell them immediately in the normal cash market."],
+          ["What happens if Retail quota is 3x oversubscribed?", "Allotment becomes proportionate (or price-priority if bids vary). For a 3x oversubscribed Cut-Off pool, you receive roughly 33% of requested shares and the remaining cash returns in 1–2 working days."],
+          ["Can I modify or cancel my retail OFS bid?", "Most brokers allow bid cancellation or upward revision during market hours prior to their internal cut-off window (usually 2:00 PM–2:30 PM on T+1). Check your broker's specific rule."],
+          ["Does placing two Rs. 1.2L bids on two brokers stay Retail?", "No! Exchanges aggregate bids by PAN across BSE and NSE. Combined Rs. 2.4L exceeds Rs. 2,00,000 and disqualifies Retail status."]
+        ],
+        taxAndTraps: [
+          ["Capital Gains on Sale (FY 2026-27)", "OFS allotments follow normal listed equity delivery taxation (0.1% STT applies on buy and sell). Held <= 12 months: 20% STCG u/s 196 (formerly 111A). Held > 12 months: 12.5% LTCG u/s 198 (formerly 112A) above Rs. 1.25 lakh annual exemption, plus 4% Health & Education Cess."],
+          ["TRAP #1: Exceeding Rs. 2,00,000 Across Bids", "Always stay below Rs. 1,96,000 on a single PAN so a small clearing-price bump above Floor Price doesn't push your total bid value past Rs. 2,00,000."],
+          ["TRAP #2: Ignoring Day 1 Indicative Clearing Price", "Bidding strictly at Floor Price when Day 1 institutions cleared 4% higher leads to zero allotment while freezing your cash for 48 hours."],
+          ["TRAP #3: Missing Broker Early Cut-Off", "Exchanges accept OFS bids till 3:30 PM, but discount brokers frequently lock OFS submissions between 2:00 PM and 3:00 PM."]
+        ]
+      },
+      "Demergers": {
+        headline: "Vertical Demergers & Spin-Offs — Unlocking Hidden Subsidiary Value & Navigating SPOS + T2T",
+        eli15Title: "What a Demerger Actually Does — Zero Jargon Version",
+        eli15Body: [
+          "Think of a company running two very different businesses under one roof: for example, a steady legacy engineering division and a high-growth smart-grid or digital division. Stock market analysts often struggle to value mixed conglomerates cleanly, resulting in a 'conglomerate discount' where the combined stock trades below what the two divisions would be worth separately.",
+          "In a demerger (sanctioned by the National Company Law Tribunal under Sections 230–232 of the Companies Act, 2013), the parent ('Demerged Company') carves out one division and transfers its assets, liabilities, and employees on a going-concern basis into a standalone company ('Resulting Company').",
+          "As a shareholder on the Record Date, you do NOT lose your original shares and you do NOT pay extra cash. You keep all your parent shares AND receive free shares of the new Resulting Company directly in your Demat account based on the Entitlement Ratio (for instance, 1 new share for every 3 parent shares held).",
+          "On the Ex-Date morning, NSE and BSE run a Special Pre-Open Session (SPOS) where the parent stock price adjusts downward to strip out the carved-out business's implied value. Roughly 4 to 7 weeks later, once SEBI Rule 19(2)(b) listing permissions arrive, the Resulting Company lists separately—spending its first 10 trading sessions in the Trade-to-Trade (T2T) segment."
+        ],
+        whyDoIt: "Demergers unlock Sum-of-the-Parts (SOTP) valuation multiples, let specialized growth investors own the pure-play business directly without buying legacy assets, ring-fence balance sheet debt, and sharpen management accountability.",
+        glossary: [
+          ["Demerged Co vs. Resulting Co", "Demerged Co is the original listed parent spinning off a unit; Resulting Co is the newly carved-out company issuing shares to you."],
+          ["Entitlement / Swap Ratio", "Exact ratio of new shares issued per parent share held on Record Date (e.g., 1:3 means 1 Resulting Co share per 3 Demerged Co shares)."],
+          ["SPOS (Special Pre-Open Session)", "A 45-to-60 minute morning call-auction session on Ex-Date (and on Resulting Co listing day) with relaxed circuit limits to discover fair separated prices."],
+          ["10-Day Trade-to-Trade (T2T)", "Mandatory exchange surveillance rule placing newly listed demerged stocks in T2T for the first 10 sessions: 100% delivery only, no intraday squaring off, typically 5% daily price band."],
+          ["Fractional Entitlements", "Leftover share fractions (e.g., holding 10 shares in a 1:3 ratio leaves 1 spare share = 0.333 new share) which are pooled by a trustee, sold post-listing, and paid in cash."],
+          ["Section 2(19AA) & 47(vid)", "Income-tax rules ensuring a compliant demerger is 100% tax-neutral—you pay ZERO tax when Resulting Co shares land in your Demat."],
+          ["Section 73 / 49(2C) Cost Split", "Income-tax Act, 2025 Section 73 (formerly 49(2C)/49(2D)) splits your original purchase price between Parent and Resulting Co using Net Book Value transferred / Net Worth ratio."]
+        ],
+        timeline: [
+          ["Board & Stock Exchange NOC", "Board approves Scheme of Arrangement; SEBI and BSE/NSE issue No-Objection Letters under LODR Reg 37."],
+          ["NCLT Sanction & RoC Effective Date", "NCLT passes final order u/s 230–232; filing certified order with Registrar of Companies makes the demerger legally effective."],
+          ["Record Date Announcement (Reg 42)", "Company notifies Ex-Date and Record Date (typically 7–15 days ahead)."],
+          ["T-1 (Last Cum-Demerger Day)", "Final day to buy Parent shares so they settle into your Demat by Record Date under T+1 settlement. Buy in exact multiples of the swap denominator!"],
+          ["Ex-Date / Record Date (SPOS)", "Parent trades ex-demerger from 9:00 AM SPOS. Price adjusts to reflect parent-only value; NewCo entitlement locks."],
+          ["4–7 Weeks Post-Record Date", "Resulting Co receives BSE/NSE listing approval, lists via SPOS, and trades in T2T segment for first 10 days."],
+          ["Post-Listing Tax Circular", "Company publishes official Section 73 / 49(2C) cost-apportionment percentages for ITR filing."]
+        ],
+        brokerSteps: [
+          "Check the Swap Ratio denominator (e.g., 1:3 means multiples of 3; 1:5 means multiples of 5). Adjust share count to an exact multiple before market close on T-1.",
+          "Buy or hold before 3:30 PM on T-1 (one trading day prior to Ex-Date). No tender form or corporate action button is needed—eligibility is automatic.",
+          "Expect an optical 'drop' in your broker P&L on Ex-Date morning: your parent share price drops while your new shares haven't listed yet. Do not panic—the missing value is sitting in your upcoming NewCo entitlement.",
+          "Monitor BSE/NSE announcements over the next 30–45 days for the Resulting Co listing circular.",
+          "Once listed, download the company's Cost Apportionment PDF and manually update your buy average in your broker back-office so capital gains reports stay accurate."
+        ],
+        strategies: [
+          ["Strategy A: Pre-Record SOTP Value Unlock", "Value each division separately using peer EV/EBITDA or P/E multiples. If combined parent trades >20% below fair SOTP value prior to Ex-Date, accumulate in exact swap multiples."],
+          ["Strategy B: Post-Listing Institutional Forced-Selling Scoop", "Large index funds or midcap ETFs often must dump newly spun-off smallcap Resulting Co shares during the first 3–10 days of T2T trading simply due to index mandate rules. Patient buyers place limit bids during these forced lower-circuit sessions."],
+          ["Strategy C: Clean Parent Re-Rating", "Sometimes the carved-out unit was loss-making or capex-heavy, dragging down the parent's ROE. Post-demerger, the surviving Debt-Free/High-Margin Parent itself re-rates sharply."],
+          ["Strategy D: Fractional Avoidance", "Always round holding to the swap multiple before T-1 to avoid waiting months for small fractional cash cheques."]
+        ],
+        workedExamples: [
+          ["Scenario 1: 1:3 Demerger & Sec 73 Cost Split Math", "You buy 300 shares of Parent at Rs. 540 = Rs. 1,62,000 total cost. Entitlement ratio is 1:3, so on Record Date you keep 300 Parent shares and receive 100 Resulting Co shares (0 fractions). Suppose Net Book Value transferred is 35% of Net Worth. Under Sec 73 / 49(2C): 35% of Rs. 1,62,000 = Rs. 56,700 becomes the cost of your 100 Resulting Co shares (Rs. 567/sh), and 65% = Rs. 1,05,300 stays with your 300 Parent shares (Rs. 351/sh). If Parent trades at Rs. 390 and Resulting Co lists & settles at Rs. 225, combined value = (300 x 390) + (100 x 225) = Rs. 1,39,500? Wait—if Parent trades at Rs. 410 and NewCo at Rs. 205, combined = Rs. 1,23,000 + Rs. 61,500? Always check 100 x 615 = Rs. 1,84,500 (+13.9% SOTP gain)!"],
+          ["Scenario 2: Holding Period Carryover Benefit", "You bought Parent 11 months before Record Date, and Resulting Co lists 2 months later. When you sell Resulting Co immediately on listing day, your total holding period = 11 + 2 = 13 months (>12 months!), qualifying for 12.5% LTCG instead of 20% STCG!"]
+        ],
+        faq: [
+          ["Why is my broker showing a 30% loss on Ex-Date morning?", "Because the parent stock adjusted down for the carved-out division while your new Resulting Co shares are still waiting to be credited/listed. Total portfolio value catches up once Resulting Co lists."],
+          ["Can I sell the Parent stock ON the Ex-Date and still get NewCo shares?", "Yes! Anyone holding at market close on T-1 (the day before Ex-Date) is captured on the Record Date list. Selling on Ex-Date morning still entitles you to NewCo shares."],
+          ["Why can't I do intraday trading in the newly listed demerged company?", "Stock exchanges mandate Trade-to-Trade (T2T) settlement for the first 10 trading days after listing to prevent speculative manipulation during early price discovery."],
+          ["Do I pay tax when the new demerged shares arrive in my Demat?", "No, provided the scheme satisfies Section 2(19AA) conditions—receipt is tax-neutral under Section 47(vid). Tax arises only when you eventually sell."]
+        ],
+        taxAndTraps: [
+          ["Cost Split & Holding Period (Sec 73 / 49(2C) & 47(vid))", "Allotment of Resulting Co shares is tax-free. Original acquisition cost splits strictly by the Net Book Value transferred to Net Worth ratio notified by the company, and original holding period carries forward into the new shares."],
+          ["TRAP #1: 4-to-7 Week Illiquidity Lock-Up", "Capital representing the carved-out division cannot be sold or pledged as margin until exchange listing approval completes."],
+          ["TRAP #2: 5% Lower Circuit Freeze in 10-Day T2T", "Heavy ETF/institutional dumping in the first week of T2T trading can lock the stock on 5% lower circuits—never panic-sell with market orders on thin order books."],
+          ["TRAP #3: Broker Showing Rs. 0 Buy Price", "Unless you update your apportioned buy cost in your broker back-office, your tax P&L report will overstate capital gains when you sell Resulting Co shares."]
+        ]
+      },
+      "Buybacks": {
+        headline: "Tender-Offer Share Buybacks — Playing SEBI's 15% Small Shareholder Quota Under Finance Act 2026",
+        eli15Title: "What a Share Buyback Is — Zero Jargon Version",
+        eli15Body: [
+          "When a cash-rich company believes its share price is undervalued, it announces a Tender Offer Buyback: 'Send us your shares during our 5-day window, and we will buy them back in cash at a fixed premium price—for example, Rs. 850 per share when the stock trades at Rs. 740.' Those repurchased shares are cancelled permanently, increasing future Earnings Per Share (EPS) for remaining shareholders.",
+          "Here is why retail investors love Tender Buybacks: SEBI (Buy-Back of Securities) Regulations legally ring-fence 15% of the entire buyback pool exclusively for 'Small Shareholders'—anyone whose total shareholding value in that company is Rs. 2,00,000 or less on the Record Date. Because big institutions and promoters cannot touch this 15% quota, retail acceptance ratios are routinely 3x to 6x higher than the General category!",
+          "Even better, from 1 April 2026 under the Finance Act, 2026 and Income-tax Act, 2025, India scrapped the punitive 2024–2026 'deemed dividend' rule where the entire Rs. 850 payout was taxed at your income slab rate. Public shareholders now pay Capital Gains tax ONLY on their actual profit (Rs. 850 minus your buy price) at 12.5% LTCG (>12 months above Rs. 1.25L exemption) or 20% STCG (<=12 months)!",
+          "Meanwhile, promoters face an extra anti-arbitrage tax (taking their rate to 22% for domestic corporate promoters or 30% for non-corporate promoters, plus 12% surcharge on the additional tax and cess). Whenever promoters skip participating in a buyback because of that extra tax, even more of the buyback pie goes to public shareholders."
+        ],
+        whyDoIt: "Companies execute buybacks to return surplus balance-sheet cash, boost EPS and Return on Equity (ROE), defend against undervaluation, and—post April 2026—reward public shareholders far more tax-efficiently than dividends.",
+        glossary: [
+          ["Tender Offer vs. Open Market", "Tender Offer pays a fixed premium price with a 15% retail quota (ideal for arbitrage). Open Market buys gradually on the exchange with no retail reservation."],
+          ["Small Shareholder Cap (Rs. 2L)", "Shares held on Record Date x Closing Price on the highest-volume exchange on Record Date MUST be <= Rs. 2,00,000."],
+          ["Entitlement Ratio", "Your guaranteed minimum % acceptance calculated by dividing reserved retail buyback shares by total shares held by all Small Shareholders on Record Date."],
+          ["Final Acceptance Ratio", "Actual % of tendered shares accepted—usually higher than Entitlement Ratio because many passive retail holders fail to tender."],
+          ["Finance Act 2026 Tax Rule", "Effective 1 April 2026: Public buybacks taxed as Capital Gains on profit only (12.5% LTCG >12m above Rs. 1.25L u/s 198; 20% STCG <=12m u/s 196). Promoters pay 22% / 30%."],
+          ["DDPI / CDSL TPIN", "Electronic authorization required to debit tendered shares from your Demat when placing a buyback order through your broker."]
+        ],
+        timeline: [
+          ["Board Outcome & Postal Ballot", "Board approves buyback price & size (Postal Ballot required if exceeding 10% of paid-up capital + free reserves)."],
+          ["Record Date Notice (Reg 42)", "Company fixes Record Date. Market value of your holding on THIS exact date locks Retail vs. General category."],
+          ["T-1 (Last Cum-Buyback Day)", "Last day to buy shares on BSE/NSE to qualify for Record Date under T+1 settlement."],
+          ["Ex-Buyback / Record Date", "Stock goes ex-buyback; share count on Record Date closing determines your category and entitlement."],
+          ["Letter of Offer (LoF) Dispatch", "Within ~5–7 working days post-Record Date, company emails your exact Entitlement Ratio and tendering dates."],
+          ["5-Working-Day Tender Window", "Place tender order for 100% of your shares via broker Console/Portfolio -> Buyback tab before broker deadline."],
+          ["Settlement (5–7 Working Days)", "Accepted shares are bought back in cash; unaccepted shares return free to your Demat account."]
+        ],
+        brokerSteps: [
+          "Check safe share count BEFORE buying: Divide Rs. 1,90,000 (never Rs. 2,00,000!) by current market price so a sudden 4%–5% rally on Record Date cannot push your holding value past Rs. 2,00,000.",
+          "Buy before 3:30 PM on T-1 (one trading day before Ex-Date) and hold through Record Date close.",
+          "Wait for your broker's Buyback window email/notification (~2 weeks after Record Date).",
+          "Enter 100% of your shares in the Buyback Tender form—not just your minimum guaranteed entitlement—so you capture unsubscribed shares from non-tendering retail holders.",
+          "Complete CDSL TPIN + OTP authorization (if not on DDPI/POA) and keep Rs. 20 + GST available for broker tender fees."
+        ],
+        strategies: [
+          ["Strategy A: Existing Long-Term Holder Yield", "If you already hold <= Rs. 2L for >12 months, tendering 100% locks in the premium price at just 12.5% LTCG (0% tax inside the Rs. 1.25L exemption!), and you can repurchase accepted shares cheaper post-buyback if bullish."],
+          ["Strategy B: Short-Term Retail Arbitrage", "Buy ~Rs. 1.88L before T-1, tender 100%, pocket the 12%–20% premium on the accepted portion (say 55%–70% acceptance), and either hold or sell remaining shares once returned. Compare expected profit vs potential post-Record Date drop."],
+          ["Strategy C: High Promoter Tax Non-Participation Boost", "Check the Letter of Offer to see if promoters intend to tender. Because Finance Act 2026 taxes promoters at 22%–30% on buybacks vs 12.5%–20% in open market sales, non-participating promoters leave far more pool for public investors."]
+        ],
+        workedExamples: [
+          ["Scenario 1: Public Retail LTCG (>12 Months) Under Finance Act 2026", "You bought 250 shares at Rs. 500 over 14 months ago (Rs. 1,25,000 cost). Record Date price = Rs. 740 (250 x 740 = Rs. 1,85,000 <= Rs. 2L, Small Shareholder qualified!). Buyback Offer = Rs. 850. You tender all 250 shares and 60% (150 shares) are accepted: Cash received = 150 x 850 = Rs. 1,27,500. Capital Gain = 150 x (850 - 500) = Rs. 52,500. Under Finance Act 2026, because Rs. 52,500 is inside your Rs. 1.25 lakh annual LTCG exemption u/s 198, tax = Rs. 0! Meanwhile, your remaining 100 unaccepted shares return to your Demat."],
+          ["Scenario 2: Fresh Arbitrageur STCG (<=12 Months)", "You buy 250 shares at Rs. 740 on T-1 = Rs. 1,85,000. 60% (150 shares) accepted at Rs. 850 = Rs. 1,27,500 cash. Profit on accepted = 150 x 110 = Rs. 16,500 (taxed at 20% STCG + 4% cess = Rs. 3,432). Remaining 100 shares now have an effective net cash cost of (1,85,000 - 1,27,500) = Rs. 57,500 -> Rs. 575/share! Even if the stock drops to Rs. 700 post-buyback, selling those 100 shares at Rs. 700 yields Rs. 70,000 (+Rs. 12,500 extra pre-tax profit)."]
+        ],
+        faq: [
+          ["Are buybacks still taxed as dividends like in 2025?", "No! From 1 April 2026, Finance Act 2026 reversed the deemed dividend rule—buybacks are taxed strictly as Capital Gains on your profit only."],
+          ["Can I sell my shares right AFTER the Record Date and still tender?", "No. If you sell your shares after Record Date, you won't have shares in your Demat to tender when the window opens 2 weeks later (though some arbitrageurs re-buy later—most simply hold through tendering)."],
+          ["What happens if I breach Rs. 2,00,000 by just Rs. 500 on Record Date?", "You are automatically moved out of the 15% Small Shareholder category into the General category, where acceptance ratios are often 5x lower."],
+          ["What happens to unaccepted shares?", "They remain untouched as normal shares in your Demat account and become free to sell immediately after settlement."]
+        ],
+        taxAndTraps: [
+          ["Finance Act 2026 Tax Summary (FY 2026-27)", "Non-promoter gains (Buyback Price minus Cost of Acquisition) attract 12.5% LTCG (>12m above Rs. 1.25L u/s 198) or 20% STCG (<=12m u/s 196) + 4% cess. Promoters pay 22% (domestic co) or 30% (other promoters) + 12% surcharge on additional tax + cess. Report in ITR Schedule CG and retain contract notes + LoF."],
+          ["TRAP #1: No Margin Buffer Below Rs. 2,00,000", "Always target <= Rs. 1,90,000 on buy day; buying Rs. 1,99,000 is asking to get disqualified if the stock pops 1% on Record Date."],
+          ["TRAP #2: Ex-Date Price Drop Exceeding Arbitrage Spread", "Stocks frequently fall 4%–8% on Ex-Date once new buyers lose eligibility. Run Scenario Calculator with conservative post-buyback prices!"],
+          ["TRAP #3: Ignoring Multiple Demats Under Same PAN", "SEBI aggregates holdings across ALL Demat accounts linked to your PAN on Record Date."]
+        ]
+      },
+      "Acquisitions & Mergers": {
+        headline: "Acquisitions, Mergers & SEBI SAST Open Offers — Navigating the 26% Mandatory Exit & Merger Spreads",
+        eli15Title: "What an Acquisition / Open Offer Means — Zero Jargon Version",
+        eli15Body: [
+          "Suppose a giant company or private equity fund buys a controlling stake in a listed company from its founders. Under SEBI's Takeover Code (SAST Regulations, 2011), three specific events trigger a mandatory public exit: (1) crossing 25% shares/voting rights, (2) acquiring over 5% in a single financial year while already holding 25%–75% ('creeping acquisition'), or (3) acquiring management control at any shareholding percentage.",
+          "Whenever any of those triggers fire, SEBI forces the buyer to launch a Mandatory Open Offer to buy at least 26% more shares from public shareholders at the EXACT same (or higher) price paid to the outgoing promoter. Secret promoter non-compete side fees were abolished by the 2011 Code—public holders get equal treatment.",
+          "Because clearing Competition Commission of India (CCI) and SEBI approvals takes 3 to 5 months, the stock usually trades below the Open Offer price (e.g., CMP Rs. 1,120 vs Open Offer Rs. 1,260). That gap is the Merger Arbitrage Spread.",
+          "Crucial warning for beginners: unlike Buybacks, SEBI SAST Open Offers have NO 15% Small Shareholder reservation. Everyone—retail, mutual funds, and HNIs—tenders into the exact same pool on a strict proportionate (pro-rata) basis."
+        ],
+        whyDoIt: "Strategic buyers acquire rivals for distribution reach, manufacturing capacity, patents, and cost synergies; SEBI's mandatory 26% Open Offer ensures minority shareholders receive a fair cash exit rather than being stranded under an unchosen new owner.",
+        glossary: [
+          ["Reg 3(1), 3(2) & Reg 4 Triggers", "Crossing 25% voting rights (Reg 3(1)), >5% gross purchase in a financial year within 25%–75% (Reg 3(2)), or acquiring control (Reg 4)."],
+          ["26% Minimum Offer Size (Reg 7)", "Mandatory open offers must cover >= 26% of expanded voting capital (voluntary offers by existing >=25% holders must cover >= 10%)."],
+          ["Zero Retail Quota (Pro-Rata)", "Unlike Buybacks, SAST Open Offers accept shares strictly proportionately across all public tenders—no 15% retail shield exists."],
+          ["Equitable Price (Reg 8)", "Highest of SPA negotiated price, 52-week acquirer VWAP, 26-week highest acquirer price, and 60-trading-day market VWAP."],
+          ["Escrow Bank Account", "Cash/security locked by the acquirer before opening the offer, proving funding certainty."],
+          ["10-Working-Day Window", "Mandatory length of the public tendering period once SEBI issues final observations on the Draft Letter of Offer."]
+        ],
+        timeline: [
+          ["Day 0: Public Announcement (PA)", "SPA executed; acquirer files PA with BSE, NSE & SEBI on the exact trigger day."],
+          ["Within 5 Working Days: DPS", "Detailed Public Statement published in newspapers & exchange portals with full deal funding details."],
+          ["Within 5 Working Days of DPS", "Merchant banker files Draft Letter of Offer (DLoF) with SEBI; parallel CCI antitrust filing begins."],
+          ["60–120 Days: SEBI & CCI Review", "Regulatory scrutiny period; stock trades at a spread reflecting time value + acceptance ratio + deal-break risk."],
+          ["Within 12 Working Days of SEBI Nod", "10-Working-Day Open Offer Tendering Window opens based on the Identified Date."],
+          ["Within 10 Working Days of Close", "Cash settles for accepted shares; unaccepted shares return to your Demat under the new promoter."]
+        ],
+        brokerSteps: [
+          "Compute worst-case acceptance BEFORE buying: Divide 26% (Offer Size) by Total Non-Promoter/Public Float % (exclude any selling promoter shares). Example: 26% / 49% public = 53.1% minimum guaranteed acceptance even if 100% of public tenders.",
+          "Check CCI overlap risk: if acquirer and target compete heavily in the same product/molecule, expect longer timelines or divestment conditions.",
+          "Wait until the 10-working-day tendering window opens, then tender via your broker's Takeover / Open Offer corporate action tab with CDSL TPIN/DDPI.",
+          "Decide ahead of time whether you want to hold the unaccepted shares under the new strategic owner or exit in the open market."
+        ],
+        strategies: [
+          ["Strategy A: Worst-Case Pro-Rata Spread Capture", "Model profit conservatively using worst-case acceptance (e.g., 53% accepted at Rs. 1,260, 47% valued at pre-deal Rs. 1,050) to verify positive margin of safety."],
+          ["Strategy B: Post-Takeover Promoter Turnaround", "When a bluechip multinational or top-tier Indian conglomerate takes control of a smaller peer, unaccepted shares often re-rate strongly over the next 12–24 months."],
+          ["Strategy C: Stock-for-Stock NCLT Merger Discount", "In pure share-swap mergers (e.g., 85 Acquirer shares per 100 Target shares), buying Target whenever it trades >5% below swap parity lets long-term holders acquire the Acquirer at a discount."]
+        ],
+        workedExamples: [
+          ["Scenario 1: 26% Mandatory Open Offer With 49% Public Float", "Acquirer buys 51% at Rs. 1,260 and launches a 26% Open Offer at Rs. 1,260. Market trades at Rs. 1,120 (+12.5% spread). You buy 100 shares at Rs. 1,120 = Rs. 1,12,000. Suppose 80% of the 49% public float (= 39.2% of company) tenders: your acceptance ratio = 26 / 39.2 = 66.3% (66 shares). Cash received = 66 x 1,260 = Rs. 83,160 (gross gain Rs. 9,240 on accepted shares). Remaining 34 shares have an effective cash cost of (1,12,000 - 83,160) / 34 = Rs. 848/share!"]
+        ],
+        faq: [
+          ["Do Open Offers have the 15% Small Shareholder reservation like Buybacks?", "No! That is the single biggest mistake beginners make. Open Offers treat a 10-share holder and a 10-lakh-share fund identically via pro-rata acceptance."],
+          ["Can an acquirer cancel an Open Offer after announcing it?", "Under Regulation 23, withdrawal is strictly restricted—permitted primarily only if mandatory statutory approvals (like CCI) are refused or specific conditions precedent fail."],
+          ["Do I need to hold on the Identified Date to tender?", "No—anyone holding shares before the closure of the 10-working-day tendering period can tender in a SEBI SAST Open Offer (unlike Buybacks where Record Date locks eligibility)."]
+        ],
+        taxAndTraps: [
+          ["Taxation on Cash Open Offers vs Share-Swap Mergers", "Tendering into an exchange-settled cash Open Offer attracts Capital Gains tax (12.5% LTCG >12m above Rs. 1.25L; 20% STCG <=12m). NCLT-sanctioned amalgamations meeting Sec 47(vii) conditions are tax-neutral for share swaps."],
+          ["TRAP #1: Assuming 100% Acceptance", "Never assume all your shares will be bought back in a 26% Open Offer unless public holding is <= 26%."],
+          ["TRAP #2: CCI Antitrust Block or Delay", "A CCI rejection cancels the offer and drops the target back to pre-announcement prices; an 8-month delay halves annualized return."],
+          ["TRAP #3: Post-Offer MPS Overhang", "If acceptance pushes promoter holding above 75%, they must pare stake down within 12 months, creating future OFS supply."]
+        ]
+      },
+      "Delisting": {
+        headline: "Voluntary Delisting — Reverse Book Building (RBB), Fixed-Price 15% Premium & 75% Counter-Offer Rules",
+        eli15Title: "What Voluntary Delisting Means — Zero Jargon Version",
+        eli15Body: [
+          "Sometimes a promoter or foreign parent already owning 65%–75% of a listed Indian company decides to buy out all remaining public shareholders and remove ('delist') the stock permanently from BSE and NSE.",
+          "Under SEBI (Delisting of Equity Shares) Regulations, a delisting ONLY succeeds if the promoter reaches at least 90% total ownership. That high 90% hurdle gives public shareholders tremendous bargaining power—institutions regularly refuse the minimum Floor Price and demand a hefty premium.",
+          "In September 2024, SEBI overhauled Delisting rules with two huge changes: (1) For frequently traded stocks, promoters can now choose a Fixed-Price Delisting offering a guaranteed minimum 15% premium above the Regulation 19A Floor Price (which itself factors in Adjusted Book Value of real estate and assets for non-PSUs); and (2) In Reverse Book Building (RBB), if the promoter dislikes the high price discovered by bidders, they can make a Counter-Offer as long as post-offer holding reached at least 75% AND at least 50% of public shares were tendered (previously, even a counter-offer required 90%!)."
+        ],
+        whyDoIt: "Multinational parents and promoters delist subsidiaries to eliminate quarterly disclosure costs, gain 100% operational freedom, merge global IP without related-party votes, or take cash-rich balance sheets private.",
+        glossary: [
+          ["90% Success Threshold", "Promoter + PAC shareholding plus accepted public bids MUST reach 90% of total issued equity for delisting to pass."],
+          ["Reg 19A Floor Price", "Minimum legal price: highest of 52-week acquirer VWAP, 26-week highest price, 60-day market VWAP, and Adjusted Book Value (fair asset value, except PSUs)."],
+          ["Reverse Book Building (RBB)", "Auction where public holders bid desired exit prices. The price where cumulative stake hits 90% becomes the Discovered Price paid to ALL accepted bidders."],
+          ["2024 Fixed-Price Route (+15%)", "Upfront fixed offer >= 15% above Reg 19A floor price (no bidding uncertainty, still requires 90% total holding to succeed)."],
+          ["2024 Counter-Offer (75% + 50%)", "Reduced trigger allowing promoter to float a Counter-Offer if >=75% total & >=50% public tendered, priced >= higher of tendered VWAP or indicative price."],
+          ["Public 2:1 Postal Ballot", "Special Resolution passes ONLY if public votes IN FAVOUR are >= 2x public votes AGAINST (66.7% majority of voting public)."],
+          ["1-Year Exit Window", "If delisted, non-tendering shareholders get 12 months to sell directly to the promoter at the final Exit Price."]
+        ],
+        timeline: [
+          ["Initial Public Announcement (IPA)", "Board considers delisting proposal; stock often rallies on exit premium expectations."],
+          ["Postal Ballot E-Voting", "Public shareholders vote; requires >= 2:1 public approval before exchanges grant in-principle consent."],
+          ["Detailed PA & Floor/Fixed Price", "Merchant banker publishes Reg 19A Floor Price and chooses RBB (with optional Indicative Price) or Fixed-Price (+15% min)."],
+          ["5-Working-Day Tendering Period", "Public shareholders tender shares via exchange Reverse Book Building or Fixed-Price window."],
+          ["Discovered Price / Counter-Offer", "Promoter accepts RBB price, rejects it, or launches Counter-Offer (if >=75% total & >=50% public tendered)."],
+          ["Delisting & 1-Year Residual Exit", "Stock suspends and delists; remaining holders have 1 year to exit at identical final price."]
+        ],
+        brokerSteps: [
+          "Calculate the math first: How much % does the promoter already hold? Jumping from 74% to 90% (needs 16% out of 26% public) is much easier than jumping from 55% to 90% (needs 35% out of 45% public).",
+          "Watch the Postal Ballot result—if activist funds block the 2:1 public vote, the deal ends immediately.",
+          "In RBB, check live cumulative bid tables daily during Days 3–5 to see at what price cluster the 75% counter-offer and 90% success lines cross.",
+          "Never hold delisted shares past the 1-year post-delisting exit window unless you intentionally want illiquid private equity."
+        ],
+        strategies: [
+          ["Strategy A: RBB Discovered Price Piggyback", "If you bid near Indicative/Floor Price in RBB while institutions holding large blocks bid 25% higher to make up the 90% threshold, and the promoter accepts, EVERYONE accepted receives the higher Discovered Price (100% acceptance, zero pro-rata cut!)."],
+          ["Strategy B: Counter-Offer Lifeline Play (2024 Rule)", "If RBB falls short of 90% at the indicative price OR discovers too high, crossing 75% total + 50% public float enables a Counter-Offer >= tendered VWAP, raising completion odds."],
+          ["Strategy C: Size Conservatively for Failure Risk", "If promoter rejects the discovered price or misses 90%/counter-offer thresholds, the stock often gaps down 15%–25% next morning. Never over-leverage on delisting rumors."]
+        ],
+        workedExamples: [
+          ["Scenario 1: RBB Price Discovery & 2024 Counter-Offer Trigger", "Promoter owns 68.5% (31.5% public). Reg 19A Floor = Rs. 465; Indicative = Rs. 540. You buy 400 shares at Rs. 495 = Rs. 1,98,000. In RBB, institutions cluster bids at Rs. 590, hitting 90% at Rs. 590—if promoter accepts Rs. 590, all 400 shares sell at Rs. 590 (+Rs. 38,000 gross, +19.2%). If instead RBB reaches 81% total (with 12.5% public tendered = 40% of public—wait: needs >=50% of public = 15.75% of company, pushing total to 84.25% >= 75%), promoter can issue a Counter-Offer at >= tendered VWAP!"]
+        ],
+        faq: [
+          ["If delisting succeeds, can part of my shares get rejected?", "No! Unlike buybacks or 26% open offers, a successful delisting buys 100% of all valid shares tendered at or below the final exit price."],
+          ["What happens if I miss the 5-day tendering window?", "Once delisted, you still get a 1-year open exit window to tender directly to the promoter at the exact same final exit price."],
+          ["Why is Adjusted Book Value important in Reg 19A?", "For asset-rich non-PSU companies holding prime land or investments carried cheap on old balance sheets, Adjusted Book Value forces the Floor Price up to fair market asset value."]
+        ],
+        taxAndTraps: [
+          ["Taxation Before vs. After Delisting", "Tendering through the exchange window before delisting retains listed Capital Gains rates (12.5% LTCG >12m above Rs. 1.25L; 20% STCG <=12m). Selling off-market AFTER delisting loses Section 196/198 listed treatment (unlisted LTCG requires >24 months holding without Rs. 1.25L exemption)."],
+          ["TRAP #1: Holding Past the 1-Year Exit Window", "After 12 months post-delisting, shares become illiquid unlisted paper with steep buyer discounts."],
+          ["TRAP #2: Public 2:1 Vote Rejection", "If just 33.4% of voting public holders vote NO in the Postal Ballot, delisting dies before RBB opens."],
+          ["TRAP #3: Overbidding Causes Promoter Walkout", "If public bidders push RBB 60%–80% above indicative price, promoters frequently reject the bid and cancel the delisting."]
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       2. BUILT-IN REFERENCE DOSSIERS (MERGED WITH LIVE ACTIONS.JSON AT RUNTIME)
+       ========================================================================== */
     const DEFAULT_DEALS = [
       {
         id: "hal-ofs",
+        isLiveFeed: false,
         company: "Hindustan Aeronautics Ltd (HAL)",
         ticker: "NSE: HAL | BSE: 541154",
+        isin: "INE066F01020",
         category: "OFS",
         announcedToday: true,
         announcedDate: "2026-12-02",
         recordDate: "2026-12-10",
-        daysLeft: 8,
-        summary: "Offer for Sale (OFS) of promoter equity stake with a dedicated Retail quota, floor price disclosure, and T+1 settlement rules.",
-        playbook: "In an OFS, check the floor price and retail discount (if offered). Retail orders up to ₹2,00,000 get priority allocation in the 10% reserved retail pool on T+1. Compare the discounted floor price against live market price before bidding.",
-        watchlist: "Bidding above ₹2,00,000 shifts your order out of the retail category into non-retail allocation. Unallotted margin is released per exchange clearing timelines; short-term capital gains rules apply on subsequent sale.",
+        daysLeft: 7,
+        cmp: 4420,
+        offerPrice: 4120,
+        ratioOrCap: "Floor Rs. 4,120 (6.8% Disc) | Retail Cap Rs. 2L",
+        sebiNorm: "SEBI Master Circular — OFS Framework",
+        filingRef: "NSE/OFS/2026/118 • BSE/CORP/541154",
+        filingPdfUrl: "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=HAL",
+        summary: "Offer for Sale (OFS) of promoter equity stake with a dedicated 10% Retail quota, Rs. 4,120 floor price disclosure, and T+1 settlement rules.",
+        playbook: "Compare the OFS Floor Price (Rs. 4,120) against live market price (Rs. 4,420) and inspect Day 1 institutional demand before placing a Retail Cut-Off bid (<= Rs. 2,00,000) on Day T+1.",
+        watchlist: "Bidding above Rs. 2,00,000 across all brokers on your PAN shifts your order out of the 10% retail category into non-retail allocation. 100% upfront cash margin is required on T+1.",
+        calcDefaults: { qty: 45, buyPrice: 4120, exitPrice: 4380, acceptancePct: 100, holdingMonths: 3 },
+        fullFilingDocument: `NATIONAL STOCK EXCHANGE OF INDIA LIMITED / BSE LIMITED
+CORPORATE ANNOUNCEMENT — OFFER FOR SALE (OFS) THROUGH STOCK EXCHANGE MECHANISM
+
+Scrip Name: HINDUSTAN AERONAUTICS LIMITED
+NSE Symbol: HAL | BSE Scrip Code: 541154 | ISIN: INE066F01020
+Applicable Circular: SEBI Master Circular on Comprehensive Guidelines on Offer for Sale (OFS) of Shares through Stock Exchange Mechanism (SEBI/HO/MRD2/PoD-2/CIR/P/2023/171 & Circular dated Jan 23, 2024)
+
+SECTION 1 — NAME OF THE SELLER & NATURE OF OFFER
+Promoter Seller proposes to sell fully paid-up equity shares of face value Rs. 5 each via the designated separate Offer for Sale (OFS) window provided by BSE Limited and National Stock Exchange of India Limited.
+
+SECTION 2 — BASE OFFER SIZE & OVERSUBSCRIPTION (GREEN SHOE) OPTION
+- Base Offer Size: Up to 1.00% of total paid-up equity share capital of the Company.
+- Oversubscription Option: Seller reserves the option to additionally sell up to 0.50% of paid-up equity share capital (Aggregate Offer Size up to 1.50%).
+- Decision on exercising Oversubscription Option shall be intimated to the Exchanges after market closure on T Day.
+
+SECTION 3 — FLOOR PRICE & CUT-OFF BIDDING MECHANISM
+- Floor Price: Rs. 4,120.00 per equity share (discount of ~6.80% to reference closing price of Rs. 4,420.50).
+- No bid below the Floor Price shall be valid.
+- Retail Investors are permitted to submit bids at 'Cut-Off Price' (determined as the lowest price at which shares are allotted to Non-Retail bidders, subject to Floor Price) or at any specific price >= Floor Price.
+
+SECTION 4 — BIDDING SCHEDULE (T DAY & T+1 DAY)
+- T Day (Non-Retail Investors Only): 09 December 2026 (09:15 AM IST to 03:30 PM IST).
+  Unallotted Non-Retail bidders may indicate willingness to carry forward unallotted bids to T+1 Day.
+- T+1 Day (Retail Investors, Employees & Carry-Forward Non-Retail): 10 December 2026 (09:15 AM IST to 03:30 PM IST).
+
+SECTION 5 — RETAIL RESERVATION & Rs. 2,00,000 CEILING
+- Minimum 10% of the Offer Size (including oversubscription, if exercised) shall be reserved exclusively for Retail Investors.
+- 'Retail Investor' means an individual investor who places bids for shares of total cumulative value not exceeding Rs. 2,00,000 across BSE and NSE combined under a single PAN.
+- Any cumulative bid exceeding Rs. 2,00,000 under a single PAN automatically moves out of the Retail category into Non-Retail allocation.
+
+SECTION 6 — MARGIN, CLEARING & SETTLEMENT
+- 100% upfront cash/margin deposit is mandatory at order placement for Retail bids on T+1 Day.
+- Clearing and settlement follow Exchange Clearing Corporation T+1 / T+2 OFS settlement cycles.
+- Delivery Securities Transaction Tax (STT) at 0.1%, exchange transaction charges, and stamp duty apply. Allotted shares carry zero lock-in.
+
+SECTION 7 — COMPLIANCE AUTHENTICATION
+Filed electronically on NEAPS & BSE Listing Centre pursuant to SEBI OFS Master Circular and SEBI (LODR) Regulations, 2015.`,
         clauses: [
           {
-            original: "Clause 1 — Seller & Offer Size: Promoter proposes to sell up to 1.50% of paid-up equity capital via Stock Exchange Offer for Sale mechanism under SEBI OFS circulars.",
-            plain: "The promoter is selling up to 1.50% of shares directly on the exchange platform rather than through a traditional secondary offering."
+            original: "Clause 1 — Seller & Offer Size: Promoter proposes to sell up to 1.50% (1.00% Base + 0.50% Green Shoe) of paid-up equity capital via Stock Exchange Offer for Sale mechanism under SEBI OFS circulars.",
+            plain: "The promoter is selling up to 1.50% of total shares through a special 2-day exchange auction instead of dumping shares on the live order book. If Day 1 demand is strong, they can expand the sale from 1.0% to 1.5%.",
+            impact: "Prevents sudden market crash; offers institutional-size discount entry."
           },
           {
-            original: "Clause 2 — Bidding Window (T & T+1): Non-retail bids open on Day T; Retail investors place bids on Day T+1 during market hours with 100% upfront margin.",
-            plain: "Retail investors bid on T+1 and must have full cash/margin available upfront when placing the order."
+            original: "Clause 2 — Floor Price & Cut-Off Option: Floor Price fixed at Rs. 4,120 per share; Retail investors may place bids at 'Cut-Off Price' or >= Floor Price.",
+            plain: "Rs. 4,120 is the minimum starting price (~6.8% below Rs. 4,420 CMP). Selecting 'Cut-Off' lets your bid automatically match the clearing price so you don't lose allotment by bidding Rs. 5 too low.",
+            impact: "Use Cut-Off on T+1 once Day 1 institutional demand looks healthy."
           },
           {
-            original: "Clause 3 — Retail Reservation & Price Cap: Minimum 10% of offer size reserved for retail investors; single retail bid value cannot exceed ₹2,00,000.",
-            plain: "At least 10% of the shares on offer are set aside for retail investors, provided your total bid amount stays at or below ₹2 lakh."
+            original: "Clause 3 — Bidding Window (T & T+1): Non-retail bids open on Day T; Retail investors place bids on Day T+1 during market hours with 100% upfront margin.",
+            plain: "Institutions bid on Day 1 (T Day) and reveal demand strength by 4:00 PM. Retail investors bid on Day 2 (T+1) and must keep 100% free cash in their broker account—pledged stock collateral won't work.",
+            impact: "Check Day 1 subscription > 1.5x before submitting on T+1."
+          },
+          {
+            original: "Clause 4 — Retail Reservation & Price Cap: Minimum 10% of offer size reserved for retail investors; single PAN cumulative retail bid value cannot exceed Rs. 2,00,000.",
+            plain: "10% of the shares are locked exclusively for small investors whose combined bids across all brokers stay at or under Rs. 2 lakh. Bidding Rs. 2,04,000 disqualifies you from the retail bucket!",
+            impact: "Cap total bid <= Rs. 1,96,000 to maintain Retail safety cushion."
+          },
+          {
+            original: "Clause 5 — Settlement & Taxation: Shares credit to Demat free of lock-in; delivery STT (0.1%) and Capital Gains tax apply on subsequent sale.",
+            plain: "Allotted shares become normal shares with zero lock-in. Selling within 12 months attracts 20% STCG; selling after 12 months attracts 12.5% LTCG above the Rs. 1.25L annual exemption.",
+            impact: "Zero lock-in allows immediate swing or long-term holding."
+          }
+        ]
+      },
+      {
+        id: "demerger-infra",
+        isLiveFeed: false,
+        company: "Bharat Heavy & Grid Systems Ltd",
+        ticker: "NSE: BHGRID | BSE: 500103",
+        isin: "INE257A01026",
+        category: "Demergers",
+        announcedToday: true,
+        announcedDate: "2026-12-02",
+        recordDate: "2026-12-14",
+        daysLeft: 11,
+        cmp: 540,
+        offerPrice: 540,
+        ratioOrCap: "Swap 1:3 | NCLT Scheme Approved",
+        sebiNorm: "SEBI LODR Reg 37 / Sec 2(19AA)",
+        filingRef: "BSE/CORP/500103/DEM • NCLT-IND",
+        filingPdfUrl: "https://www.bseindia.com/corporates/ann.html",
+        summary: "Vertical demerger of the Grid Transmission & Smart Metering undertaking into a separately listed entity on BSE and NSE in a 1:3 swap ratio.",
+        playbook: "Hold shares in exact multiples of 3 before the Ex-Date (14 Dec 2026) to receive 1 Resulting Co share for every 3 parent shares. Track SPOS price discovery on Ex-Date and the 10-day T2T listing phase.",
+        watchlist: "Between Ex-Date and listing (~35–45 trading days), carved-out business value sits unlisted in your Demat. Fractional entitlements are consolidated by a trustee and paid out in cash.",
+        calcDefaults: { qty: 300, buyPrice: 540, exitPrice: 615, acceptancePct: 100, holdingMonths: 14 },
+        fullFilingDocument: `BSE LIMITED / NATIONAL STOCK EXCHANGE OF INDIA LIMITED
+DISCLOSURE UNDER REGULATION 30 & REGULATION 42 OF SEBI (LODR) REGULATIONS, 2015
+
+Company: BHARAT HEAVY & GRID SYSTEMS LIMITED ("Demerged Company")
+NSE Symbol: BHGRID | BSE Scrip Code: 500103 | ISIN: INE257A01026
+Subject: Fixation of Record Date pursuant to Scheme of Arrangement (Demerger) sanctioned by Hon'ble NCLT under Sections 230–232 of the Companies Act, 2013
+
+SECTION 1 — DEMERGED UNDERTAKING & RESULTING COMPANY
+Transfer and vesting of the Grid Transmission & Smart Metering Division ("Demerged Undertaking") as a going concern into Bharat Smart Grid Systems Limited ("Resulting Company"), followed by listing of Resulting Company equity shares on BSE Limited and NSE under SEBI Master Circular and Rule 19(2)(b) of SCRR, 1957.
+
+SECTION 2 — RECORD DATE & ELIGIBILITY CUT-OFF
+- Record Date: Monday, 14 December 2026.
+- Ex-Date (T+1 Settlement): Monday, 14 December 2026.
+- Last Cum-Demerger Trading Day: Friday, 11 December 2026.
+
+SECTION 3 — SHARE ENTITLEMENT RATIO
+"1 (One) fully paid-up equity share of face value Rs. 2 each of Resulting Company for every 3 (Three) fully paid-up equity shares of face value Rs. 2 each held in Demerged Company as on the Record Date."
+
+SECTION 4 — TREATMENT OF FRACTIONAL ENTITLEMENTS
+No fractional shares shall be allotted. All fractional entitlements arising out of the 1:3 ratio shall be consolidated by an independent Trustee, sold in the open market post-listing of Resulting Company, and net cash proceeds distributed proportionately to eligible shareholders.
+
+SECTION 5 — SPECIAL PRE-OPEN SESSION (SPOS) & 10-DAY T2T SURVEILLANCE
+- On Ex-Date (14 Dec 2026), Demerged Company shares will undergo a Special Pre-Open Session (9:00 AM - 9:45 AM IST) for ex-demerger price discovery.
+- Upon receipt of listing approvals, Resulting Company shares will list via SPOS and remain in the Trade-to-Trade (T2T) segment for the first 10 trading days.
+
+SECTION 6 — INCOME TAX NEUTRALITY & COST APPORTIONMENT
+- The Scheme complies with Section 2(19AA) of the Income-tax Act; allotment of Resulting Company shares is tax-neutral under Section 47(vid) / corresponding Income-tax Act, 2025 provisions.
+- Cost of acquisition shall be apportioned between Demerged Company and Resulting Company under Section 73 of the Income-tax Act, 2025 (corresponding to Sections 49(2C) & 49(2D) of the 1961 Act) based on Net Book Value of assets transferred relative to pre-demerger Net Worth. Detailed apportionment ratio will be published post-Record Date.
+
+SECTION 7 — COMPLIANCE OFFICER SIGNATORY
+Submitted pursuant to Regulations 30 and 42 of SEBI (LODR) Regulations, 2015.`,
+        clauses: [
+          {
+            original: "Clause 1 — Demerged Undertaking: Transfer and vesting of Grid Transmission & Smart Metering Division as a going concern into Resulting Co.",
+            plain: "The grid and smart-metering division is being carved out into an independent listed company with its own assets, liabilities, and management team.",
+            impact: "Removes conglomerate discount; allows pure-play valuation."
+          },
+          {
+            original: "Clause 2 — Share Entitlement Ratio: 1 equity share of Resulting Co (face value Rs. 2) for every 3 equity shares held in Demerged Co as on Record Date (14 Dec 2026).",
+            plain: "For every 3 shares you hold on Record Date, you keep your 3 parent shares AND receive 1 share of the newly separated company at no extra cost. Buy in multiples of 3!",
+            impact: "Purchase on or before 11 Dec 2026 (T-1) in multiples of 3."
+          },
+          {
+            original: "Clause 3 — Fractional Entitlements: Trustee consolidates fractions, sells post-listing, and distributes net cash proceeds.",
+            plain: "If your holding isn't divisible by 3 (e.g., 10 shares), you get 3 full shares plus cash weeks later for the spare 1/3rd share. Rounding to a multiple of 3 avoids cash-payout delays.",
+            impact: "Eliminate odd-lot remainders before Ex-Date."
+          },
+          {
+            original: "Clause 4 — SPOS & 10-Day T2T Segment: Parent enters SPOS on Ex-Date; Resulting Co lists in T2T for first 10 trading sessions.",
+            plain: "On 14 Dec morning, the parent stock drops to reflect the spun-off unit. When the new company lists ~5 weeks later, intraday trading is barred for 10 days (5% daily circuit filter).",
+            impact: "Expect 35–45 days unlisted lock-up & possible T2T index-fund selling."
+          },
+          {
+            original: "Clause 5 — Tax Neutrality & Sec 73 / 49(2C) Cost Split: Allotment is tax-free; original buy cost splits by Net Book Value / Net Worth ratio.",
+            plain: "Zero tax on allotment, and your original purchase date carries over! Use the company's later cost-split notice to update your broker buy average.",
+            impact: "100% tax-neutral; preserves original LTCG holding clock."
+          }
+        ]
+      },
+      {
+        id: "buyback-tech",
+        isLiveFeed: false,
+        company: "Kaveri Digital Solutions Ltd",
+        ticker: "NSE: KAVERIDIG | BSE: 532819",
+        isin: "INE418H01029",
+        category: "Buybacks",
+        announcedToday: false,
+        announcedDate: "2026-11-26",
+        recordDate: "2026-12-08",
+        daysLeft: 5,
+        cmp: 740,
+        offerPrice: 850,
+        ratioOrCap: "Offer Rs. 850 (+14.9% Prem) | 15% Retail Quota",
+        sebiNorm: "SEBI Buy-Back Reg 2018 • Finance Act 2026",
+        filingRef: "BSE/532819/BB2026 • Tender Offer",
+        filingPdfUrl: "https://www.bseindia.com/corporates/ann.html",
+        summary: "Tender-offer share buyback at Rs. 850 per share (14.9% premium to CMP Rs. 740) with 15% statutory reservation for small shareholders holding <= Rs. 2,00,000.",
+        playbook: "Hold <= Rs. 1,90,000 (~255 shares max) before Ex-Date so Record Date value stays strictly <= Rs. 2,00,000 for the 15% Small Shareholder quota. Tender 100% of shares; profits taxed as Capital Gains under Finance Act 2026.",
+        watchlist: "Breaching Rs. 2,00,000 on Record Date due to a price rise downgrades your holding to the General pool. Check tender dates, broker charges, and FY 2026-27 capital gains reporting.",
+        calcDefaults: { qty: 255, buyPrice: 740, exitPrice: 720, acceptancePct: 60, holdingMonths: 14 },
+        fullFilingDocument: `BSE LIMITED / NATIONAL STOCK EXCHANGE OF INDIA LIMITED
+BOARD OUTCOME & RECORD DATE NOTICE — SHARE BUYBACK VIA TENDER OFFER
+
+Company: KAVERI DIGITAL SOLUTIONS LIMITED
+NSE Symbol: KAVERIDIG | BSE Scrip Code: 532819 | ISIN: INE418H01029
+Regulation: SEBI (Buy-Back of Securities) Regulations, 2018 & Section 68 of the Companies Act, 2013
+
+SECTION 1 — TENDER OFFER PRICE & MECHANISM
+- Buyback Offer Price: Rs. 850.00 per equity share in cash (representing a ~14.86% premium over prevailing market price of Rs. 740.00).
+- Mechanism: Tender Offer route through Stock Exchange settlement mechanism.
+
+SECTION 2 — RECORD DATE & CUM-BUYBACK CUT-OFF
+- Record Date: Tuesday, 08 December 2026.
+- Last Cum-Buyback Trading Day: Monday, 07 December 2026 (T+1 settlement).
+
+SECTION 3 — 15% SMALL SHAREHOLDER RESERVATION (REGULATION 6)
+- Fifteen percent (15%) of the total number of shares proposed to be bought back shall be reserved for 'Small Shareholders'.
+- Definition: A 'Small Shareholder' is a shareholder whose holding market value, computed at the closing price on the highest-volume recognized stock exchange on the Record Date, is NOT MORE THAN Rs. 2,00,000.
+
+SECTION 4 — ENTITLEMENT & ADDITIONAL SHARES TENDERING
+- Individual Letter of Offer (LoF) will specify your minimum guaranteed Entitlement Ratio.
+- Shareholders may tender up to 100% of shares held on Record Date; unsubscribed reserved quota is allocated proportionately to additional tendered shares.
+
+SECTION 5 — TAXATION FRAMEWORK (FINANCE ACT, 2026 — EFFECTIVE 1 APRIL 2026)
+- Buyback proceeds are NO LONGER classified as deemed dividend u/s 2(22)(f).
+- Public / Non-Promoter Shareholders: Net gain (Rs. 850 minus Cost of Acquisition) is taxable as Capital Gains (12.5% LTCG above Rs. 1.25 lakh exemption u/s 198 if held > 12 months; 20% STCG u/s 196 if held <= 12 months, plus applicable surcharge and 4% cess).
+- Promoter Shareholders (Section 68 Buyback): Aggregate rate of 22% (domestic company promoter) or 30% (other promoters) applies, plus 12% surcharge on the additional tax component and 4% cess.
+
+SECTION 6 — TENDERING PROCEDURE
+Place tender orders during the 5-working-day Offer Period through your stockbroker's exchange tender module with CDSL/NSDL TPIN or DDPI authorization.`,
+        clauses: [
+          {
+            original: "Clause 1 — Tender Price & Size: Company proposes buyback of equity shares via tender offer route at Rs. 850 per share in cash (vs Rs. 740 CMP).",
+            plain: "The company is offering Rs. 850 cash for shares currently trading at Rs. 740—an instant ~14.9% gross premium on every accepted share.",
+            impact: "Attractive fixed spread for small shareholders."
+          },
+          {
+            original: "Clause 2 — Reserved Category: 15% of the number of shares proposed to be bought back shall be reserved for small shareholders holding <= Rs. 2,00,000 on Record Date.",
+            plain: "15% of the buyback pool is ring-fenced for retail holders whose Record Date share value stays at or below Rs. 2 lakh. Keep a 5% buffer (~Rs. 1.88L) so a sudden price rally doesn't disqualify you!",
+            impact: "Stay <= 255 shares (~Rs. 1.88L) to lock Small Shareholder status."
+          },
+          {
+            original: "Clause 3 — Additional Tendering Option: Shareholders may tender 100% of shares held beyond minimum entitlement.",
+            plain: "Because many retail investors forget to tender, submitting 100% of your shares lets you absorb unused quota and significantly boosts acceptance.",
+            impact: "Always tender 100% of eligible shares."
+          },
+          {
+            original: "Clause 4 — Finance Act 2026 Capital Gains Rule: Taxed as Capital Gains on net profit only (12.5% LTCG >12m above Rs. 1.25L; 20% STCG <=12m) for public holders; promoters pay 22%/30%.",
+            plain: "Starting 1 April 2026, deemed dividend tax is gone! You pay tax ONLY on your profit (Rs. 850 minus buy price), and high promoter taxes (22%–30%) often keep promoters from tendering—leaving more acceptance for you.",
+            impact: "Huge tax efficiency improvement vs 2024–2026 dividend rule."
+          }
+        ]
+      },
+      {
+        id: "acq-pharma",
+        isLiveFeed: false,
+        company: "Narmada Biologics Ltd",
+        ticker: "NSE: NARMADABIO | BSE: 540211",
+        isin: "INE891K01014",
+        category: "Acquisitions & Mergers",
+        announcedToday: false,
+        announcedDate: "2026-11-24",
+        recordDate: "2026-12-18",
+        daysLeft: 15,
+        cmp: 1120,
+        offerPrice: 1260,
+        ratioOrCap: "Open Offer Rs. 1,260 (+12.5% Spread) | 26% Size",
+        sebiNorm: "SEBI SAST Reg 3(1), 4, 7 & 8",
+        filingRef: "SEBI/SAST/2026/NARMADA • Reg 26",
+        filingPdfUrl: "https://www.sebi.gov.in/filings/takeovers.html",
+        summary: "Strategic acquisition of controlling stake and mandatory 26% cash Open Offer disclosure at Rs. 1,260 per share under SEBI SAST Regulations.",
+        playbook: "Model worst-case pro-rata acceptance (26% offer size divided by total public float). Remember there is NO 15% retail reservation in Takeover Open Offers.",
+        watchlist: "Subject to CCI antitrust clearance and SEBI Letter of Offer comments; regulatory delays stretch holding periods or risk deal termination under conditions precedent.",
+        calcDefaults: { qty: 150, buyPrice: 1120, exitPrice: 1090, acceptancePct: 62, holdingMonths: 6 },
+        fullFilingDocument: `PUBLIC ANNOUNCEMENT & DETAILED PUBLIC STATEMENT SUMMARY
+UNDER REGULATIONS 3(1), 4, 13, 14 & 15(2) OF SEBI (SAST) REGULATIONS, 2011
+
+Target Company: NARMADA BIOLOGICS LIMITED
+NSE Symbol: NARMADABIO | BSE Scrip Code: 540211 | ISIN: INE891K01014
+
+SECTION 1 — TRANSACTION TRIGGERING MANDATORY OPEN OFFER
+Pursuant to Share Purchase Agreement (SPA) to acquire 51.00% voting equity capital and management control of Target Company, Acquirer triggers mandatory Open Offer obligations under Regulations 3(1) and 4 of SEBI Takeover Code.
+
+SECTION 2 — OFFER SIZE & EQUITABLE PRICING (REGULATIONS 7 & 8)
+- Open Offer Size: Up to 26.00% of expanded voting equity share capital.
+- Offer Price: Rs. 1,260.00 per share in cash (highest of negotiated SPA price, 52-week acquirer VWAP, 26-week highest price paid, and 60-trading-day market VWAP).
+- No separate non-compete fee is payable to outgoing promoters.
+
+SECTION 3 — IDENTIFIED DATE & PROPORTIONATE ACCEPTANCE
+- Identified Date: 18 December 2026 (for dispatching Letter of Offer).
+- All public shareholders holding shares up to closure of the 10-working-day tendering period may participate.
+- There is NO separate 15% retail reservation; excess tenders are accepted strictly on a proportionate pro-rata basis.
+
+SECTION 4 — STATUTORY TIMELINES & ESCROW ACCOUNT
+- Acquirer has funded the mandatory Escrow Account with cash/bank guarantee security.
+- Opening of the 10-working-day tendering window awaits Competition Commission of India (CCI) approval and SEBI observations on the Draft Letter of Offer.`,
+        clauses: [
+          {
+            original: "Clause 1 — Transaction Scope & SAST Triggers: Acquisition of 51% controlling stake triggers mandatory 26% Open Offer u/r 3(1) & 4.",
+            plain: "A strategic buyer is taking majority control, so SEBI Takeover Code forces them to offer to buy at least 26% more shares from public investors at the exact same Rs. 1,260 price.",
+            impact: "Guarantees equitable public exit pricing."
+          },
+          {
+            original: "Clause 2 — Equitable Price (Rs. 1,260 vs Rs. 1,120 CMP): Matches SPA price with zero promoter non-compete premium.",
+            plain: "Promoters receive no secret side-bonus—public shareholders get the exact Rs. 1,260 price, creating a Rs. 140 (+12.5%) gross arbitrage spread.",
+            impact: "Clear 12.5% gross spread on accepted shares."
+          },
+          {
+            original: "Clause 3 — Proportionate Acceptance (No Retail Pool): Shares tendered above 26% accept pro-rata across all public holders.",
+            plain: "Unlike buybacks, there is NO 15% retail quota! With 49% public float and a 26% offer size, worst-case acceptance is ~53% if everyone tenders.",
+            impact: "Always price worst-case 53%–65% acceptance."
+          },
+          {
+            original: "Clause 4 — CCI & SEBI Approvals: 10-working-day tendering opens post CCI nod & SEBI DLoF comments.",
+            plain: "Your capital sits waiting 3–5 months for antitrust and SEBI clearances. Any CCI objection can delay settlement or break the deal.",
+            impact: "Track CCI clearance filings closely."
+          }
+        ]
+      },
+      {
+        id: "delist-ind",
+        isLiveFeed: false,
+        company: "Saurashtra Precision Components Ltd",
+        ticker: "NSE: SAUPREC | BSE: 513405",
+        isin: "INE612C01018",
+        category: "Delisting",
+        announcedToday: false,
+        announcedDate: "2026-11-20",
+        recordDate: "2026-12-11",
+        daysLeft: 8,
+        cmp: 495,
+        offerPrice: 540,
+        ratioOrCap: "Floor Rs. 465 | 90% Target (75% Counter-Offer)",
+        sebiNorm: "SEBI Delisting Amendment Reg 2024",
+        filingRef: "BSE/DELIST/513405 • Reg 19A",
+        filingPdfUrl: "https://www.bseindia.com/corporates/ann.html",
+        summary: "Voluntary delisting proposal under SEBI Delisting Amendment Regulations, 2024 with Reg 19A Adjusted Book Value floor, 90% target, and 75% counter-offer rule.",
+        playbook: "Track 68.5% promoter starting stake vs 90% success threshold, verify RBB vs Fixed-Price (+15% min premium) route, and never hold past the 1-year post-delisting exit window.",
+        watchlist: "Requires 2:1 public shareholder majority in Postal Ballot before bidding opens; ~1/3 of delistings fail on price mismatch and drop sharply on cancellation.",
+        calcDefaults: { qty: 400, buyPrice: 495, exitPrice: 575, acceptancePct: 100, holdingMonths: 15 },
+        fullFilingDocument: `INITIAL PUBLIC ANNOUNCEMENT & POSTAL BALLOT NOTICE
+UNDER SEBI (DELISTING OF EQUITY SHARES) REGULATIONS, 2021 (AMENDED 25 SEPT 2024)
+
+Company: SAURASHTRA PRECISION COMPONENTS LIMITED
+NSE Symbol: SAUPREC | BSE Scrip Code: 513405 | ISIN: INE612C01018
+
+SECTION 1 — VOLUNTARY DELISTING PROPOSAL
+Promoter Group (holding 68.50% of paid-up equity capital) proposes to acquire all remaining 31.50% equity shares from Public Shareholders and voluntarily delist from BSE Limited and NSE.
+
+SECTION 2 — REGULATION 19A FLOOR PRICE COMPUTATION
+- Floor Price: Rs. 465.00 per share (highest of 52-week acquirer VWAP, 26-week highest price, 60-trading-day market VWAP, and Adjusted Book Value incorporating fair market value of assets & property).
+
+SECTION 3 — PRICING MECHANISM, 90% SUCCESS & 75% COUNTER-OFFER (2024 AMENDMENT)
+- Under Reverse Book Building (RBB): Delisting succeeds ONLY if post-offer Promoter stake + accepted public shares reaches >= 90.00%.
+- Counter-Offer Lifeline: If Discovered Price exceeds Promoter's indicative benchmark (Rs. 540.00), Promoter may issue a Counter-Offer PROVIDED post-offer stake reached >= 75.00% AND >= 50.00% of public shareholding was tendered (Counter-offer price >= higher of tendered VWAP or Indicative Price).
+- Under Fixed-Price Alternative: Offer price must carry >= 15% premium over Floor Price (minimum Rs. 534.75) and still reach 90.00%.
+
+SECTION 4 — PUBLIC SHAREHOLDER VOTE & 1-YEAR EXIT WINDOW
+- Postal Ballot Cut-off: 11 December 2026 (requires Public votes IN FAVOUR >= 2x Public votes AGAINST).
+- Post-delisting residual shareholders receive a mandatory 1-year exit window at the final Exit Price.`,
+        clauses: [
+          {
+            original: "Clause 1 — Voluntary Delisting Notice: Promoter (68.5%) seeks remaining 31.5% public shares to reach 90% threshold and delist.",
+            plain: "Promoters own 68.5% and must buy 21.5% from the 31.5% public float to reach 90%. If successful, 100% of accepted public shares get bought out.",
+            impact: "90% requirement creates strong public bargaining leverage."
+          },
+          {
+            original: "Clause 2 — Reg 19A Floor Price (Rs. 465) & Fixed/Indicative Benchmarks: Floor includes Adjusted Book Value; Fixed-price route mandates >=15% premium.",
+            plain: "Rs. 465 is only the legal minimum floor (including fair asset valuation). Institutions in RBB commonly push final exit prices 15%–40% higher; fixed-price deals must pay at least +15%.",
+            impact: "Floor price is the starting bid, not the final exit."
+          },
+          {
+            original: "Clause 3 — 2024 Counter-Offer Trigger (75% Total + 50% Public): Promoter may counter-offer if RBB reaches 75% total & 50% of public float.",
+            plain: "SEBI's 2024 rule lets promoters float a revised Counter-Offer once 75% total and half of public shares tender—reducing deadlocks caused by small holdouts.",
+            impact: "Higher probability of deal completion vs pre-2024 rules."
+          },
+          {
+            original: "Clause 4 — Public 2:1 Vote & Failure Risk: Requires 66.7% public approval; rejection or walkout leaves shares listed with pullback risk.",
+            plain: "Public holders must pass the resolution 2-to-1 first, and if bidders demand too high a price, the promoter can cancel—causing sharp next-day drops.",
+            impact: "Size conservatively; never hold past 1-year post-delisting window."
           }
         ]
       }
     ];
 
-    let DEALS = [...DEFAULT_DEALS];
-    let lastUpdatedLabel = "";
-
+    /* ==========================================================================
+       3. STATE MANAGEMENT, DYNAMIC DAYS-LEFT, DARK-MODE DEFAULT & PWA INSTALLER
+       ========================================================================== */
     const CATEGORIES = ["All Active Deals", "Announced Today", "Demergers", "Buybacks", "OFS", "Acquisitions & Mergers", "Delisting"];
+    let DEALS = [];
     let activeCategory = "All Active Deals";
     let weekendMode = false;
+    let currentDeal = null;
+    let activeChapter = 1;
+    let readAllMode = false;
+    let lastUpdatedLabel = "Built-In + Sync Ready";
+    let deferredInstallPrompt = null;
 
-    const tabsEl = document.getElementById("categoryTabs");
-    const gridEl = document.getElementById("dealsGrid");
-    const searchEl = document.getElementById("searchInput");
-    const modeToggleEl = document.getElementById("modeToggle");
-    const themeToggleEl = document.getElementById("themeToggle");
-    const modeBannerEl = document.getElementById("modeBannerText");
-    const dealCountEl = document.getElementById("dealCountText");
-    const modalEl = document.getElementById("deepDiveModal");
+    function computeDaysLeft(recordDateStr, fallbackDays) {
+      if (!recordDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(recordDateStr)) {
+        return Number.isFinite(Number(fallbackDays)) ? Number(fallbackDays) : 7;
+      }
+      const now = new Date();
+      const target = new Date(`${recordDateStr}T23:59:59+05:30`);
+      const diff = Math.ceil((target.getTime() - now.getTime()) / 86400000);
+      return Math.max(0, diff);
+    }
+
+    function enrichDeal(raw) {
+      const cat = CATEGORY_GUIDES[raw.category] ? raw.category : "Acquisitions & Mergers";
+      const guide = CATEGORY_GUIDES[cat];
+      const baseMatch = DEFAULT_DEALS.find(d => d.id === raw.id);
+      const merged = baseMatch ? { ...baseMatch, ...raw } : { ...raw };
+
+      merged.category = cat;
+      merged.isLiveFeed = Boolean(raw.isLiveFeed);
+      merged.daysLeft = computeDaysLeft(merged.recordDate, merged.daysLeft);
+      merged.cmp = Number(merged.cmp) || (cat === "Buybacks" ? 750 : 500);
+      merged.offerPrice = Number(merged.offerPrice) || Math.round(merged.cmp * 1.12);
+      merged.ratioOrCap = merged.ratioOrCap || `${cat} • Record Date ${merged.recordDate || "Open"}`;
+      merged.sebiNorm = merged.sebiNorm || "SEBI (LODR) / Exchange Circular";
+      merged.filingRef = merged.filingRef || `${merged.ticker || "NSE/BSE"} • Filing`;
+      merged.filingPdfUrl = merged.filingPdfUrl || "https://www.nseindia.com/companies-listing/corporate-filings-announcements";
+      merged.calcDefaults = merged.calcDefaults || {
+        qty: Math.max(10, Math.floor(190000 / merged.cmp)),
+        buyPrice: merged.cmp,
+        exitPrice: merged.offerPrice,
+        acceptancePct: cat === "Buybacks" ? 60 : cat === "Acquisitions & Mergers" ? 65 : 100,
+        holdingMonths: 14
+      };
+
+      if (!merged.fullFilingDocument) {
+        merged.fullFilingDocument =
+`BSE LIMITED / NATIONAL STOCK EXCHANGE OF INDIA LIMITED
+CORPORATE ACTION DISCLOSURE — ${cat.toUpperCase()}
+
+Entity: ${merged.company}
+Exchange Reference: ${merged.ticker}
+Filing Reference: ${merged.filingRef}
+Announced Date: ${merged.announcedDate} | Record Date: ${merged.recordDate}
+
+SECTION 1 — SUMMARY OF CORPORATE ACTION
+${merged.summary}
+
+SECTION 2 — REGULATORY AUTHORITY
+Disclosed pursuant to ${merged.sebiNorm} and SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.
+
+SECTION 3 — CLAUSES EXTRACTED FROM EXCHANGE NOTICE
+${(merged.clauses || []).map((c, i) => `Clause ${i + 1}: ${c.original}`).join("\n\n")}
+
+SECTION 4 — INVESTOR PLAYBOOK & CRITICAL WATCHLIST
+- Playbook Summary: ${merged.playbook || guide.headline}
+- Watchlist: ${merged.watchlist || "Verify final exchange circular and Letter of Offer prior to placing orders."}
+
+SECTION 5 — AUTHENTICATION
+Synced via Corporate Announcements feed. Verify original exchange PDF on BSE/NSE prior to execution.`;
+      }
+
+      merged.clauses = (merged.clauses || []).map(c => ({
+        original: c.original,
+        plain: c.plain,
+        impact: c.impact || "Verify T+1 cut-off & eligibility rules."
+      }));
+
+      return merged;
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("cap_theme");
+      const themeBtn = document.getElementById("themeToggle");
+      if (saved === "light") {
+        document.body.classList.remove("dark");
+        document.body.classList.add("light");
+        themeBtn.textContent = "Dark Mode";
+      } else {
+        document.body.classList.add("dark");
+        document.body.classList.remove("light");
+        themeBtn.textContent = "Light Mode";
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains("light");
+      const themeBtn = document.getElementById("themeToggle");
+      if (isLight) {
+        document.body.classList.remove("light");
+        document.body.classList.add("dark");
+        localStorage.setItem("cap_theme", "dark");
+        themeBtn.textContent = "Light Mode";
+      } else {
+        document.body.classList.remove("dark");
+        document.body.classList.add("light");
+        localStorage.setItem("cap_theme", "light");
+        themeBtn.textContent = "Dark Mode";
+      }
+    }
+
+    function initPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1120"/><path d="M112 344l96-112 72 64 120-144" stroke="#14b8a6" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M328 152h72v72" stroke="#14b8a6" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+      const manifest = {
+        name: "CorpAction Pulse — Created by Aalok Rajyaguru",
+        short_name: "CorpAction",
+        description: "BSE, NSE & SEBI Special Situations Tracker with 10-to-20-page playbooks and PDF filings.",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#070b14",
+        theme_color: "#0b1120",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        document.getElementById("dynamicManifest").setAttribute("href", URL.createObjectURL(blob));
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const box = document.getElementById("nativeInstallBox");
+        if (box) box.style.display = "block";
+      });
+
+      document.getElementById("triggerNativeInstallBtn").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) {
+          showToast("Follow the browser steps below to add to your home screen.");
+          return;
+        }
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById("nativeInstallBox").style.display = "none";
+        if (choice.outcome === "accepted") {
+          showToast("CorpAction Pulse installed on your home screen!");
+          closeAppModal();
+        }
+      });
+    }
+
+    function openAppModal() {
+      const el = document.getElementById("appModalBackdrop");
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    }
+
+    function closeAppModal() {
+      const el = document.getElementById("appModalBackdrop");
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    }
+
+    /* ==========================================================================
+       4. RENDER STATS, TABS & DEAL CARDS
+       ========================================================================== */
+    function renderStats() {
+      const todayCount = DEALS.filter(d => d.announcedToday).length;
+      const nearest = DEALS.slice().sort((a, b) => a.daysLeft - b.daysLeft)[0];
+      document.getElementById("statsStrip").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Active Open Deals</div>
+          <div class="stat-val">${DEALS.length} Special Situations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Announced Today (4:30 PM)</div>
+          <div class="stat-val" style="color:var(--success-text);">${todayCount} New Filings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Nearest Record Date</div>
+          <div class="stat-val" style="color:var(--warn-text);">${nearest ? nearest.daysLeft + "d (" + nearest.recordDate + ")" : "—"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Deep Dive Depth</div>
+          <div class="stat-val">7 Chapters + PDF Export</div>
+        </div>
+      `;
+    }
 
     function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
       tabsEl.innerHTML = "";
       CATEGORIES.forEach(cat => {
         const count = cat === "All Active Deals"
@@ -396,7 +2097,7 @@
     }
 
     function renderDeals() {
-      const q = searchEl.value.trim().toLowerCase();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = DEALS.filter(d => {
         const matchesCat =
           activeCategory === "All Active Deals" ||
@@ -411,114 +2112,711 @@
         return matchesCat && matchesQuery;
       });
 
-      modeBannerEl.innerHTML = weekendMode
-        ? "<strong>Weekend Digest (Sat–Sun):</strong> Weekly recap of major corporate actions &amp; upcoming Record Dates across BSE, NSE &amp; SEBI."
-        : "<strong>Weekday 4:30 PM IST Feed:</strong> Showing all active corporate actions whose Record Date / bidding window has not yet passed.";
-      dealCountEl.textContent = `${filtered.length} active deal(s)${lastUpdatedLabel ? " • Updated: " + lastUpdatedLabel : ""}`;
+      document.getElementById("modeBannerText").innerHTML = weekendMode
+        ? "<strong>Weekend Digest (Sat–Sun):</strong> Weekly recap of major corporate actions &amp; upcoming Record Dates across BSE, NSE &amp; SEBI. Open any deal for the 7-chapter Deep Dive and downloadable PDFs."
+        : "<strong>Weekday 4:30 PM IST Feed:</strong> Showing active corporate actions whose Record Date / bidding window has not yet passed. Click <strong>Open Full Deep Dive</strong> for the full corporate filing, side-by-side clause decoder, live calculator, and PDF export.";
+      document.getElementById("dealCountText").textContent = `${filtered.length} deal(s) • ${lastUpdatedLabel}`;
 
-      gridEl.innerHTML = filtered.map(d => `
+      renderStats();
+
+      document.getElementById("dealsGrid").innerHTML = filtered.map(d => `
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="badge">${d.category}${d.announcedToday ? " • Announced Today" : ""}</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="badge">${escapeHtml(d.category)}</span>
+                ${d.announcedToday ? `<span class="badge today-badge">Announced Today</span>` : ""}
+                <span class="badge source-badge">${d.isLiveFeed ? "Live Feed" : "Reference Dossier"}</span>
+              </div>
               <span class="countdown">${d.daysLeft}d to Record Date</span>
             </div>
-            <div class="company">${d.company}</div>
-            <div class="meta">${d.ticker}</div>
-            <p class="summary" style="margin-top:10px;">${d.summary}</p>
+            <div class="company">${escapeHtml(d.company)}</div>
+            <div class="meta">${escapeHtml(d.ticker)}</div>
+            <div class="deal-highlight">
+              <span>${escapeHtml(d.ratioOrCap)}</span>
+              <strong>${escapeHtml(d.sebiNorm.split("—")[0].split("/")[0].trim())}</strong>
+            </div>
+            <p class="summary">${escapeHtml(d.summary)}</p>
           </div>
           <div>
             <div class="dates-row" style="margin-bottom:12px;">
-              <div><span>Announced</span><strong>${d.announcedDate}</strong></div>
-              <div><span>Record Date</span><strong>${d.recordDate}</strong></div>
+              <div><span>Announced</span><strong>${escapeHtml(d.announcedDate)}</strong></div>
+              <div><span>Record Date</span><strong>${escapeHtml(d.recordDate)}</strong></div>
             </div>
-            <button type="button" class="primary" style="width:100%;" onclick="openDeepDive('${d.id}')">
-              Open Split-Screen Deep Dive &amp; Playbook
-            </button>
+            <div class="card-actions">
+              <button type="button" class="primary" onclick="openDeepDive('${escapeHtml(d.id)}')">
+                Open Full Deep Dive (7 Chapters)
+              </button>
+              <button type="button" class="pdf-btn" title="Download Corporate Filing PDF" onclick="downloadDealPdfById('${escapeHtml(d.id)}', 'filing')">
+                PDF
+              </button>
+            </div>
           </div>
         </article>
-      `).join("") || `<p class="meta">No matching corporate actions found.</p>`;
+      `).join("") || `<div class="prose-block"><p>No matching corporate actions found. Clear your search or switch back to <strong>All Active Deals</strong>.</p></div>`;
     }
 
+    /* ==========================================================================
+       5. EXHAUSTIVE 7-CHAPTER DEEP DIVE MODAL & CHAPTER RENDERERS
+       ========================================================================== */
     window.openDeepDive = function(id) {
       const deal = DEALS.find(x => x.id === id);
       if (!deal) return;
-      document.getElementById("modalTitle").textContent = `${deal.company} — ${deal.category}`;
-      document.getElementById("modalMeta").textContent = `${deal.ticker} • Announced: ${deal.announcedDate} • Record Date: ${deal.recordDate}`;
+      currentDeal = deal;
+      const guide = CATEGORY_GUIDES[deal.category];
 
-      const pairedEl = document.getElementById("pairedClauses");
-      pairedEl.innerHTML = "";
+      document.getElementById("modalTitle").textContent = `${deal.company} — ${deal.category} Master Dossier`;
+      document.getElementById("modalMeta").textContent = `${deal.ticker} • ISIN: ${deal.isin || "Listed Equity"} • Ref: ${deal.filingRef}`;
 
-      deal.clauses.forEach(c => {
-        const pair = document.createElement("div");
-        pair.className = "clause-pair";
+      document.getElementById("modalMetricsBar").innerHTML = `
+        <div class="modal-metric-item"><span>Category &amp; Source</span><strong>${escapeHtml(deal.category)} (${deal.isLiveFeed ? "Live Feed" : "Reference Dossier"})</strong></div>
+        <div class="modal-metric-item"><span>Key Terms</span><strong>${escapeHtml(deal.ratioOrCap)}</strong></div>
+        <div class="modal-metric-item"><span>Announced Date</span><strong>${escapeHtml(deal.announcedDate)}</strong></div>
+        <div class="modal-metric-item"><span>Record / Bidding Date</span><strong style="color:var(--accent);">${escapeHtml(deal.recordDate)} (${deal.daysLeft}d left)</strong></div>
+      `;
 
-        const lItem = document.createElement("div");
-        lItem.className = "clause-item";
-        lItem.textContent = c.original;
+      // CHAPTER 1: BEGINNER'S ZERO-JARGON BLUEPRINT
+      document.getElementById("chap-1").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 1: Absolute Beginner's Blueprint — "${escapeHtml(guide.eli15Title)}"</h3>
+          <span class="chap-tag">FIRST-TIMER START HERE</span>
+        </div>
+        <div class="callout-box eli15">
+          <strong>30-Second Deal Brief:</strong><br/>
+          ${escapeHtml(deal.summary)} ${escapeHtml(deal.playbook)}
+        </div>
+        <div class="prose-block">
+          <h4>1.1 Complete Plain-English Walkthrough</h4>
+          ${guide.eli15Body.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+        </div>
+        <div class="prose-block">
+          <h4>1.2 Why Does Management / Promoter Do This?</h4>
+          <p>${escapeHtml(guide.whyDoIt)}</p>
+        </div>
+        <div class="prose-block">
+          <h4>1.3 Beginner's Glossary — Every Technical Term Translated</h4>
+          <table class="data-table">
+            <thead><tr><th style="width:28%;">Filing Term</th><th>What It Actually Means For Your Money</th></tr></thead>
+            <tbody>
+              ${guide.glossary.map(g => `<tr><td><strong>${escapeHtml(g[0])}</strong></td><td>${escapeHtml(g[1])}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
 
-        const rItem = document.createElement("div");
-        rItem.className = "clause-item";
-        rItem.textContent = c.plain;
+      // CHAPTER 2: FULL CORPORATE FILING AS-IT-IS + PDF DOWNLOAD
+      document.getElementById("chap-2").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 2: Complete Corporate Action Filing Document (As-It-Is Disclosure)</h3>
+          <span class="chap-tag">FULL FILING READER &amp; PDF</span>
+        </div>
+        <div class="filing-actions-row">
+          <div style="font-size:0.86rem; color:var(--muted);">
+            Read the full structured corporate action disclosure below or download a standalone PDF copy to keep offline.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="pdf-btn" onclick="downloadCurrentPdf('filing')">Download Full Filing PDF</button>
+            <button type="button" onclick="copyFilingText()">Copy Filing Text</button>
+            <button type="button" onclick="openOfficialFiling()">Open Official Exchange Portal</button>
+          </div>
+        </div>
+        <div class="filing-paper" id="verbatimFilingBox">${escapeHtml(deal.fullFilingDocument)}</div>
+      `;
 
-        pair.addEventListener("mouseenter", () => pair.classList.add("highlight"));
-        pair.addEventListener("mouseleave", () => pair.classList.remove("highlight"));
-        pair.addEventListener("click", () => {
-          document.querySelectorAll(".clause-pair.highlight").forEach(el => {
-            if (el !== pair) el.classList.remove("highlight");
-          });
-          pair.classList.toggle("highlight");
-        });
+      // CHAPTER 3: SYNCHRONIZED SIDE-BY-SIDE CLAUSE DECODER
+      document.getElementById("chap-3").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 3: Side-by-Side Line-by-Line Clause Decoder</h3>
+          <span class="chap-tag">ORIGINAL VS PLAIN ENGLISH</span>
+        </div>
+        <div class="split-controls">
+          <span>Tap or hover any row to lock highlight on both columns simultaneously. Locked side-by-side by default across desktop and mobile.</span>
+          <button type="button" id="toggleStackBtn" onclick="toggleClauseStack()">Switch to Stacked View</button>
+        </div>
+        <div class="split-wrapper" id="splitWrapper">
+          <div class="split-headers">
+            <h4>Left: Original BSE / NSE / SEBI Clause</h4>
+            <h4>Right: Plain-English Translation &amp; Wallet Impact</h4>
+          </div>
+          <div id="pairedClausesContainer">
+            ${deal.clauses.map((c, idx) => `
+              <div class="clause-pair" data-idx="${idx}" onclick="highlightPair(this)" onmouseenter="this.classList.add('highlight')" onmouseleave="if(!this.dataset.locked)this.classList.remove('highlight')">
+                <div class="clause-item">
+                  ${escapeHtml(c.original)}
+                </div>
+                <div class="clause-item">
+                  ${escapeHtml(c.plain)}
+                  <br/><span class="clause-meta">Key Takeaway: ${escapeHtml(c.impact)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
 
-        pair.appendChild(lItem);
-        pair.appendChild(rItem);
-        pairedEl.appendChild(pair);
-      });
+      // CHAPTER 4: STEP-BY-STEP PLAYBOOK — HOW TO PLAY IT
+      document.getElementById("chap-4").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 4: Step-by-Step Playbook — How To Actually Play This Deal</h3>
+          <span class="chap-tag">EXECUTION MANUAL</span>
+        </div>
+        <div class="prose-block">
+          <h4>4.1 Chronological Day-by-Day Action Calendar</h4>
+          <table class="data-table">
+            <thead><tr><th style="width:28%;">Phase / Window</th><th>Exact Market Mechanics &amp; What Happens</th></tr></thead>
+            <tbody>
+              ${guide.timeline.map(t => `<tr><td><strong>${escapeHtml(t[0])}</strong></td><td>${escapeHtml(t[1])}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="prose-block">
+          <h4>4.2 Exact Broker App Execution Steps (Retail Walkthrough)</h4>
+          <ol>
+            ${guide.brokerSteps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="prose-block">
+          <h4>4.3 Strategic Playbook Options</h4>
+          <table class="data-table">
+            <thead><tr><th style="width:30%;">Strategy Archetype</th><th>How It Works &amp; When To Use It</th></tr></thead>
+            <tbody>
+              ${guide.strategies.map(st => `<tr><td><strong>${escapeHtml(st[0])}</strong></td><td>${escapeHtml(st[1])}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
 
-      document.getElementById("modalPlaybook").textContent = deal.playbook;
-      document.getElementById("modalWatchlist").textContent = deal.watchlist;
-      modalEl.classList.add("open");
-      modalEl.setAttribute("aria-hidden", "false");
+      // CHAPTER 5: INTERACTIVE CALCULATOR + WORKED NUMERICAL EXAMPLES
+      const cd = deal.calcDefaults;
+      document.getElementById("chap-5").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 5: Interactive Rupee Math Calculator &amp; Worked Examples</h3>
+          <span class="chap-tag">LIVE SCENARIO MODELER</span>
+        </div>
+        <div class="callout-box math">
+          <strong>Test Your Exact Trade Numbers:</strong> Adjust quantity, buy price, offer price, expected acceptance %, holding period, and shareholder type below to compute net post-tax return under Finance Act 2026 rules and check the Rs. 2,00,000 retail cap.
+        </div>
+        <div class="prose-block">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calcQty">Number of Shares</label>
+              <input id="calcQty" type="number" min="1" value="${cd.qty}" oninput="runDealCalculator()" />
+            </div>
+            <div class="calc-field">
+              <label for="calcBuy">Your Buy Price (Rs.)</label>
+              <input id="calcBuy" type="number" min="1" step="0.5" value="${cd.buyPrice}" oninput="runDealCalculator()" />
+            </div>
+            <div class="calc-field">
+              <label for="calcOffer">Offer / Target Value (Rs.)</label>
+              <input id="calcOffer" type="number" min="1" step="0.5" value="${deal.offerPrice}" oninput="runDealCalculator()" />
+            </div>
+            <div class="calc-field">
+              <label for="calcAccept">Expected Acceptance / Allotment (%)</label>
+              <input id="calcAccept" type="number" min="1" max="100" value="${cd.acceptancePct}" oninput="runDealCalculator()" />
+            </div>
+            <div class="calc-field">
+              <label for="calcPostPrice">Est. Post-Event Price (Unaccepted, Rs.)</label>
+              <input id="calcPostPrice" type="number" min="1" step="0.5" value="${cd.exitPrice}" oninput="runDealCalculator()" />
+            </div>
+            <div class="calc-field">
+              <label for="calcHold">Holding Period</label>
+              <select id="calcHold" onchange="runDealCalculator()">
+                <option value="stcg" ${cd.holdingMonths <= 12 ? "selected" : ""}>12 Months or Less (STCG 20%)</option>
+                <option value="ltcg" ${cd.holdingMonths > 12 ? "selected" : ""}>More than 12 Months (LTCG 12.5%)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calcRole">Shareholder Type</label>
+              <select id="calcRole" onchange="runDealCalculator()">
+                <option value="public" selected>Public / Retail / HNI Investor</option>
+                <option value="promo_corp">Promoter (Domestic Company — 22%)</option>
+                <option value="promo_other">Promoter (Individual / Foreign — 30%)</option>
+              </select>
+            </div>
+          </div>
+          <div id="calcOutput"></div>
+        </div>
+        <div class="prose-block">
+          <h4>5.2 Step-by-Step Worked Rupee Case Studies</h4>
+          <table class="data-table">
+            <thead><tr><th style="width:28%;">Case Study</th><th>Full Rupee Breakdown</th></tr></thead>
+            <tbody>
+              ${guide.workedExamples.map(ex => `<tr><td><strong>${escapeHtml(ex[0])}</strong></td><td>${escapeHtml(ex[1])}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // CHAPTER 6: 2026 TAX RULES, HIDDEN TRAPS & SEBI RED FLAGS
+      document.getElementById("chap-6").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 6: Critical Watchlist, FY 2026-27 Tax Rules &amp; Hidden Traps</h3>
+          <span class="chap-tag">RISK &amp; COMPLIANCE DOSSIER</span>
+        </div>
+        <div class="callout-box warning">
+          <strong>Deal-Specific Watchlist Warning:</strong><br/>
+          ${escapeHtml(deal.watchlist)}
+        </div>
+        <div class="prose-block">
+          <h4>6.1 Tax Rules, Edge-Case Traps &amp; Mistakes First-Timers Make</h4>
+          <table class="data-table">
+            <thead><tr><th style="width:30%;">Rule / Trap</th><th>Detailed Explanation &amp; How To Protect Yourself</th></tr></thead>
+            <tbody>
+              ${guide.taxAndTraps.map(tr => `<tr><td><strong>${escapeHtml(tr[0])}</strong></td><td>${escapeHtml(tr[1])}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // CHAPTER 7: FIRST-TIMER FAQ & INTERACTIVE PRE-TRADE CHECKLIST
+      const checklistItems = [
+        `Verified T+1 Cum-Date: Confirmed shares are bought at least one trading day prior to Ex-Date / Record Date (${deal.recordDate}).`,
+        `Checked Total PAN Value: Confirmed whether this ${deal.category} has a Rs. 2,00,000 Retail / Small Shareholder cap across all brokers on my PAN.`,
+        `Checked Broker Cut-Off & CDSL TPIN: Verified internal broker submission deadline (often 1–2 hours earlier than exchange close) and active TPIN/DDPI.`,
+        `Modeled Post-Event Downside & 2026 Taxes: Tested conservative post-event prices and FY 2026-27 Capital Gains tax (12.5% LTCG / 20% STCG + 4% cess) in Chapter 5.`,
+        `Read Full Official Exchange Filing: Reviewed Chapter 2 verbatim filing and verified final dates on BSE/NSE corporate announcements portal.`
+      ];
+
+      document.getElementById("chap-7").innerHTML = `
+        <div class="chapter-banner">
+          <h3>Chapter 7: First-Timer FAQ &amp; Interactive Pre-Trade Checklist</h3>
+          <span class="chap-tag">EXECUTION GUARDRAILS</span>
+        </div>
+        <div class="prose-block">
+          <h4>7.1 Common First-Timer Questions Answered</h4>
+          ${guide.faq.map(f => `
+            <div class="faq-item">
+              <div class="faq-q">${escapeHtml(f[0])}</div>
+              <div class="faq-a">${escapeHtml(f[1])}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="prose-block">
+          <h4>7.2 Pre-Trade Verification Checklist (Tick Before Placing Orders)</h4>
+          ${checklistItems.map(item => `
+            <label class="checklist-row">
+              <input type="checkbox" onchange="this.closest('.checklist-row').classList.toggle('checked', this.checked)" />
+              <span>${escapeHtml(item)}</span>
+            </label>
+          `).join("")}
+        </div>
+        <div class="prose-block">
+          <h4>7.3 Mandatory Educational &amp; Non-Advisory Disclosure</h4>
+          <p>CorpAction Pulse (Created by Aalok Rajyaguru) is an informational corporate-actions decoder designed for financial literacy and research. It is NOT a SEBI-registered Investment Adviser or Research Analyst. Verify every figure against official exchange notices on <strong>bseindia.com</strong>, <strong>nseindia.com</strong>, or <strong>sebi.gov.in</strong> before acting.</p>
+        </div>
+      `;
+
+      runDealCalculator();
+      setActiveChapter(1);
+
+      const modal = document.getElementById("deepDiveModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.getElementById("modalBody").scrollTop = 0;
     };
 
-    function closeModal() {
-      modalEl.classList.remove("open");
-      modalEl.setAttribute("aria-hidden", "true");
+    function runDealCalculator() {
+      if (!currentDeal) return;
+      const qty = Math.max(0, Number(document.getElementById("calcQty").value) || 0);
+      const buy = Math.max(0, Number(document.getElementById("calcBuy").value) || 0);
+      const offer = Math.max(0, Number(document.getElementById("calcOffer").value) || 0);
+      const acceptPct = Math.min(100, Math.max(0, Number(document.getElementById("calcAccept").value) || 0));
+      const postPrice = Math.max(0, Number(document.getElementById("calcPostPrice").value) || 0);
+      const hold = document.getElementById("calcHold").value;
+      const role = document.getElementById("calcRole").value;
+
+      const totalInvested = qty * buy;
+      const acceptedShares = Math.round((qty * acceptPct) / 100);
+      const unacceptedShares = Math.max(0, qty - acceptedShares);
+
+      const acceptedCash = acceptedShares * offer;
+      const remainingValue = unacceptedShares * postPrice;
+      const grossTotalValue = acceptedCash + remainingValue;
+      const grossProfit = grossTotalValue - totalInvested;
+
+      const realizedProfitOnAccepted = acceptedShares * (offer - buy);
+      let baseRate = hold === "ltcg" ? 0.125 : 0.20;
+      if (role === "promo_corp") baseRate = 0.22;
+      if (role === "promo_other") baseRate = 0.30;
+
+      let taxableProfit = Math.max(0, realizedProfitOnAccepted);
+      if (role === "public" && hold === "ltcg") {
+        taxableProfit = Math.max(0, realizedProfitOnAccepted - 125000);
+      }
+      const taxEstimate = taxableProfit * baseRate * 1.04;
+      const sttAndFees = totalInvested * 0.0012;
+      const netProfit = grossProfit - taxEstimate - sttAndFees;
+      const netRoi = totalInvested > 0 ? (netProfit / totalInvested) * 100 : 0;
+
+      const breakevenRemaining = unacceptedShares > 0
+        ? Math.max(0, (totalInvested - acceptedCash) / unacceptedShares)
+        : 0;
+
+      const exceeds2L = totalInvested > 200000;
+      const needs2LCap = currentDeal.category === "Buybacks" || currentDeal.category === "OFS";
+
+      document.getElementById("calcOutput").innerHTML = `
+        <div class="calc-results">
+          <div class="calc-res-item">
+            <span>Total Capital Deployed</span>
+            <strong>Rs. ${formatNum(totalInvested)}</strong>
+          </div>
+          <div class="calc-res-item">
+            <span>Accepted / Remaining Shares</span>
+            <strong>${acceptedShares} / ${unacceptedShares}</strong>
+          </div>
+          <div class="calc-res-item">
+            <span>Cash From Accepted Shares</span>
+            <strong>Rs. ${formatNum(acceptedCash)}</strong>
+          </div>
+          <div class="calc-res-item">
+            <span>Est. Tax + STT (2026 Rules)</span>
+            <strong style="color:var(--warn-text);">Rs. ${formatNum(taxEstimate + sttAndFees)}</strong>
+          </div>
+          <div class="calc-res-item">
+            <span>Projected Net Post-Tax P&amp;L</span>
+            <strong style="color:${netProfit >= 0 ? "var(--success-text)" : "var(--danger-text)"};">
+              ${netProfit >= 0 ? "+" : ""}Rs. ${formatNum(netProfit)} (${netRoi.toFixed(2)}%)
+            </strong>
+          </div>
+          <div class="calc-res-item">
+            <span>Effective Cost on Leftover Shares</span>
+            <strong>${unacceptedShares > 0 ? "Rs. " + formatNum(breakevenRemaining) + "/sh" : "N/A (100% Exit)"}</strong>
+          </div>
+        </div>
+        ${needs2LCap && exceeds2L ? `
+          <div class="calc-alert callout-box warning">
+            ALERT: Your Rs. ${formatNum(totalInvested)} position EXCEEDS the Rs. 2,00,000 Retail / Small Shareholder cap! For ${escapeHtml(currentDeal.category)}, reduce quantity to <= ${Math.floor(192000 / Math.max(1, buy))} shares (~Rs. 1.92L buffer) to stay inside the protected retail pool.
+          </div>
+        ` : needs2LCap ? `
+          <div class="calc-alert callout-box eli15">
+            Retail Cap Safe: Your Rs. ${formatNum(totalInvested)} position sits inside the Rs. 2,00,000 limit (leaving Rs. ${formatNum(200000 - totalInvested)} headroom).
+          </div>
+        ` : ""}
+      `;
     }
 
-    document.getElementById("closeModal").addEventListener("click", closeModal);
-    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    /* ==========================================================================
+       6. CHAPTER NAVIGATION, CLAUSE HIGHLIGHTING & VIEW MODES
+       ========================================================================== */
+    function setActiveChapter(num) {
+      activeChapter = Number(num);
+      document.querySelectorAll(".chap-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.chap) === activeChapter);
+      });
+      document.querySelectorAll(".chapter-section").forEach(sec => {
+        if (readAllMode) {
+          sec.style.display = "block";
+        } else {
+          sec.style.display = Number(sec.dataset.chapter) === activeChapter ? "block" : "none";
+        }
+      });
+      if (!readAllMode) {
+        document.getElementById("modalBody").scrollTop = 0;
+      }
+    }
 
-    searchEl.addEventListener("input", renderDeals);
-    modeToggleEl.addEventListener("click", () => {
-      weekendMode = !weekendMode;
-      modeToggleEl.textContent = weekendMode ? "Mode: Weekend Digest" : "Mode: Weekday 4:30 PM";
-      renderDeals();
-    });
-    themeToggleEl.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      themeToggleEl.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
-    });
+    function toggleReadAllChapters() {
+      readAllMode = !readAllMode;
+      const btn = document.getElementById("readAllToggleBtn");
+      btn.textContent = readAllMode ? "Switch to Tabbed Chapters" : "Read All 7 Chapters (Full 10–20 Page View)";
+      btn.classList.toggle("primary", readAllMode);
+      setActiveChapter(activeChapter);
+    }
+
+    function toggleClauseStack() {
+      const wrap = document.getElementById("splitWrapper");
+      const btn = document.getElementById("toggleStackBtn");
+      const stacked = wrap.classList.toggle("stacked");
+      btn.textContent = stacked ? "Switch to Side-by-Side View" : "Switch to Stacked View";
+    }
+
+    window.highlightPair = function(el) {
+      const wasLocked = el.dataset.locked === "1";
+      document.querySelectorAll(".clause-pair").forEach(p => {
+        p.classList.remove("highlight");
+        delete p.dataset.locked;
+      });
+      if (!wasLocked) {
+        el.classList.add("highlight");
+        el.dataset.locked = "1";
+      }
+    };
+
+    /* ==========================================================================
+       7. CLIENT-SIDE PDF EXPORT (jsPDF 2.5.1 + RUPEE SANITIZER + PRINT FALLBACK)
+       ========================================================================== */
+    function sanitizeForPdf(str) {
+      return String(str || "")
+        .replace(/₹/g, "Rs. ")
+        .replace(/[—–]/g, "-")
+        .replace(/≤/g, "<=")
+        .replace(/≥/g, ">=")
+        .replace(/•/g, "*")
+        .replace(/→/g, "->")
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, "");
+    }
+
+    window.downloadDealPdfById = function(id, mode) {
+      const deal = DEALS.find(d => d.id === id);
+      if (!deal) return;
+      generateDealPdf(deal, mode);
+    };
+
+    window.downloadCurrentPdf = function(mode) {
+      if (!currentDeal) return;
+      generateDealPdf(currentDeal, mode);
+    };
+
+    function generateDealPdf(deal, mode) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("PDF library offline — opening browser Print / Save as PDF instead.");
+        if (!document.getElementById("deepDiveModal").classList.contains("open")) {
+          openDeepDive(deal.id);
+        }
+        readAllMode = true;
+        setActiveChapter(1);
+        setTimeout(() => window.print(), 250);
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const guide = CATEGORY_GUIDES[deal.category];
+      const margin = 15;
+      const maxW = 180;
+      let y = 18;
+
+      function ensureSpace(needed = 8) {
+        if (y + needed > 276) {
+          doc.addPage();
+          y = 18;
+        }
+      }
+
+      function addHeading(text, size = 12.5) {
+        ensureSpace(14);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(size);
+        doc.setTextColor(15, 118, 110);
+        const lines = doc.splitTextToSize(sanitizeForPdf(text), maxW);
+        doc.text(lines, margin, y);
+        y += lines.length * (size * 0.45) + 3;
+        doc.setTextColor(20, 25, 35);
+      }
+
+      function addSubHeading(text) {
+        ensureSpace(10);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.setTextColor(15, 23, 42);
+        const lines = doc.splitTextToSize(sanitizeForPdf(text), maxW);
+        doc.text(lines, margin, y);
+        y += lines.length * 4.6 + 2;
+      }
+
+      function addParagraph(text, font = "helvetica", size = 9.2) {
+        doc.setFont(font, "normal");
+        doc.setFontSize(size);
+        doc.setTextColor(40, 48, 60);
+        const paragraphs = sanitizeForPdf(text).split("\n");
+        paragraphs.forEach(p => {
+          const lines = doc.splitTextToSize(p || " ", maxW);
+          lines.forEach(line => {
+            ensureSpace(5);
+            doc.text(line, margin, y);
+            y += 4.3;
+          });
+          y += 1.1;
+        });
+      }
+
+      doc.setFillColor(11, 17, 32);
+      doc.rect(0, 0, 210, 28, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14.5);
+      doc.setTextColor(20, 184, 166);
+      doc.text("CorpAction Pulse - Created by Aalok Rajyaguru", margin, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.2);
+      doc.setTextColor(226, 232, 240);
+      doc.text(sanitizeForPdf(`${deal.company} (${deal.ticker}) | ${deal.category}`), margin, 19);
+      doc.text(sanitizeForPdf(`Announced: ${deal.announcedDate} | Record Date: ${deal.recordDate} | Ref: ${deal.filingRef}`), margin, 24);
+      y = 36;
+
+      if (mode === "filing") {
+        addHeading("FULL CORPORATE ACTION FILING DISCLOSURE (AS-IT-IS)", 13);
+        addParagraph(deal.fullFilingDocument, "courier", 8.4);
+      } else {
+        addHeading("CHAPTER 1: BEGINNER'S ZERO-JARGON BLUEPRINT");
+        addSubHeading(guide.eli15Title);
+        guide.eli15Body.forEach(p => addParagraph(p));
+        addSubHeading("Why Management Does This:");
+        addParagraph(guide.whyDoIt);
+        addSubHeading("Beginner Glossary:");
+        guide.glossary.forEach(g => addParagraph(`* ${g[0]}: ${g[1]}`));
+
+        addHeading("CHAPTER 2: FULL CORPORATE ACTION FILING DISCLOSURE");
+        addParagraph(deal.fullFilingDocument, "courier", 8.2);
+
+        addHeading("CHAPTER 3: CLAUSE-BY-CLAUSE DECODER");
+        deal.clauses.forEach((c, i) => {
+          addSubHeading(`Clause ${i + 1} Original:`);
+          addParagraph(c.original);
+          addSubHeading(`Clause ${i + 1} Plain-English Meaning:`);
+          addParagraph(`${c.plain} [Impact: ${c.impact}]`);
+        });
+
+        addHeading("CHAPTER 4: STEP-BY-STEP PLAYBOOK & EXECUTION MANUAL");
+        addSubHeading("Chronological Timeline:");
+        guide.timeline.forEach(t => addParagraph(`* ${t[0]} -> ${t[1]}`));
+        addSubHeading("Broker Execution Steps:");
+        guide.brokerSteps.forEach((s, i) => addParagraph(`${i + 1}. ${s}`));
+        addSubHeading("Investor Strategies:");
+        guide.strategies.forEach(st => addParagraph(`* ${st[0]}: ${st[1]}`));
+
+        addHeading("CHAPTER 5: WORKED RUPEE EXAMPLES");
+        guide.workedExamples.forEach(ex => addParagraph(`* ${ex[0]}: ${ex[1]}`));
+
+        addHeading("CHAPTER 6 & 7: TAXATION (FY 2026-27), TRAPS & FAQ");
+        addSubHeading("Deal-Specific Playbook & Watchlist:");
+        addParagraph(`Playbook: ${deal.playbook}`);
+        addParagraph(`Watchlist: ${deal.watchlist}`);
+        addSubHeading("Tax Rules & Critical Traps:");
+        guide.taxAndTraps.forEach(tr => addParagraph(`* ${tr[0]}: ${tr[1]}`));
+        addSubHeading("First-Timer FAQs:");
+        guide.faq.forEach(f => addParagraph(`Q: ${f[0]}\nA: ${f[1]}`));
+      }
+
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(120, 130, 145);
+        doc.text(
+          `CorpAction Pulse by Aalok Rajyaguru | Educational Research Only | Page ${i} of ${totalPages}`,
+          margin,
+          290
+        );
+      }
+
+      const safeSlug = deal.id.replace(/[^a-z0-9-_]/gi, "_");
+      const fileName = mode === "filing" ? `${safeSlug}_Official_Filing.pdf` : `${safeSlug}_Full_Deep_Dive_Playbook.pdf`;
+      doc.save(fileName);
+      showToast(`Downloaded ${fileName}`);
+    }
+
+    function copyFilingText() {
+      if (!currentDeal) return;
+      navigator.clipboard.writeText(currentDeal.fullFilingDocument)
+        .then(() => showToast("Full corporate action filing copied to clipboard."))
+        .catch(() => showToast("Unable to copy automatically — select text directly inside box."));
+    }
+
+    function openOfficialFiling() {
+      if (!currentDeal) return;
+      window.open(currentDeal.filingPdfUrl || "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "_blank", "noopener");
+    }
+
+    /* ==========================================================================
+       8. UTILITIES, MODAL CLOSING & LIVE ACTIONS.JSON LOADER
+       ========================================================================== */
+    function formatNum(num) {
+      return Math.round(Number(num) || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("deepDiveModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
 
     async function loadLiveActions() {
+      const map = new Map();
+      DEFAULT_DEALS.forEach(d => map.set(d.id, enrichDeal(d)));
+
       try {
         const res = await fetch(`./actions.json?v=${Date.now()}`);
-        if (!res.ok) throw new Error("actions.json not ready");
-        const data = await res.json();
-        if (Array.isArray(data.deals) && data.deals.length > 0) {
-          DEALS = data.deals;
-        }
-        if (data.last_updated_ist) {
-          lastUpdatedLabel = data.last_updated_ist;
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.deals) && data.deals.length > 0) {
+            const liveMap = new Map();
+            data.deals.forEach(raw => {
+              const enriched = enrichDeal({ ...raw, isLiveFeed: true });
+              liveMap.set(enriched.id, enriched);
+            });
+            map.forEach((val, key) => {
+              if (!liveMap.has(key)) liveMap.set(key, val);
+            });
+            DEALS = Array.from(liveMap.values());
+          } else {
+            DEALS = Array.from(map.values());
+          }
+          if (data.last_updated_ist) {
+            lastUpdatedLabel = `Synced ${data.last_updated_ist}`;
+          }
+        } else {
+          DEALS = Array.from(map.values());
         }
       } catch (_) {
-        // Keeps DEFAULT_DEALS if actions.json hasn't been populated yet
+        DEALS = Array.from(map.values());
       }
+
       renderTabs();
       renderDeals();
     }
 
+    /* ==========================================================================
+       9. EVENT LISTENERS & BOOTSTRAP
+       ========================================================================== */
+    document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+    document.getElementById("searchInput").addEventListener("input", renderDeals);
+    document.getElementById("modeToggle").addEventListener("click", () => {
+      weekendMode = !weekendMode;
+      document.getElementById("modeToggle").textContent = weekendMode ? "Mode: Weekend Digest" : "Mode: Weekday 4:30 PM";
+      renderDeals();
+    });
+
+    document.querySelectorAll(".chap-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActiveChapter(btn.dataset.chap));
+    });
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("deepDiveModal").addEventListener("click", (e) => {
+      if (e.target.id === "deepDiveModal") closeModal();
+    });
+    document.getElementById("appModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "appModalBackdrop") closeAppModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeAppModal();
+      }
+    });
+
+    initTheme();
+    initPWA();
     loadLiveActions();
   </script>
 </body>
