@@ -57,7 +57,6 @@ def fetch_bse_announcements():
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
     opener.addheaders = list(BSE_HEADERS.items())
 
-    # Warm up session cookies on BSE's announcements page first
     opener.open("https://www.bseindia.com/corporates/ann.html", timeout=15).read()
 
     raw = opener.open(url, timeout=20).read().decode("utf-8")
@@ -162,4 +161,20 @@ def main():
     if out_path.exists():
         try:
             prev = json.loads(out_path.read_text(encoding="utf-8"))
-            existing_deals = prev.get("deals") if isinstance(prev.get("deals"), list)
+            raw_deals = prev.get("deals")
+            existing_deals = raw_deals if isinstance(raw_deals, list) else []
+        except Exception:
+            existing_deals = []
+
+    final_deals = collected if collected else existing_deals
+
+    payload = {
+        "last_updated_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
+        "source_status": " | ".join(status),
+        "deals": final_deals,
+    }
+    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
