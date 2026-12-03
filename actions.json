@@ -60,7 +60,7 @@
       "id": "bse-500209-14Nov2025-corporate-action",
       "company": "Infosys Ltd",
       "ticker": "BSE:INFY (500209)",
-      "category": "Corporate Action",
+      "category": "Buyback / OFS / Delisting",
       "exDate": "14 Nov 2025",
       "recordDate": "14 Nov 2025",
       "summary": "Buy Back of Shares | Ex-Date: 14 Nov 2025 | Record Date: 14 Nov 2025",
@@ -85,5 +85,7 @@
       "source": "BSE"
     }
   ],
-  "updatedAt": "2026-12-03 17:44 IST"
+  "updatedAt": "2026-12-03 17:56 IST",
+  "lastUpdated": "2026-12-03 17:56 IST",
+  "updated_at": "2026-12-03 17:56 IST"
 }
