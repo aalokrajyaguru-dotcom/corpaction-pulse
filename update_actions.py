@@ -71,49 +71,32 @@ def classify_action(text: str):
     return None
 
 
-def fetch_bse_announcements():
-    from_str = (today_ist - timedelta(days=2)).strftime("%Y%m%d")
-    to_str = today_ist.strftime("%Y%m%d")
-    url = (
-        "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
-        f"?pageno=1&strCat=-1&strPrevDate={from_str}&strScrip=&strSearch=P&strToDate={to_str}&strType=C&subcategory=-1"
-    )
-
-    cj = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-
-    page_req = urllib.request.Request("https://www.bseindia.com/corporates/ann.html", headers=BSE_PAGE_HEADERS)
-    with opener.open(page_req, timeout=15) as resp:
-        _read_response(resp)
-
-    time.sleep(1)
-
-    last_err = None
-    raw = ""
-    for attempt in range(2):
-        try:
-            api_req = urllib.request.Request(url, headers=BSE_API_HEADERS)
-            with opener.open(api_req, timeout=20) as resp:
-                raw = _read_response(resp)
-            break
-        except urllib.error.HTTPError as exc:
-            last_err = exc
-            if attempt == 0:
-                time.sleep(2)
-            else:
-                raise last_err
-
-    data = json.loads(raw)
-
+def _parse_bse_rows(rows):
     deals = []
-    for idx, row in enumerate(data.get("Table") or []):
-        subj = (row.get("NEWSSUB") or row.get("HEADLINE") or "").strip()
+    for idx, row in enumerate(rows or []):
+        subj = (
+            row.get("NEWSSUB")
+            or row.get("HEADLINE")
+            or row.get("PURPOSE")
+            or row.get("purpose")
+            or ""
+        ).strip()
         bucket = classify_action(subj)
         if not bucket:
             continue
-        comp = (row.get("SLONGNAME") or "").strip() or "BSE Listed Company"
-        scrip = str(row.get("SCRIP_CD") or "").strip()
-        dt_raw = (row.get("NEWS_DT") or "")[:10] or today_ist.isoformat()
+        comp = (
+            row.get("SLONGNAME")
+            or row.get("LONG_NAME")
+            or row.get("SCRIP_NAME")
+            or ""
+        ).strip() or "BSE Listed Company"
+        scrip = str(row.get("SCRIP_CD") or row.get("scrip_cd") or "").strip()
+        dt_raw = (
+            row.get("NEWS_DT")
+            or row.get("EX_DATE")
+            or row.get("Ex_date")
+            or ""
+        )[:10] or today_ist.isoformat()
         attach = (row.get("ATTACHMENTNAME") or "").strip()
         pdf_url = (
             f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/{urllib.parse.quote(attach)}"
@@ -141,83 +124,13 @@ def fetch_bse_announcements():
     return deals
 
 
-def fetch_nse_corporate_actions():
-    cj = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-    opener.addheaders = list(NSE_HEADERS.items())
-    opener.open("https://www.nseindia.com/companies-listing/corporate-filings-actions", timeout=15).read()
+def fetch_bse_announcements():
+    from_str = (today_ist - timedelta(days=2)).strftime("%Y%m%d")
+    to_str = today_ist.strftime("%Y%m%d")
+    to_iso = (today_ist + timedelta(days=30)).strftime("%Y%m%d")
 
-    to_dt = today_ist + timedelta(days=30)
-    url = (
-        "https://www.nseindia.com/api/corporates-corporateActions"
-        f"?index=equities&from_date={today_ist.strftime('%d-%m-%Y')}&to_date={to_dt.strftime('%d-%m-%Y')}"
-    )
-    rows = json.loads(opener.open(url, timeout=20).read().decode("utf-8"))
-
-    deals = []
-    for idx, row in enumerate(rows if isinstance(rows, list) else []):
-        purpose = (row.get("subject") or "").strip()
-        bucket = classify_action(purpose)
-        if not bucket:
-            continue
-        symbol = (row.get("symbol") or "").strip()
-        comp = (row.get("comp") or symbol or "NSE Listed Company").strip()
-        ex_dt = (row.get("exDate") or "-").strip()
-        rec_dt = (row.get("recDate") or ex_dt or "-").strip()
-        deals.append({
-            "id": f"nse-{symbol.lower() or idx}-{ex_dt}-{idx}",
-            "company": comp,
-            "ticker": f"NSE: {symbol}" if symbol else "NSE",
-            "category": bucket,
-            "exDate": ex_dt,
-            "recordDate": rec_dt,
-            "summary": f"{purpose} (Ex-Date: {ex_dt} | Record Date: {rec_dt})",
-            "playbook": f"Check T+1 settlement cut-off ahead of Ex-Date ({ex_dt}) and Record Date ({rec_dt}) on NSE India.",
-            "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
-            "clauses": [
-                {
-                    "original": f"NSE Corporate Action ({symbol}): {purpose} | Ex: {ex_dt} | Record: {rec_dt}",
-                    "plain": f"Classified under {bucket}. Confirm T+1 eligibility before the Ex-Date.",
-                }
-            ],
-            "fullFilingDocument": f"Company: {comp}\nSymbol: {symbol}\nPurpose: {purpose}\nEx-Date: {ex_dt}\nRecord Date: {rec_dt}",
-        })
-    return deals
-
-
-def main():
-    collected = []
-    status = []
-
-    for label, fn in [("BSE", fetch_bse_announcements), ("NSE", fetch_nse_corporate_actions)]:
-        try:
-            items = fn()
-            collected.extend(items)
-            status.append(f"{label}: {len(items)} items")
-        except urllib.error.HTTPError as exc:
-            status.append(f"{label}: HTTPError {exc.code} ({exc.reason})")
-        except Exception as exc:
-            status.append(f"{label}: blocked/unavailable ({type(exc).__name__}: {exc})")
-
-    out_path = Path("actions.json")
-    existing_deals = []
-    if out_path.exists():
-        try:
-            prev = json.loads(out_path.read_text(encoding="utf-8"))
-            raw_deals = prev.get("deals")
-            existing_deals = raw_deals if isinstance(raw_deals, list) else []
-        except Exception:
-            existing_deals = []
-
-    final_deals = collected if collected else existing_deals
-
-    payload = {
-        "last_updated_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
-        "source_status": " | ".join(status),
-        "deals": final_deals,
-    }
-    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()
+    candidate_urls = [
+        (
+            "api-ann",
+            "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
+            f"?pageno=1&str
