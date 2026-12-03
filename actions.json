@@ -1,6 +1,6 @@
 {
-  "last_updated_ist": "03 Dec 2026, 03:56 PM IST",
-  "source_status": "BSE: blocked/unavailable (HTTPError) | NSE: 5 items",
+  "last_updated_ist": "03 Dec 2026, 04:20 PM IST",
+  "source_status": "BSE: HTTPError 403 (Forbidden) | NSE: 5 items",
   "deals": [
     {
       "id": "nse-sukhjits-08-Dec-2026-0",
