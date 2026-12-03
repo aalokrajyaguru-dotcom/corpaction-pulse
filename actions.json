@@ -1,33 +1,96 @@
 {
-  "last_updated_ist": "03 Dec 2026, 12:46 AM IST",
-  "source_status": "Fallback Feed (HTTPError)",
+  "last_updated_ist": "03 Dec 2026, 03:56 PM IST",
+  "source_status": "BSE: blocked/unavailable (HTTPError) | NSE: 5 items",
   "deals": [
     {
-      "id": "hal-ofs",
-      "company": "Hindustan Aeronautics Ltd (HAL)",
-      "ticker": "NSE: HAL | BSE: 541154",
-      "category": "OFS",
-      "announcedToday": false,
-      "announcedDate": "2026-12-02",
-      "recordDate": "2026-12-10",
-      "daysLeft": 7,
-      "summary": "Offer for Sale (OFS) of promoter equity stake with a dedicated Retail quota, floor price disclosure, and T+1 settlement rules.",
-      "playbook": "In an OFS, check the floor price and retail discount (if offered). Retail orders up to ₹2,00,000 get priority allocation in the 10% reserved retail pool on T+1. Compare the discounted floor price against live market price before bidding.",
-      "watchlist": "Bidding above ₹2,00,000 shifts your order out of the retail category into non-retail allocation. Unallotted margin is released per exchange clearing timelines; short-term capital gains rules apply on subsequent sale.",
+      "id": "nse-sukhjits-08-Dec-2026-0",
+      "company": "Sukhjit Starch & Chemicals Limited",
+      "ticker": "NSE: SUKHJITS",
+      "category": "Buyback / OFS / Delisting",
+      "exDate": "08-Dec-2026",
+      "recordDate": "08-Dec-2026",
+      "summary": "Buy Back (Ex-Date: 08-Dec-2026 | Record Date: 08-Dec-2026)",
+      "playbook": "Check T+1 settlement cut-off ahead of Ex-Date (08-Dec-2026) and Record Date (08-Dec-2026) on NSE India.",
+      "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
       "clauses": [
         {
-          "original": "Clause 1 — Seller & Offer Size: Promoter proposes to sell up to 1.50% of paid-up equity capital via Stock Exchange Offer for Sale mechanism under SEBI OFS circulars.",
-          "plain": "The promoter is selling up to 1.50% of shares directly on the exchange platform rather than through a traditional secondary offering."
-        },
-        {
-          "original": "Clause 2 — Bidding Window (T & T+1): Non-retail bids open on Day T; Retail investors place bids on Day T+1 during market hours with 100% upfront margin.",
-          "plain": "Retail investors bid on T+1 and must have full cash/margin available upfront when placing the order."
-        },
-        {
-          "original": "Clause 3 — Retail Reservation & Price Cap: Minimum 10% of offer size reserved for retail investors; single retail bid value cannot exceed ₹2,00,000.",
-          "plain": "At least 10% of the shares on offer are set aside for retail investors, provided your total bid amount stays at or below ₹2 lakh."
+          "original": "NSE Corporate Action (SUKHJITS): Buy Back | Ex: 08-Dec-2026 | Record: 08-Dec-2026",
+          "plain": "Classified under Buyback / OFS / Delisting. Confirm T+1 eligibility before the Ex-Date."
         }
-      ]
+      ],
+      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Limited\nSymbol: SUKHJITS\nPurpose: Buy Back\nEx-Date: 08-Dec-2026\nRecord Date: 08-Dec-2026"
+    },
+    {
+      "id": "nse-steelcity-09-Dec-2026-1",
+      "company": "Steel City Securities Limited",
+      "ticker": "NSE: STEELCITY",
+      "category": "Dividend",
+      "exDate": "09-Dec-2026",
+      "recordDate": "09-Dec-2026",
+      "summary": "Interim Dividend - Re 1 Per Share (Ex-Date: 09-Dec-2026 | Record Date: 09-Dec-2026)",
+      "playbook": "Check T+1 settlement cut-off ahead of Ex-Date (09-Dec-2026) and Record Date (09-Dec-2026) on NSE India.",
+      "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
+      "clauses": [
+        {
+          "original": "NSE Corporate Action (STEELCITY): Interim Dividend - Re 1 Per Share | Ex: 09-Dec-2026 | Record: 09-Dec-2026",
+          "plain": "Classified under Dividend. Confirm T+1 eligibility before the Ex-Date."
+        }
+      ],
+      "fullFilingDocument": "Company: Steel City Securities Limited\nSymbol: STEELCITY\nPurpose: Interim Dividend - Re 1 Per Share\nEx-Date: 09-Dec-2026\nRecord Date: 09-Dec-2026"
+    },
+    {
+      "id": "nse-kapston-10-Dec-2026-2",
+      "company": "Kapston Services Limited",
+      "ticker": "NSE: KAPSTON",
+      "category": "Split / Bonus",
+      "exDate": "10-Dec-2026",
+      "recordDate": "10-Dec-2026",
+      "summary": "Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share (Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026)",
+      "playbook": "Check T+1 settlement cut-off ahead of Ex-Date (10-Dec-2026) and Record Date (10-Dec-2026) on NSE India.",
+      "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
+      "clauses": [
+        {
+          "original": "NSE Corporate Action (KAPSTON): Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex: 10-Dec-2026 | Record: 10-Dec-2026",
+          "plain": "Classified under Split / Bonus. Confirm T+1 eligibility before the Ex-Date."
+        }
+      ],
+      "fullFilingDocument": "Company: Kapston Services Limited\nSymbol: KAPSTON\nPurpose: Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share\nEx-Date: 10-Dec-2026\nRecord Date: 10-Dec-2026"
+    },
+    {
+      "id": "nse-spal-10-Dec-2026-3",
+      "company": "S. P. Apparels Limited",
+      "ticker": "NSE: SPAL",
+      "category": "Split / Bonus",
+      "exDate": "10-Dec-2026",
+      "recordDate": "10-Dec-2026",
+      "summary": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share (Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026)",
+      "playbook": "Check T+1 settlement cut-off ahead of Ex-Date (10-Dec-2026) and Record Date (10-Dec-2026) on NSE India.",
+      "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
+      "clauses": [
+        {
+          "original": "NSE Corporate Action (SPAL): Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share | Ex: 10-Dec-2026 | Record: 10-Dec-2026",
+          "plain": "Classified under Split / Bonus. Confirm T+1 eligibility before the Ex-Date."
+        }
+      ],
+      "fullFilingDocument": "Company: S. P. Apparels Limited\nSymbol: SPAL\nPurpose: Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share\nEx-Date: 10-Dec-2026\nRecord Date: 10-Dec-2026"
+    },
+    {
+      "id": "nse-patanjali-11-Dec-2026-4",
+      "company": "Patanjali Foods Limited",
+      "ticker": "NSE: PATANJALI",
+      "category": "Dividend",
+      "exDate": "11-Dec-2026",
+      "recordDate": "11-Dec-2026",
+      "summary": "Interim Dividend - Rs 1.25 Per Share (Ex-Date: 11-Dec-2026 | Record Date: 11-Dec-2026)",
+      "playbook": "Check T+1 settlement cut-off ahead of Ex-Date (11-Dec-2026) and Record Date (11-Dec-2026) on NSE India.",
+      "watchlist": "Verify official NSE corporate action and announcement filings before trading.",
+      "clauses": [
+        {
+          "original": "NSE Corporate Action (PATANJALI): Interim Dividend - Rs 1.25 Per Share | Ex: 11-Dec-2026 | Record: 11-Dec-2026",
+          "plain": "Classified under Dividend. Confirm T+1 eligibility before the Ex-Date."
+        }
+      ],
+      "fullFilingDocument": "Company: Patanjali Foods Limited\nSymbol: PATANJALI\nPurpose: Interim Dividend - Rs 1.25 Per Share\nEx-Date: 11-Dec-2026\nRecord Date: 11-Dec-2026"
     }
   ]
 }
