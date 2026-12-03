@@ -2,6 +2,7 @@ from datetime import datetime, timezone, timedelta
 import json
 from pathlib import Path
 import urllib.request
+import urllib.error
 import urllib.parse
 import http.cookiejar
 
@@ -12,6 +13,7 @@ today_ist = now_ist.date()
 BSE_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://www.bseindia.com/corporates/ann.html",
     "Origin": "https://www.bseindia.com",
 }
@@ -50,9 +52,16 @@ def fetch_bse_announcements():
         "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
         f"?pageno=1&strCat=-1&strPrevDate={from_str}&strScrip=&strSearch=P&strToDate={to_str}&strType=C&subcategory=-1"
     )
-    req = urllib.request.Request(url, headers=BSE_HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    opener.addheaders = list(BSE_HEADERS.items())
+
+    # Warm up session cookies on BSE's announcements page first
+    opener.open("https://www.bseindia.com/corporates/ann.html", timeout=15).read()
+
+    raw = opener.open(url, timeout=20).read().decode("utf-8")
+    data = json.loads(raw)
 
     deals = []
     for idx, row in enumerate(data.get("Table") or []):
@@ -143,27 +152,14 @@ def main():
             items = fn()
             collected.extend(items)
             status.append(f"{label}: {len(items)} items")
+        except urllib.error.HTTPError as exc:
+            status.append(f"{label}: HTTPError {exc.code} ({exc.reason})")
         except Exception as exc:
-            status.append(f"{label}: blocked/unavailable ({type(exc).__name__})")
+            status.append(f"{label}: blocked/unavailable ({type(exc).__name__}: {exc})")
 
     out_path = Path("actions.json")
     existing_deals = []
     if out_path.exists():
         try:
             prev = json.loads(out_path.read_text(encoding="utf-8"))
-            existing_deals = prev.get("deals") if isinstance(prev.get("deals"), list) else []
-        except Exception:
-            existing_deals = []
-
-    final_deals = collected if collected else existing_deals
-
-    payload = {
-        "last_updated_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
-        "source_status": " | ".join(status),
-        "deals": final_deals,
-    }
-    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()
+            existing_deals = prev.get("deals") if isinstance(prev.get("deals"), list)
