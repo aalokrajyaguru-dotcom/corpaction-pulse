@@ -1,280 +1,14 @@
 {
-  "updatedAt": "04 Dec 2026, 12:47 PM IST",
-  "lastUpdated": "04 Dec 2026, 12:47 PM IST",
-  "updated_at": "04 Dec 2026, 12:47 PM IST",
-  "last_updated_ist": "04 Dec 2026, 12:47 PM IST",
-  "source_status": "BSE: 20 raw | NSE: err(HTTPError) | Active Unique: 18",
+  "updatedAt": "05 Dec 2026, 12:59 AM IST",
+  "lastUpdated": "05 Dec 2026, 12:59 AM IST",
+  "updated_at": "05 Dec 2026, 12:59 AM IST",
+  "last_updated_ist": "05 Dec 2026, 12:59 AM IST",
+  "source_status": "BSE: 30 raw | NSE: 63 raw | Active Unique: 7",
   "deals": [
-    {
-      "id": "bse-ann-511571-298fd8ec-ef84-48e3-800a-d677bb9912d0",
-      "company": "Crescentis Capital Ltd",
-      "ticker": "BSE: 511571",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Crescentis Capital Ltd - 511571 - Intimation Under Regulation 10(6) Of The SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/09af554b-31b4-45fc-a9ff-a1e20ca77c25.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 511571): Crescentis Capital Ltd - 511571 - Intimation Under Regulation 10(6) Of The SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Crescentis Capital Ltd\nExchange: BSE: 511571\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Crescentis Capital Ltd - 511571 - Intimation Under Regulation 10(6) Of The SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/09af554b-31b4-45fc-a9ff-a1e20ca77c25.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-543320-0eb06e10-04be-4bbe-908d-5d930ef39bc7",
-      "company": "Eternal Ltd",
-      "ticker": "BSE: 543320",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Eternal Ltd - 543320 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/00b9ce9f-c3e5-4e40-85ac-2da0e67f92a0.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 543320): Eternal Ltd - 543320 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Eternal Ltd\nExchange: BSE: 543320\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Eternal Ltd - 543320 - Announcement under Regulation 30 (LODR)-Updates on Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/00b9ce9f-c3e5-4e40-85ac-2da0e67f92a0.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-531599-f46edcbc-7227-46b8-b665-5b0340277522",
-      "company": "FDC Ltd",
-      "ticker": "BSE: 531599",
-      "category": "Buyback / OFS / Delisting",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "FDC Ltd - 531599 - Announcement under Regulation 30 (LODR)-Post Buyback Public Announcement",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/C8DBB6DA-8738-447F-B427-7E070B1ED3EE-111827.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 531599): FDC Ltd - 531599 - Announcement under Regulation 30 (LODR)-Post Buyback Public Announcement",
-          "plain": "Category: Buyback / OFS / Delisting. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: FDC Ltd\nExchange: BSE: 531599\nCategory: Buyback / OFS / Delisting\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: FDC Ltd - 531599 - Post Buyback Public Announcement\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/C8DBB6DA-8738-447F-B427-7E070B1ED3EE-111827.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-507552-618eef75-54ce-4e5a-ac17-0f287285f041",
-      "company": "Foods & Inns Ltd",
-      "ticker": "BSE: 507552",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Foods & Inns Ltd - 507552 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/618EEF75_54CE_4E5A_AC17_0F287285F041_103806.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 507552): Foods & Inns Ltd - 507552 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Foods & Inns Ltd\nExchange: BSE: 507552\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Foods & Inns Ltd - 507552 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/618EEF75_54CE_4E5A_AC17_0F287285F041_103806.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-539437-3d2ec2a2-62f5-4842-a84c-cc1bd88e31f7",
-      "company": "IDFC First Bank Ltd",
-      "ticker": "BSE: 539437",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "IDFC First Bank Ltd - 539437 - Board Meeting Outcome for Outcome Of Board Meeting - Preferential Issue Of Shares And Warrants",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/c756a2f2-4368-4a48-8eac-ef102c81fa05.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 539437): IDFC First Bank Ltd - 539437 - Board Meeting Outcome for Outcome Of Board Meeting - Preferential Issue Of Shares And Warrants",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: IDFC First Bank Ltd\nExchange: BSE: 539437\nCategory: Rights / Preference\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: IDFC First Bank Ltd - 539437 - Board Meeting Outcome for Outcome Of Board Meeting - Preferential Issue Of Shares And Warrants\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/c756a2f2-4368-4a48-8eac-ef102c81fa05.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-543258-776c71f0-d569-4b6e-b034-fc039815542d",
-      "company": "Indigo Paints Ltd",
-      "ticker": "BSE: 543258",
-      "category": "Buyback / OFS / Delisting",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Indigo Paints Ltd - 543258 - Corporate Action-Intimation of Buy back",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/198c54c6-155f-4ed9-8d68-c28f395faf3e.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 543258): Indigo Paints Ltd - 543258 - Corporate Action-Intimation of Buy back",
-          "plain": "Category: Buyback / OFS / Delisting. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Indigo Paints Ltd\nExchange: BSE: 543258\nCategory: Buyback / OFS / Delisting\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Indigo Paints Ltd - 543258 - Corporate Action-Intimation of Buy back\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/198c54c6-155f-4ed9-8d68-c28f395faf3e.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-531537-5c5c3e6c-1e50-41de-9918-f3784508fd56",
-      "company": "Mizzen Ventures Ltd",
-      "ticker": "BSE: 531537",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Mizzen Ventures Ltd - 531537 - Open Offer - Public Announcement",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/5C5C3E6C-1E50-41DE-9918-F3784508FD56-080435.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 531537): Mizzen Ventures Ltd - 531537 - Open Offer - Public Announcement",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Mizzen Ventures Ltd\nExchange: BSE: 531537\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Mizzen Ventures Ltd - 531537 - Open Offer - Public Announcement\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/5C5C3E6C-1E50-41DE-9918-F3784508FD56-080435.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-543782-143d98b3-03d6-47b5-a7fc-5e5d41997973",
-      "company": "Sealmatic India Ltd",
-      "ticker": "BSE: 543782",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Sealmatic India Ltd - 543782 - Board Meeting Outcome for Outcome Of Board Meeting Held On 04Th December, 2026 For The Allotment Of Equity Shares Pursuant To Preferential Issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/4e6d2e37-73e9-4cb1-8dbc-1936d54030c3.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 543782): Sealmatic India Ltd - 543782 - Board Meeting Outcome for Outcome Of Board Meeting Held On 04Th December, 2026 For The Allotment Of Equity Shares Pursuant To Preferential Issue",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Sealmatic India Ltd\nExchange: BSE: 543782\nCategory: Rights / Preference\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Sealmatic India Ltd - 543782 - Board Meeting Outcome for Outcome Of Board Meeting Held On 04Th December, 2026 For The Allotment Of Equity Shares Pursuant To Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/4e6d2e37-73e9-4cb1-8dbc-1936d54030c3.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-524542-dce74bd3-39cb-4f12-aa63-ce900c56e0ca",
-      "company": "Sukhjit Starch & Chemicals Ltd-$",
-      "ticker": "BSE: 524542",
-      "category": "Buyback / OFS / Delisting",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Sukhjit Starch & Chemicals Ltd-$ - 524542 - Announcement under Regulation 30 (LODR)-Public Announcement-Buyback of Shares",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/85e3a930-e517-4f9d-a66a-1f17302c235a.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 524542): Sukhjit Starch & Chemicals Ltd-$ - 524542 - Announcement under Regulation 30 (LODR)-Public Announcement-Buyback of Shares",
-          "plain": "Category: Buyback / OFS / Delisting. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Ltd-$\nExchange: BSE: 524542\nCategory: Buyback / OFS / Delisting\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Sukhjit Starch & Chemicals Ltd-$ - 524542 - Announcement under Regulation 30 (LODR)-Public Announcement-Buyback of Shares\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/85e3a930-e517-4f9d-a66a-1f17302c235a.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-539574-04Dec2026",
-      "company": "Sunshine Capital Ltd",
-      "ticker": "BSE: SCL (539574)",
-      "category": "Split / Bonus",
-      "exDate": "04 Dec 2026",
-      "recordDate": "04 Dec 2026",
-      "summary": "Consolidation of Shares | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: SCL (539574)): Consolidation of Shares | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026",
-          "plain": "Category: Split / Bonus. Key Date: 04 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Sunshine Capital Ltd\nExchange: BSE: SCL (539574)\nCategory: Split / Bonus\nEx-Date: 04 Dec 2026\nRecord / Key Date: 04 Dec 2026\nSummary: Consolidation of Shares | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-543281-b58c6fba-950b-4b62-82c6-62b4fe626629",
-      "company": "Suvidhaa Infoserve Ltd",
-      "ticker": "BSE: 543281",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Suvidhaa Infoserve Ltd - 543281 - Disclosure Under Regulation 29(2) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0b0438c6-5cca-468f-b1ca-5c690ed5264f.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 543281): Suvidhaa Infoserve Ltd - 543281 - Disclosure Under Regulation 29(2) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011.",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Suvidhaa Infoserve Ltd\nExchange: BSE: 543281\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Suvidhaa Infoserve Ltd - 543281 - Disclosure Under Regulation 29(2) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011.\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0b0438c6-5cca-468f-b1ca-5c690ed5264f.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-524514-b3d17b5c-8299-4d48-bba2-e60d3cd9882a",
-      "company": "Tulasee Bio Ethanol Ltd",
-      "ticker": "BSE: 524514",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Tulasee Bio Ethanol Ltd - 524514 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/B3D17B5C_8299_4D48_BBA2_E60D3CD9882A_112931.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 524514): Tulasee Bio Ethanol Ltd - 524514 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Tulasee Bio Ethanol Ltd\nExchange: BSE: 524514\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Tulasee Bio Ethanol Ltd - 524514 - Disclosures under Reg. 10(5) in respect of acquisition under Reg. 10(1)(a) of SEBI (SAST) Regulations, 2011\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/B3D17B5C_8299_4D48_BBA2_E60D3CD9882A_112931.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-508494-04Dec2026",
-      "company": "Warren Tea Ltd-$",
-      "ticker": "BSE: WARRENTEA (508494)",
-      "category": "Demerger / Spin-off",
-      "exDate": "04 Dec 2026",
-      "recordDate": "04 Dec 2026",
-      "summary": "Amalgamation | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: WARRENTEA (508494)): Amalgamation | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026",
-          "plain": "Category: Demerger / Spin-off. Key Date: 04 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Warren Tea Ltd-$\nExchange: BSE: WARRENTEA (508494)\nCategory: Demerger / Spin-off\nEx-Date: 04 Dec 2026\nRecord / Key Date: 04 Dec 2026\nSummary: Amalgamation | Ex-Date: 04 Dec 2026 | Record Date: 04 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-545000-7f7ba2df-0764-4aab-bebc-278de7c7c3e0",
-      "company": "Zetwerk Manufacturing Businesses Ltd",
-      "ticker": "BSE: 545000",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-04",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Zetwerk Manufacturing Businesses Ltd - 545000 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0d7927c1-9a0f-4c9d-98eb-81f9b3047323.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 545000): Zetwerk Manufacturing Businesses Ltd - 545000 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Zetwerk Manufacturing Businesses Ltd\nExchange: BSE: 545000\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-04\nRecord / Key Date: TBA (See PDF)\nSummary: Zetwerk Manufacturing Businesses Ltd - 545000 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0d7927c1-9a0f-4c9d-98eb-81f9b3047323.pdf",
-      "source": "BSE"
-    },
     {
       "id": "bse-ca-524542-08Dec2026",
       "company": "Sukhjit Starch & Chemicals Ltd-$",
-      "ticker": "BSE: SUKHJITS (524542)",
+      "ticker": "BSE: SUKHJITS (524542) | NSE: SUKHJITS",
       "category": "Buyback / OFS / Delisting",
       "exDate": "08 Dec 2026",
       "recordDate": "08 Dec 2026",
@@ -291,9 +25,47 @@
       "source": "BSE"
     },
     {
+      "id": "bse-ca-506981-09Dec2026",
+      "company": "Bluechip Tex Industries Ltd",
+      "ticker": "BSE: BLUECHIPT (506981)",
+      "category": "Buyback / OFS / Delisting",
+      "exDate": "09 Dec 2026",
+      "recordDate": "09 Dec 2026",
+      "summary": "Buy Back of Shares | Ex-Date: 09 Dec 2026 | Record Date: 09 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: BLUECHIPT (506981)): Buy Back of Shares | Ex-Date: 09 Dec 2026 | Record Date: 09 Dec 2026",
+          "plain": "Category: Buyback / OFS / Delisting. Key Date: 09 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Bluechip Tex Industries Ltd\nExchange: BSE: BLUECHIPT (506981)\nCategory: Buyback / OFS / Delisting\nEx-Date: 09 Dec 2026\nRecord / Key Date: 09 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 09 Dec 2026 | Record Date: 09 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "nse-ca-kapston-10-Dec-2026",
+      "company": "Kapston Services Limited",
+      "ticker": "NSE: KAPSTON",
+      "category": "Split / Bonus",
+      "exDate": "10-Dec-2026",
+      "recordDate": "10-Dec-2026",
+      "summary": "Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.nseindia.com/get-quotes/equity?symbol=KAPSTON",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "NSE Filing (NSE: KAPSTON): Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026",
+          "plain": "Category: Split / Bonus. Key Date: 10-Dec-2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Kapston Services Limited\nExchange: NSE: KAPSTON\nCategory: Split / Bonus\nEx-Date: 10-Dec-2026\nRecord / Key Date: 10-Dec-2026\nSummary: Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026\nOfficial Link: https://www.nseindia.com/get-quotes/equity?symbol=KAPSTON",
+      "source": "NSE"
+    },
+    {
       "id": "bse-ca-540048-10Dec2026",
       "company": "S.P. Apparels Ltd",
-      "ticker": "BSE: SPAL (540048)",
+      "ticker": "BSE: SPAL (540048) | NSE: SPAL",
       "category": "Split / Bonus",
       "exDate": "10 Dec 2026",
       "recordDate": "10 Dec 2026",
@@ -345,6 +117,25 @@
         }
       ],
       "fullFilingDocument": "Company: JOJO Ltd\nExchange: BSE: JOJO (531910)\nCategory: Split / Bonus\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Stock  Split From Rs.5/- to Rs.1/- | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-500530-23Dec2026",
+      "company": "Bosch Ltd",
+      "ticker": "BSE: BOSCHLTD (500530)",
+      "category": "Split / Bonus",
+      "exDate": "23 Dec 2026",
+      "recordDate": "23 Dec 2026",
+      "summary": "Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: BOSCHLTD (500530)): Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 23 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Bosch Ltd\nExchange: BSE: BOSCHLTD (500530)\nCategory: Split / Bonus\nEx-Date: 23 Dec 2026\nRecord / Key Date: 23 Dec 2026\nSummary: Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     }
   ]
