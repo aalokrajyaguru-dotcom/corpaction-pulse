@@ -1,13 +1,13 @@
 {
-  "updatedAt": "06 Dec 2026, 12:29 AM IST",
-  "lastUpdated": "06 Dec 2026, 12:29 AM IST",
-  "updated_at": "06 Dec 2026, 12:29 AM IST",
-  "last_updated_ist": "06 Dec 2026, 12:29 AM IST",
-  "source_status": "BSE: 20 raw | NSE: 35 raw | Active Unique: 7",
+  "updatedAt": "07 Dec 2026, 12:26 AM IST",
+  "lastUpdated": "07 Dec 2026, 12:26 AM IST",
+  "updated_at": "07 Dec 2026, 12:26 AM IST",
+  "last_updated_ist": "07 Dec 2026, 12:26 AM IST",
+  "source_status": "BSE: 9 raw | NSE: 10 raw | Active Unique: 7",
   "deals": [
     {
       "id": "bse-ca-524542-08Dec2026",
-      "company": "Sukhjit Starch & Chemicals Ltd-$",
+      "company": "Sukhjit Starch & Chemicals Ltd",
       "ticker": "BSE: SUKHJITS (524542) | NSE: SUKHJITS",
       "category": "Buyback / OFS / Delisting",
       "exDate": "08 Dec 2026",
@@ -21,7 +21,7 @@
           "plain": "Category: Buyback / OFS / Delisting. Key Date: 08 Dec 2026. Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Ltd-$\nExchange: BSE: SUKHJITS (524542)\nCategory: Buyback / OFS / Delisting\nEx-Date: 08 Dec 2026\nRecord / Key Date: 08 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 08 Dec 2026 | Record Date: 08 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Ltd\nExchange: BSE: SUKHJITS (524542)\nCategory: Buyback / OFS / Delisting\nEx-Date: 08 Dec 2026\nRecord / Key Date: 08 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 08 Dec 2026 | Record Date: 08 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
