@@ -1,13 +1,13 @@
 {
-  "updatedAt": "07 Dec 2026, 12:26 AM IST",
-  "lastUpdated": "07 Dec 2026, 12:26 AM IST",
-  "updated_at": "07 Dec 2026, 12:26 AM IST",
-  "last_updated_ist": "07 Dec 2026, 12:26 AM IST",
-  "source_status": "BSE: 9 raw | NSE: 10 raw | Active Unique: 7",
+  "updatedAt": "08 Dec 2026, 05:36 AM IST",
+  "lastUpdated": "08 Dec 2026, 05:36 AM IST",
+  "updated_at": "08 Dec 2026, 05:36 AM IST",
+  "last_updated_ist": "08 Dec 2026, 05:36 AM IST",
+  "source_status": "BSE: 10 raw | NSE: 23 raw | Active Unique: 9",
   "deals": [
     {
       "id": "bse-ca-524542-08Dec2026",
-      "company": "Sukhjit Starch & Chemicals Ltd",
+      "company": "Sukhjit Starch & Chemicals Ltd-$",
       "ticker": "BSE: SUKHJITS (524542) | NSE: SUKHJITS",
       "category": "Buyback / OFS / Delisting",
       "exDate": "08 Dec 2026",
@@ -21,7 +21,7 @@
           "plain": "Category: Buyback / OFS / Delisting. Key Date: 08 Dec 2026. Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Ltd\nExchange: BSE: SUKHJITS (524542)\nCategory: Buyback / OFS / Delisting\nEx-Date: 08 Dec 2026\nRecord / Key Date: 08 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 08 Dec 2026 | Record Date: 08 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "fullFilingDocument": "Company: Sukhjit Starch & Chemicals Ltd-$\nExchange: BSE: SUKHJITS (524542)\nCategory: Buyback / OFS / Delisting\nEx-Date: 08 Dec 2026\nRecord / Key Date: 08 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 08 Dec 2026 | Record Date: 08 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
@@ -41,6 +41,25 @@
         }
       ],
       "fullFilingDocument": "Company: Bluechip Tex Industries Ltd\nExchange: BSE: BLUECHIPT (506981)\nCategory: Buyback / OFS / Delisting\nEx-Date: 09 Dec 2026\nRecord / Key Date: 09 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 09 Dec 2026 | Record Date: 09 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-532633-10Dec2026",
+      "company": "Alldigi Tech Ltd",
+      "ticker": "BSE: ALLDIGI (532633)",
+      "category": "Buyback / OFS / Delisting",
+      "exDate": "10 Dec 2026",
+      "recordDate": "10 Dec 2026",
+      "summary": "Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: ALLDIGI (532633)): Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
+          "plain": "Category: Buyback / OFS / Delisting. Key Date: 10 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Alldigi Tech Ltd\nExchange: BSE: ALLDIGI (532633)\nCategory: Buyback / OFS / Delisting\nEx-Date: 10 Dec 2026\nRecord / Key Date: 10 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
@@ -79,6 +98,25 @@
         }
       ],
       "fullFilingDocument": "Company: S.P. Apparels Ltd\nExchange: BSE: SPAL (540048)\nCategory: Split / Bonus\nEx-Date: 10 Dec 2026\nRecord / Key Date: 10 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-530701-11Dec2026",
+      "company": "Avenique Ltd",
+      "ticker": "BSE: AVENIQUE (530701)",
+      "category": "Split / Bonus",
+      "exDate": "11 Dec 2026",
+      "recordDate": "11 Dec 2026",
+      "summary": "Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: AVENIQUE (530701)): Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 11 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Avenique Ltd\nExchange: BSE: AVENIQUE (530701)\nCategory: Split / Bonus\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
