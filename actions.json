@@ -1,105 +1,10 @@
 {
-  "updatedAt": "10 Dec 2026, 06:39 AM IST",
-  "lastUpdated": "10 Dec 2026, 06:39 AM IST",
-  "updated_at": "10 Dec 2026, 06:39 AM IST",
-  "last_updated_ist": "10 Dec 2026, 06:39 AM IST",
-  "source_status": "BSE: 13 raw | NSE: 45 raw | Active Unique: 10",
+  "updatedAt": "11 Dec 2026, 09:27 AM IST",
+  "lastUpdated": "11 Dec 2026, 09:27 AM IST",
+  "updated_at": "11 Dec 2026, 09:27 AM IST",
+  "last_updated_ist": "11 Dec 2026, 09:27 AM IST",
+  "source_status": "BSE: 8 raw | NSE: 43 raw | Active Unique: 6",
   "deals": [
-    {
-      "id": "bse-ca-532633-10Dec2026",
-      "company": "Alldigi Tech Ltd",
-      "ticker": "BSE: ALLDIGI (532633) | NSE: ALLDIGI",
-      "category": "Buyback / OFS / Delisting",
-      "exDate": "10 Dec 2026",
-      "recordDate": "10 Dec 2026",
-      "summary": "Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: ALLDIGI (532633)): Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
-          "plain": "Category: Buyback / OFS / Delisting. Key Date: 10 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Alldigi Tech Ltd\nExchange: BSE: ALLDIGI (532633)\nCategory: Buyback / OFS / Delisting\nEx-Date: 10 Dec 2026\nRecord / Key Date: 10 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ca-kapston-10-Dec-2026",
-      "company": "Kapston Services Limited",
-      "ticker": "NSE: KAPSTON",
-      "category": "Split / Bonus",
-      "exDate": "10-Dec-2026",
-      "recordDate": "10-Dec-2026",
-      "summary": "Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.nseindia.com/get-quotes/equity?symbol=KAPSTON",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: KAPSTON): Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026",
-          "plain": "Category: Split / Bonus. Key Date: 10-Dec-2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Kapston Services Limited\nExchange: NSE: KAPSTON\nCategory: Split / Bonus\nEx-Date: 10-Dec-2026\nRecord / Key Date: 10-Dec-2026\nSummary: Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share | Ex-Date: 10-Dec-2026 | Record Date: 10-Dec-2026\nOfficial Link: https://www.nseindia.com/get-quotes/equity?symbol=KAPSTON",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-531971-ec800119-8e01-4137-925a-f3a52864aaae",
-      "company": "Popees Baby Care India Ltd",
-      "ticker": "BSE: 531971",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-10",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Popees Baby Care India Ltd - 531971 -  Board Meeting Outcome For Outcome Of Board Meeting Held On 09-12-2026 Under Regulation 30 Of SEBI (LODR) Regulations, 2015 - Preferential Issue Of Equity Shares, Convertible Warrants And Ccds, Acquisition Of Popees Baby C",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/d700a680-fd3a-4380-a202-c447581734f7.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 531971): Popees Baby Care India Ltd - 531971 -  Board Meeting Outcome For Outcome Of Board Meeting Held On 09-12-2026 Under Regulation 30 Of SEBI (LODR) Regulations, 2015 - Preferential Issue Of Equity Shares, Convertible Warrants And Ccds, Acquisition Of Popees Baby C",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Popees Baby Care India Ltd\nExchange: BSE: 531971\nCategory: Rights / Preference\nEx-Date: 2026-12-10\nRecord / Key Date: TBA (See PDF)\nSummary: Popees Baby Care India Ltd - 531971 - Board Meeting Outcome for Outcome Of Board Meeting Held On 09-12-2026 Under Regulation 30 Of SEBI (LODR) Regulations, 2015 - Preferential Issue Of Equity Shares, Convertible Warrants And Ccds, Acquisition Of Popees Baby Ca\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/d700a680-fd3a-4380-a202-c447581734f7.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-531971-9430ba2f-c6db-49f7-a854-b1ef6216ed46",
-      "company": "Popees Baby Care India Ltd",
-      "ticker": "BSE: 531971",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-10",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Popees Baby Care India Ltd - 531971 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/750a14d5-03f9-44d0-94df-bc8e9199b7b2.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 531971): Popees Baby Care India Ltd - 531971 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Popees Baby Care India Ltd\nExchange: BSE: 531971\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-10\nRecord / Key Date: TBA (See PDF)\nSummary: Popees Baby Care India Ltd - 531971 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/750a14d5-03f9-44d0-94df-bc8e9199b7b2.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-540048-10Dec2026",
-      "company": "S.P. Apparels Ltd",
-      "ticker": "BSE: SPAL (540048) | NSE: SPAL",
-      "category": "Split / Bonus",
-      "exDate": "10 Dec 2026",
-      "recordDate": "10 Dec 2026",
-      "summary": "Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: SPAL (540048)): Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026",
-          "plain": "Category: Split / Bonus. Key Date: 10 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: S.P. Apparels Ltd\nExchange: BSE: SPAL (540048)\nCategory: Split / Bonus\nEx-Date: 10 Dec 2026\nRecord / Key Date: 10 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 10 Dec 2026 | Record Date: 10 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
     {
       "id": "bse-ca-530701-11Dec2026",
       "company": "Avenique Ltd",
@@ -120,9 +25,28 @@
       "source": "BSE"
     },
     {
+      "id": "bse-ann-517214-5e40d2d0-4498-42da-a6ed-f8e6ce3bd70c",
+      "company": "Digispice Technologies Ltd-$",
+      "ticker": "BSE: 517214 | NSE: DIGISPICE",
+      "category": "Demerger / Spin-off",
+      "exDate": "2026-12-11",
+      "recordDate": "TBA (See PDF)",
+      "summary": "Digispice Technologies Ltd-$ - 517214 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/DIGISPICE_11122026090556_STX_Intimationoforderofreservation.pdf",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: 517214): Digispice Technologies Ltd-$ - 517214 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
+          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: DiGiSPICE Technologies Limited\nExchange: NSE: DIGISPICE\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-11\nRecord / Key Date: TBA (See PDF)\nSummary: Scheme of Arrangement: DiGiSPICE Technologies Limited has informed the Exchange about reservation of order for proposed Scheme by the Hon ble National Company Law Tribunal\nOfficial Link: https://nsearchives.nseindia.in/corporate/DIGISPICE_11122026090556_STX_Intimationoforderofreservation.pdf",
+      "source": "BSE"
+    },
+    {
       "id": "bse-ca-542905-11Dec2026",
       "company": "Hindware Home Innovation Ltd",
-      "ticker": "BSE: HINDWAREAP (542905) | NSE: HINDWAREAP",
+      "ticker": "BSE: HINDWAREAP (542905)",
       "category": "Demerger / Spin-off",
       "exDate": "11 Dec 2026",
       "recordDate": "11 Dec 2026",
