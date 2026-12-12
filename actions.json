@@ -1,109 +1,14 @@
 {
-  "updatedAt": "11 Dec 2026, 09:27 AM IST",
-  "lastUpdated": "11 Dec 2026, 09:27 AM IST",
-  "updated_at": "11 Dec 2026, 09:27 AM IST",
-  "last_updated_ist": "11 Dec 2026, 09:27 AM IST",
-  "source_status": "BSE: 8 raw | NSE: 43 raw | Active Unique: 6",
+  "updatedAt": "12 Dec 2026, 09:19 AM IST",
+  "lastUpdated": "12 Dec 2026, 09:19 AM IST",
+  "updated_at": "12 Dec 2026, 09:19 AM IST",
+  "last_updated_ist": "12 Dec 2026, 09:19 AM IST",
+  "source_status": "BSE: 2 raw | NSE: 58 raw | Active Unique: 1",
   "deals": [
-    {
-      "id": "bse-ca-530701-11Dec2026",
-      "company": "Avenique Ltd",
-      "ticker": "BSE: AVENIQUE (530701)",
-      "category": "Split / Bonus",
-      "exDate": "11 Dec 2026",
-      "recordDate": "11 Dec 2026",
-      "summary": "Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: AVENIQUE (530701)): Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-          "plain": "Category: Split / Bonus. Key Date: 11 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Avenique Ltd\nExchange: BSE: AVENIQUE (530701)\nCategory: Split / Bonus\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Bonus issue 6:1 | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-517214-5e40d2d0-4498-42da-a6ed-f8e6ce3bd70c",
-      "company": "Digispice Technologies Ltd-$",
-      "ticker": "BSE: 517214 | NSE: DIGISPICE",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-11",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Digispice Technologies Ltd-$ - 517214 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/DIGISPICE_11122026090556_STX_Intimationoforderofreservation.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 517214): Digispice Technologies Ltd-$ - 517214 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: DiGiSPICE Technologies Limited\nExchange: NSE: DIGISPICE\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-11\nRecord / Key Date: TBA (See PDF)\nSummary: Scheme of Arrangement: DiGiSPICE Technologies Limited has informed the Exchange about reservation of order for proposed Scheme by the Hon ble National Company Law Tribunal\nOfficial Link: https://nsearchives.nseindia.in/corporate/DIGISPICE_11122026090556_STX_Intimationoforderofreservation.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-542905-11Dec2026",
-      "company": "Hindware Home Innovation Ltd",
-      "ticker": "BSE: HINDWAREAP (542905)",
-      "category": "Demerger / Spin-off",
-      "exDate": "11 Dec 2026",
-      "recordDate": "11 Dec 2026",
-      "summary": "Amalgamation | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: HINDWAREAP (542905)): Amalgamation | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-          "plain": "Category: Demerger / Spin-off. Key Date: 11 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Hindware Home Innovation Ltd\nExchange: BSE: HINDWAREAP (542905)\nCategory: Demerger / Spin-off\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Amalgamation | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-531910-11Dec2026",
-      "company": "JOJO Ltd",
-      "ticker": "BSE: JOJO (531910)",
-      "category": "Split / Bonus",
-      "exDate": "11 Dec 2026",
-      "recordDate": "11 Dec 2026",
-      "summary": "Stock  Split From Rs.5/- to Rs.1/- | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: JOJO (531910)): Stock  Split From Rs.5/- to Rs.1/- | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-          "plain": "Category: Split / Bonus. Key Date: 11 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: JOJO Ltd\nExchange: BSE: JOJO (531910)\nCategory: Split / Bonus\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Stock  Split From Rs.5/- to Rs.1/- | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-519479-11Dec2026",
-      "company": "Omega Ag-Seeds Punjab Ltd",
-      "ticker": "BSE: OMEAG (519479)",
-      "category": "Rights / Preference",
-      "exDate": "11 Dec 2026",
-      "recordDate": "11 Dec 2026",
-      "summary": "Right Issue of Equity Shares | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: OMEAG (519479)): Right Issue of Equity Shares | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026",
-          "plain": "Category: Rights / Preference. Key Date: 11 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Omega Ag-Seeds Punjab Ltd\nExchange: BSE: OMEAG (519479)\nCategory: Rights / Preference\nEx-Date: 11 Dec 2026\nRecord / Key Date: 11 Dec 2026\nSummary: Right Issue of Equity Shares | Ex-Date: 11 Dec 2026 | Record Date: 11 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
     {
       "id": "bse-ca-500530-23Dec2026",
       "company": "Bosch Ltd",
-      "ticker": "BSE: BOSCHLTD (500530)",
+      "ticker": "BSE: BOSCHLTD (500530) | NSE: BOSCHLTD",
       "category": "Split / Bonus",
       "exDate": "23 Dec 2026",
       "recordDate": "23 Dec 2026",
