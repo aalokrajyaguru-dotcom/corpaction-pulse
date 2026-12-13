@@ -1,10 +1,29 @@
 {
-  "updatedAt": "12 Dec 2026, 09:19 AM IST",
-  "lastUpdated": "12 Dec 2026, 09:19 AM IST",
-  "updated_at": "12 Dec 2026, 09:19 AM IST",
-  "last_updated_ist": "12 Dec 2026, 09:19 AM IST",
-  "source_status": "BSE: 2 raw | NSE: 58 raw | Active Unique: 1",
+  "updatedAt": "13 Dec 2026, 07:56 AM IST",
+  "lastUpdated": "13 Dec 2026, 07:56 AM IST",
+  "updated_at": "13 Dec 2026, 07:56 AM IST",
+  "last_updated_ist": "13 Dec 2026, 07:56 AM IST",
+  "source_status": "BSE: 3 raw | NSE: 48 raw | Active Unique: 2",
   "deals": [
+    {
+      "id": "bse-ann-531289-c28024d9-aec3-4ee2-a78d-9be0d4c47edd",
+      "company": "National Fittings Ltd",
+      "ticker": "BSE: 531289",
+      "category": "Demerger / Spin-off",
+      "exDate": "2026-12-13",
+      "recordDate": "TBA (See PDF)",
+      "summary": "National Fittings Ltd - 531289 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/81010483-54b7-4f05-922d-6fb1229f9ea0.pdf",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: 531289): National Fittings Ltd - 531289 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
+          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: National Fittings Ltd\nExchange: BSE: 531289\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-13\nRecord / Key Date: TBA (See PDF)\nSummary: National Fittings Ltd - 531289 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/81010483-54b7-4f05-922d-6fb1229f9ea0.pdf",
+      "source": "BSE"
+    },
     {
       "id": "bse-ca-500530-23Dec2026",
       "company": "Bosch Ltd",
