@@ -1,29 +1,10 @@
 {
-  "updatedAt": "16 Dec 2026, 10:23 AM IST",
-  "lastUpdated": "16 Dec 2026, 10:23 AM IST",
-  "updated_at": "16 Dec 2026, 10:23 AM IST",
-  "last_updated_ist": "16 Dec 2026, 10:23 AM IST",
-  "source_status": "BSE: 7 raw | NSE: 63 raw | Active Unique: 6",
+  "updatedAt": "17 Dec 2026, 01:34 AM IST",
+  "lastUpdated": "17 Dec 2026, 01:34 AM IST",
+  "updated_at": "17 Dec 2026, 01:34 AM IST",
+  "last_updated_ist": "17 Dec 2026, 01:34 AM IST",
+  "source_status": "BSE: 47 raw | NSE: 90 raw | Active Unique: 4",
   "deals": [
-    {
-      "id": "bse-ann-544356-b4084feb-245d-4943-a2c4-7ac059f61561",
-      "company": "AJAX Engineering Ltd",
-      "ticker": "BSE: 544356 | NSE: AJAXENGG",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-16",
-      "recordDate": "TBA (See PDF)",
-      "summary": "AJAX Engineering Ltd - 544356 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AJAX123_16122026100915_Board_Meeting_outcome_-16122026_sd.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544356): AJAX Engineering Ltd - 544356 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Ajax Engineering Limited\nExchange: NSE: AJAXENGG\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-16\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Ajax Engineering Limited has informed the Exchange about Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/AJAX123_16122026100915_Board_Meeting_outcome_-16122026_sd.pdf",
-      "source": "BSE"
-    },
     {
       "id": "bse-ca-531358-18Dec2026",
       "company": "Choice International Ltd",
@@ -98,25 +79,6 @@
         }
       ],
       "fullFilingDocument": "Company: Bosch Ltd\nExchange: BSE: BOSCHLTD (500530)\nCategory: Split / Bonus\nEx-Date: 23 Dec 2026\nRecord / Key Date: 23 Dec 2026\nSummary: Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-526081-29Dec2026",
-      "company": "SC Agrotech Ltd",
-      "ticker": "BSE: SCAGRO (526081)",
-      "category": "Split / Bonus",
-      "exDate": "29 Dec 2026",
-      "recordDate": "29 Dec 2026",
-      "summary": "Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: SCAGRO (526081)): Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026",
-          "plain": "Category: Split / Bonus. Key Date: 29 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: SC Agrotech Ltd\nExchange: BSE: SCAGRO (526081)\nCategory: Split / Bonus\nEx-Date: 29 Dec 2026\nRecord / Key Date: 29 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     }
   ]
