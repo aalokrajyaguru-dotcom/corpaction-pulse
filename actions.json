@@ -1,71 +1,90 @@
 {
-  "updatedAt": "15 Dec 2026, 01:34 PM IST",
-  "lastUpdated": "15 Dec 2026, 01:34 PM IST",
-  "updated_at": "15 Dec 2026, 01:34 PM IST",
-  "last_updated_ist": "15 Dec 2026, 01:34 PM IST",
-  "source_status": "BSE: 6 raw | NSE: err(HTTPError) | Active Unique: 4",
+  "updatedAt": "16 Dec 2026, 10:23 AM IST",
+  "lastUpdated": "16 Dec 2026, 10:23 AM IST",
+  "updated_at": "16 Dec 2026, 10:23 AM IST",
+  "last_updated_ist": "16 Dec 2026, 10:23 AM IST",
+  "source_status": "BSE: 7 raw | NSE: 63 raw | Active Unique: 6",
   "deals": [
     {
-      "id": "bse-ann-532992-44505eb6-7d29-4efb-ad45-c077c76e1d7c",
-      "company": "CHL Ltd",
-      "ticker": "BSE: 532992",
+      "id": "bse-ann-544356-b4084feb-245d-4943-a2c4-7ac059f61561",
+      "company": "AJAX Engineering Ltd",
+      "ticker": "BSE: 544356 | NSE: AJAXENGG",
       "category": "Demerger / Spin-off",
-      "exDate": "2026-12-15",
+      "exDate": "2026-12-16",
       "recordDate": "TBA (See PDF)",
-      "summary": "CHL Ltd - 532992 - Submission Of Disclosures Under Regulation 10(6) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011 And Regulation 7(2) Of SEBI (Prohibition Of Insider Trading) Regulations, 2015.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/6ead0231-4e21-490d-bada-6f784e35b2ac.pdf",
+      "summary": "AJAX Engineering Ltd - 544356 - Announcement under Regulation 30 (LODR)-Acquisition",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AJAX123_16122026100915_Board_Meeting_outcome_-16122026_sd.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "BSE Filing (BSE: 532992): CHL Ltd - 532992 - Submission Of Disclosures Under Regulation 10(6) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011 And Regulation 7(2) Of SEBI (Prohibition Of Insider Trading) Regulations, 2015.",
+          "original": "BSE Filing (BSE: 544356): AJAX Engineering Ltd - 544356 - Announcement under Regulation 30 (LODR)-Acquisition",
           "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: CHL Ltd\nExchange: BSE: 532992\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-15\nRecord / Key Date: TBA (See PDF)\nSummary: CHL Ltd - 532992 - Submission Of Disclosures Under Regulation 10(6) Of SEBI (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011 And Regulation 7(2) Of SEBI (Prohibition Of Insider Trading) Regulations, 2015.\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/6ead0231-4e21-490d-bada-6f784e35b2ac.pdf",
+      "fullFilingDocument": "Company: Ajax Engineering Limited\nExchange: NSE: AJAXENGG\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-16\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Ajax Engineering Limited has informed the Exchange about Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/AJAX123_16122026100915_Board_Meeting_outcome_-16122026_sd.pdf",
       "source": "BSE"
     },
     {
-      "id": "bse-ann-545031-ffa85159-6fa1-4a76-b530-8b7b83d012a9",
-      "company": "Crystal Crop Protection Ltd",
-      "ticker": "BSE: 545031",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-15",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Crystal Crop Protection Ltd - 545031 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/273283d5-1e1f-4272-b4aa-f8311532662b.pdf",
+      "id": "bse-ca-531358-18Dec2026",
+      "company": "Choice International Ltd",
+      "ticker": "BSE: CHOICEIN (531358) | NSE: CHOICEIN",
+      "category": "Split / Bonus",
+      "exDate": "18 Dec 2026",
+      "recordDate": "18 Dec 2026",
+      "summary": "Bonus issue 1:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "BSE Filing (BSE: 545031): Crystal Crop Protection Ltd - 545031 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+          "original": "BSE Filing (BSE: CHOICEIN (531358)): Bonus issue 1:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 18 Dec 2026. Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Crystal Crop Protection Ltd\nExchange: BSE: 545031\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-15\nRecord / Key Date: TBA (See PDF)\nSummary: Crystal Crop Protection Ltd - 545031 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/273283d5-1e1f-4272-b4aa-f8311532662b.pdf",
+      "fullFilingDocument": "Company: Choice International Ltd\nExchange: BSE: CHOICEIN (531358)\nCategory: Split / Bonus\nEx-Date: 18 Dec 2026\nRecord / Key Date: 18 Dec 2026\nSummary: Bonus issue 1:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
-      "id": "bse-ann-532343-f64d462b-4d0b-4984-80d4-2648a5eae18c",
-      "company": "TVS Motor Company Ltd",
-      "ticker": "BSE: 532343",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-15",
-      "recordDate": "TBA (See PDF)",
-      "summary": "TVS Motor Company Ltd - 532343 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/170744cc-ec4a-473c-96c1-0d04bd7955f2.pdf",
+      "id": "bse-ca-512014-18Dec2026",
+      "company": "Sobhagya Mercantile Ltd",
+      "ticker": "BSE: SOBME (512014)",
+      "category": "Split / Bonus",
+      "exDate": "18 Dec 2026",
+      "recordDate": "18 Dec 2026",
+      "summary": "Bonus issue 10:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "BSE Filing (BSE: 532343): TVS Motor Company Ltd - 532343 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+          "original": "BSE Filing (BSE: SOBME (512014)): Bonus issue 10:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 18 Dec 2026. Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: TVS Motor Company Ltd\nExchange: BSE: 532343\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-15\nRecord / Key Date: TBA (See PDF)\nSummary: TVS Motor Company Ltd - 532343 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/170744cc-ec4a-473c-96c1-0d04bd7955f2.pdf",
+      "fullFilingDocument": "Company: Sobhagya Mercantile Ltd\nExchange: BSE: SOBME (512014)\nCategory: Split / Bonus\nEx-Date: 18 Dec 2026\nRecord / Key Date: 18 Dec 2026\nSummary: Bonus issue 10:1 | Ex-Date: 18 Dec 2026 | Record Date: 18 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-532834-19Dec2026",
+      "company": "Camlin Fine Sciences Ltd",
+      "ticker": "BSE: CAMLINFINE (532834)",
+      "category": "Rights / Preference",
+      "exDate": "18 Dec 2026",
+      "recordDate": "19 Dec 2026",
+      "summary": "Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: CAMLINFINE (532834)): Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026",
+          "plain": "Category: Rights / Preference. Key Date: 19 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Camlin Fine Sciences Ltd\nExchange: BSE: CAMLINFINE (532834)\nCategory: Rights / Preference\nEx-Date: 18 Dec 2026\nRecord / Key Date: 19 Dec 2026\nSummary: Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
       "id": "bse-ca-500530-23Dec2026",
       "company": "Bosch Ltd",
-      "ticker": "BSE: BOSCHLTD (500530)",
+      "ticker": "BSE: BOSCHLTD (500530) | NSE: BOSCHLTD",
       "category": "Split / Bonus",
       "exDate": "23 Dec 2026",
       "recordDate": "23 Dec 2026",
@@ -79,6 +98,25 @@
         }
       ],
       "fullFilingDocument": "Company: Bosch Ltd\nExchange: BSE: BOSCHLTD (500530)\nCategory: Split / Bonus\nEx-Date: 23 Dec 2026\nRecord / Key Date: 23 Dec 2026\nSummary: Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-526081-29Dec2026",
+      "company": "SC Agrotech Ltd",
+      "ticker": "BSE: SCAGRO (526081)",
+      "category": "Split / Bonus",
+      "exDate": "29 Dec 2026",
+      "recordDate": "29 Dec 2026",
+      "summary": "Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: SCAGRO (526081)): Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 29 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: SC Agrotech Ltd\nExchange: BSE: SCAGRO (526081)\nCategory: Split / Bonus\nEx-Date: 29 Dec 2026\nRecord / Key Date: 29 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.1/- | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     }
   ]
