@@ -1,190 +1,38 @@
 {
-  "updatedAt": "19 Dec 2026, 09:08 PM IST",
-  "lastUpdated": "19 Dec 2026, 09:08 PM IST",
-  "updated_at": "19 Dec 2026, 09:08 PM IST",
-  "last_updated_ist": "19 Dec 2026, 09:08 PM IST",
-  "source_status": "BSE: 19 raw | NSE: 76 raw | Active Unique: 23",
+  "updatedAt": "20 Dec 2026, 09:23 PM IST",
+  "lastUpdated": "20 Dec 2026, 09:23 PM IST",
+  "updated_at": "20 Dec 2026, 09:23 PM IST",
+  "last_updated_ist": "20 Dec 2026, 09:23 PM IST",
+  "source_status": "BSE: 6 raw | NSE: 49 raw | Active Unique: 4",
   "deals": [
     {
-      "id": "bse-ann-508933-cd90fe4b-3580-4fcf-9caf-5e94902b0be5",
-      "company": "AYM Syntex Ltd",
-      "ticker": "BSE: 508933 | NSE: AYMSYNTEX",
+      "id": "bse-ann-542752-1218799e-e443-4556-9584-e5745277f5de",
+      "company": "Affle 3I Ltd",
+      "ticker": "BSE: 542752 | NSE: AFFLE",
       "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
+      "exDate": "2026-12-20",
       "recordDate": "TBA (See PDF)",
-      "summary": "AYM Syntex Ltd - 508933 - Corporate Action-Updates on Amalgamation/ Merger / Demerger",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AYMSYNTEX_19122026185853_SEIntimationReg3019122026.pdf",
+      "summary": "Affle 3I Ltd - 542752 - Intimation Under Regulation 30 Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015  - Update On Acquisition Of Perion Network Ltd.",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AFFLE_20122026195513_Stock_exchangeintimation_Perion_Withdrawal_Competing_Proposal.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "BSE Filing (BSE: 508933): AYM Syntex Ltd - 508933 - Corporate Action-Updates on Amalgamation/ Merger / Demerger",
+          "original": "BSE Filing (BSE: 542752): Affle 3I Ltd - 542752 - Intimation Under Regulation 30 Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015  - Update On Acquisition Of Perion Network Ltd.",
           "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: AYM Syntex Limited\nExchange: NSE: AYMSYNTEX\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Outcome of Board Meeting: AYM Syntex Limited has informed the Exchange regarding Board approval for cancellation / extinguishment and allotment of equity shares pursuant to the Scheme of Amalgamation sanctioned by the Hon ble National Company Law Tribunal\nOfficial Link: https://nsearchives.nseindia.in/corporate/AYMSYNTEX_19122026185853_SEIntimationReg3019122026.pdf",
+      "fullFilingDocument": "Company: Affle 3i Limited\nExchange: NSE: AFFLE\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Affle 3i Limited has informed the Exchange about Update on acquisition of Perion Network Ltd.\nOfficial Link: https://nsearchives.nseindia.in/corporate/AFFLE_20122026195513_Stock_exchangeintimation_Perion_Withdrawal_Competing_Proposal.pdf",
       "source": "BSE"
     },
     {
-      "id": "nse-ann-auropharma-106891711",
-      "company": "Aurobindo Pharma Limited",
-      "ticker": "NSE: AUROPHARMA",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Acquisition: Aurobindo Pharma Limited has informed the Exchange that  Vespyr Brands, LLC, a wholly owned subsidiary of Aurobindo Pharma USA Inc. (a 100% subsidiary of the Company), entered into a definitive agreement on December 18, 2026 for acquisition of 70%",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AUROPHARMA_19122026091425_LtrToSEsUSAcquisiiton19122026.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: AUROPHARMA): Acquisition: Aurobindo Pharma Limited has informed the Exchange that  Vespyr Brands, LLC, a wholly owned subsidiary of Aurobindo Pharma USA Inc. (a 100% subsidiary of the Company), entered into a definitive agreement on December 18, 2026 for acquisition of 70%",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Aurobindo Pharma Limited\nExchange: NSE: AUROPHARMA\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Aurobindo Pharma Limited has informed the Exchange that  Vespyr Brands, LLC, a wholly owned subsidiary of Aurobindo Pharma USA Inc. (a 100% subsidiary of the Company), entered into a definitive agreement on December 18, 2026 for acquisition of 70%\nOfficial Link: https://nsearchives.nseindia.in/corporate/AUROPHARMA_19122026091425_LtrToSEsUSAcquisiiton19122026.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-539807-452d8857-432f-472c-a86d-b4c7bebca521",
-      "company": "AvenuesAI Ltd",
-      "ticker": "BSE: 539807 | NSE: CCAVENUE",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "AvenuesAI Ltd - 539807 - Intimation - First Motion Order Passed By Hon''ble NCLT, Ahmedabad Bench In Relation To The Scheme Of Amalgamation",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/INFIBEAM_19122026150716_IntimationFirstMotionOrder.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 539807): AvenuesAI Ltd - 539807 - Intimation - First Motion Order Passed By Hon''ble NCLT, Ahmedabad Bench In Relation To The Scheme Of Amalgamation",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: AvenuesAI Limited\nExchange: NSE: CCAVENUE\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Amalgamation/Merger: AvenuesAI Limited has informed the Exchange about First motion order passed by Hon'ble NCLT, Ahmedabad Bench in relation to the Scheme of Amalgamation.\nOfficial Link: https://nsearchives.nseindia.in/corporate/INFIBEAM_19122026150716_IntimationFirstMotionOrder.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-532834-19Dec2026",
-      "company": "Camlin Fine Sciences Ltd",
-      "ticker": "BSE: CAMLINFINE (532834)",
-      "category": "Rights / Preference",
-      "exDate": "18 Dec 2026",
-      "recordDate": "19 Dec 2026",
-      "summary": "Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: CAMLINFINE (532834)): Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026",
-          "plain": "Category: Rights / Preference. Key Date: 19 Dec 2026. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Camlin Fine Sciences Ltd\nExchange: BSE: CAMLINFINE (532834)\nCategory: Rights / Preference\nEx-Date: 18 Dec 2026\nRecord / Key Date: 19 Dec 2026\nSummary: Right Issue of Equity Shares | Ex-Date: 18 Dec 2026 | Record Date: 19 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-526027-40a83be1-c130-4922-a855-9a5625a6a566",
-      "company": "Cubex Tubings Ltd",
-      "ticker": "BSE: 526027 | NSE: CUBEXTUB",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Cubex Tubings Ltd - 526027 - Board Meeting Outcome for Outcome Of The Board Meeting Held On 19 December 2026: Proposed Acquisition Of A Controlling Stake In Ram Copper Tube Private Limited.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/CUBEXTUB_19122026160021_Cubex_BM_Outcome_Ram_Copper_19-12-2026.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 526027): Cubex Tubings Ltd - 526027 - Board Meeting Outcome for Outcome Of The Board Meeting Held On 19 December 2026: Proposed Acquisition Of A Controlling Stake In Ram Copper Tube Private Limited.",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Cubex Tubings Limited\nExchange: NSE: CUBEXTUB\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Outcome of Board Meeting: Board Meeting Outcome for Outcome Of The Board Meeting Held On 19 December 2026: Proposed Acquisition Of A Controlling Stake In Ram Copper Tube Private Limited.\nOfficial Link: https://nsearchives.nseindia.in/corporate/CUBEXTUB_19122026160021_Cubex_BM_Outcome_Ram_Copper_19-12-2026.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ann-dpabhushan-106891887",
-      "company": "D. P. Abhushan Limited",
-      "ticker": "NSE: DPABHUSHAN",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Press Release: D. P. Abhushan Limited has informed the Exchange regarding a press release dated December 19, 2026, titled \"D. P. Abhushan Limited Successfully Raises &#8377;232.43 Crore in First Tranche of &#8377;558.01 Crore Preferential Issue\".",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/DPABHUSHAN_19122026165750_D_P_Abhushan_Limited_PR_Preferential_Issue.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: DPABHUSHAN): Press Release: D. P. Abhushan Limited has informed the Exchange regarding a press release dated December 19, 2026, titled \"D. P. Abhushan Limited Successfully Raises &#8377;232.43 Crore in First Tranche of &#8377;558.01 Crore Preferential Issue\".",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: D. P. Abhushan Limited\nExchange: NSE: DPABHUSHAN\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Press Release: D. P. Abhushan Limited has informed the Exchange regarding a press release dated December 19, 2026, titled \"D. P. Abhushan Limited Successfully Raises &#8377;232.43 Crore in First Tranche of &#8377;558.01 Crore Preferential Issue\".\nOfficial Link: https://nsearchives.nseindia.in/corporate/DPABHUSHAN_19122026165750_D_P_Abhushan_Limited_PR_Preferential_Issue.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-530457-fd329d4c-a397-4a10-a966-5147bbc3f066",
-      "company": "GTT Data Solutions Ltd",
-      "ticker": "BSE: 530457",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "GTT Data Solutions Ltd - 530457 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0290f804-de40-41b3-ac19-f29c02850bcb.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 530457): GTT Data Solutions Ltd - 530457 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: GTT Data Solutions Ltd\nExchange: BSE: 530457\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: GTT Data Solutions Ltd - 530457 - Announcement under Regulation 30 (LODR)-Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/0290f804-de40-41b3-ac19-f29c02850bcb.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-537839-86b0291f-965e-43fa-97dc-53f082e3cc73",
-      "company": "HBG Hotels Ltd",
-      "ticker": "BSE: 537839",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "HBG Hotels Ltd - 537839 - Board Meeting Outcome for Outcome Of Board Meeting- Allotment Of 56,65,000 No. Of Warrant Convertible Into Equity Shares On Preferential Basis;",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/9a013523-5cc2-4e5d-9d3c-d63b6333bf42.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 537839): HBG Hotels Ltd - 537839 - Board Meeting Outcome for Outcome Of Board Meeting- Allotment Of 56,65,000 No. Of Warrant Convertible Into Equity Shares On Preferential Basis;",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: HBG Hotels Ltd\nExchange: BSE: 537839\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: HBG Hotels Ltd - 537839 - Board Meeting Outcome for Outcome Of Board Meeting- Allotment Of 56,65,000 No. Of Warrant Convertible Into Equity Shares On Preferential Basis;\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/9a013523-5cc2-4e5d-9d3c-d63b6333bf42.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ann-jlhl-106891951",
-      "company": "Jupiter Life Line Hospitals Limited",
-      "ticker": "NSE: JLHL",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Amalgamation/Merger: Receipt of Order of the Hon ble National Company Law Tribunal, Mumbai Bench, sanctioning the Scheme of Amalgamation",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/JUPITER2023_19122026182401_JLHL_Merger_Intimation.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: JLHL): Amalgamation/Merger: Receipt of Order of the Hon ble National Company Law Tribunal, Mumbai Bench, sanctioning the Scheme of Amalgamation",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Jupiter Life Line Hospitals Limited\nExchange: NSE: JLHL\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Amalgamation/Merger: Receipt of Order of the Hon ble National Company Law Tribunal, Mumbai Bench, sanctioning the Scheme of Amalgamation\nOfficial Link: https://nsearchives.nseindia.in/corporate/JUPITER2023_19122026182401_JLHL_Merger_Intimation.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-506122-d5a10614-743e-4598-b2e1-7736b561bafe",
+      "id": "bse-ann-506122-465082c7-26a7-47f2-be4f-f6356825c602",
       "company": "Kairosoft AI Solutions Ltd",
       "ticker": "BSE: 506122",
       "category": "Rights / Preference",
-      "exDate": "2026-12-19",
+      "exDate": "2026-12-20",
       "recordDate": "TBA (See PDF)",
       "summary": "Kairosoft AI Solutions Ltd - 506122 - Corporate Action-Outcome of Right issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/54d29bf5-8ddd-460f-a8b8-4dfdc570a69d.pdf",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/78a358da-8c7f-4b90-a637-3f332286d6de.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
@@ -192,235 +40,26 @@
           "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Kairosoft AI Solutions Ltd\nExchange: BSE: 506122\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Kairosoft AI Solutions Ltd - 506122 - Corporate Action-Outcome of Right issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/54d29bf5-8ddd-460f-a8b8-4dfdc570a69d.pdf",
+      "fullFilingDocument": "Company: Kairosoft AI Solutions Ltd\nExchange: BSE: 506122\nCategory: Rights / Preference\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: Kairosoft AI Solutions Ltd - 506122 - Board Meeting Outcome for Submission Of Revised Outcome Of Board Meeting - Rectification Of Inadvertent Error In Relevant Dates Of Rights Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/78a358da-8c7f-4b90-a637-3f332286d6de.pdf",
       "source": "BSE"
     },
     {
-      "id": "bse-ann-503101-a3999cbe-0fa1-473b-98aa-a9d28e4e604b",
-      "company": "Marathon Nextgen Realty Ltd",
-      "ticker": "BSE: 503101 | NSE: MARATHON",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Marathon Nextgen Realty Ltd - 503101 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/MARATHON_19122026181451_MNRL_Regulation_30_7_Intimation_SRTL_Dec_19_2026-v5_signed__1_.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 503101): Marathon Nextgen Realty Ltd - 503101 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Marathon Nextgen Realty Limited\nExchange: NSE: MARATHON\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Marathon Nextgen Realty Limited has informed the Exchange about update on Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/MARATHON_19122026181451_MNRL_Regulation_30_7_Intimation_SRTL_Dec_19_2026-v5_signed__1_.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-538895-3f0c4874-2995-4f43-9b78-180e16dd3657",
-      "company": "Mihika Industries Ltd",
-      "ticker": "BSE: 538895",
+      "id": "bse-ann-531049-4d8985d6-6cd0-4ea6-9093-d66d067296be",
+      "company": "Neelkanth Rockminerals Ltd",
+      "ticker": "BSE: 531049",
       "category": "Rights / Preference",
-      "exDate": "2026-12-19",
+      "exDate": "2026-12-20",
       "recordDate": "TBA (See PDF)",
-      "summary": "Mihika Industries Ltd - 538895 - Outcome Of Rights Issue Committee Meeting Held On December 19, 2026",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/7a39dabe-b8c4-4652-9496-253f2769c01d.pdf",
+      "summary": "Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/358dca59-57cf-4d01-b26d-a29ed8c5beec.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "BSE Filing (BSE: 538895): Mihika Industries Ltd - 538895 - Outcome Of Rights Issue Committee Meeting Held On December 19, 2026",
+          "original": "BSE Filing (BSE: 531049): Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue",
           "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Mihika Industries Ltd\nExchange: BSE: 538895\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Mihika Industries Ltd - 538895 - Outcome Of Rights Issue Committee Meeting Held On December 19, 2026\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/7a39dabe-b8c4-4652-9496-253f2769c01d.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-534809-1bccaf75-c2de-44b0-9baf-424c6a85ef41",
-      "company": "PC Jeweller Ltd",
-      "ticker": "BSE: 534809 | NSE: PCJEWELLER",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "PC Jeweller Ltd - 534809 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/PCJEWELLER_19122026174310_intimation.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 534809): PC Jeweller Ltd - 534809 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: PC Jeweller Limited\nExchange: NSE: PCJEWELLER\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: PC Jeweller Limited has informed the Exchange about Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/PCJEWELLER_19122026174310_intimation.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-544609-609323bf-de27-48ac-9c42-7e91465c5dc0",
-      "company": "Physicswallah Ltd",
-      "ticker": "BSE: 544609 | NSE: PWL",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Physicswallah Ltd - 544609 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/NEAPSPW_19122026171450_AcqusitionCVSigned.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544609): Physicswallah Ltd - 544609 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Physicswallah Limited\nExchange: NSE: PWL\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Physicswallah Limited has informed the Exchange about Update on Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/NEAPSPW_19122026171450_AcqusitionCVSigned.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-530305-6e3229a6-b64a-4856-878d-cb27428dcf7d",
-      "company": "Piccadily Agro Industries Ltd",
-      "ticker": "BSE: 530305 | NSE: PICCADIL",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Piccadily Agro Industries Ltd - 530305 - Filing And Acceptance Of First Motion Application Before The Hon''ble NCLT , Chandigarh Bench, In Connection With The Proposed Scheme Of Arrangement And Demerger Of The Ciompany",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/CSPICCADILY_19122026171005_NCEBSENCLT_Filing19122026SIGNED.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 530305): Piccadily Agro Industries Ltd - 530305 - Filing And Acceptance Of First Motion Application Before The Hon''ble NCLT , Chandigarh Bench, In Connection With The Proposed Scheme Of Arrangement And Demerger Of The Ciompany",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Piccadily Agro Industries Limited\nExchange: NSE: PICCADIL\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Piccadily Agro Industries Limited has informed the Exchange about filing and acceptance of First Motion Application before the Hon'ble National Company Law Tribunal, Chandigarh Bench, in connection with the proposed Scheme of Arrangement and D\nOfficial Link: https://nsearchives.nseindia.in/corporate/CSPICCADILY_19122026171005_NCEBSENCLT_Filing19122026SIGNED.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ann-tciexp-106891755",
-      "company": "TCI Express Limited",
-      "ticker": "NSE: TCIEXP",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Updates: TCI Express Limited has informed the Exchange regarding 'Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeover)Regulations, 2011'.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/TCIEXP_19122026121948_StockExchangeIntimation_Takoever.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: TCIEXP): Updates: TCI Express Limited has informed the Exchange regarding 'Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeover)Regulations, 2011'.",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: TCI Express Limited\nExchange: NSE: TCIEXP\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Updates: TCI Express Limited has informed the Exchange regarding 'Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeover)Regulations, 2011'.\nOfficial Link: https://nsearchives.nseindia.in/corporate/TCIEXP_19122026121948_StockExchangeIntimation_Takoever.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "nse-ann-techm-106891709",
-      "company": "Tech Mahindra Limited",
-      "ticker": "NSE: TECHM",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Acquisition: Tech Mahindra Limited has informed the Exchange about Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/TECHM_19122026084445_Pininfarina__SE_Intimation_TenderCompletion_S.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: TECHM): Acquisition: Tech Mahindra Limited has informed the Exchange about Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Tech Mahindra Limited\nExchange: NSE: TECHM\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Tech Mahindra Limited has informed the Exchange about Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/TECHM_19122026084445_Pininfarina__SE_Intimation_TenderCompletion_S.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-544214-2e07c794-2a5e-4d73-be86-6b6f2dafd5ff",
-      "company": "Three M Paper Boards Ltd",
-      "ticker": "BSE: 544214",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Three M Paper Boards Ltd - 544214 - Disclosure In Terms Of Regulation 29(2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/e1370766-0722-40a7-b43d-e9e3bf44d02c.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544214): Three M Paper Boards Ltd - 544214 - Disclosure In Terms Of Regulation 29(2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Three M Paper Boards Ltd\nExchange: BSE: 544214\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Three M Paper Boards Ltd - 544214 - Disclosure In Terms Of Regulation 29(2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/e1370766-0722-40a7-b43d-e9e3bf44d02c.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ann-vincofe-106891911",
-      "company": "Vintage Coffee And Beverages Limited",
-      "ticker": "NSE: VINCOFE",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "General Updates: Vintage Coffee And Beverages Limited has informed the Exchange about allotment of equity shares pursuant to conversion of warrants",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/VINTAGE_19122026172752_outcome.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "NSE Filing (NSE: VINCOFE): General Updates: Vintage Coffee And Beverages Limited has informed the Exchange about allotment of equity shares pursuant to conversion of warrants",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Vintage Coffee And Beverages Limited\nExchange: NSE: VINCOFE\nCategory: Rights / Preference\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Vintage Coffee And Beverages Limited has informed the Exchange about allotment of equity shares pursuant to conversion of warrants\nOfficial Link: https://nsearchives.nseindia.in/corporate/VINTAGE_19122026172752_outcome.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-544258-7ff48961-1a5f-494f-87a4-e2f989e64a68",
-      "company": "Western Carriers (India) Ltd",
-      "ticker": "BSE: 544258",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Western Carriers (India) Ltd - 544258 - Disclosure Under Regulation 29 (2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/2d44bdc9-f155-47e9-b845-d8a5c3619a63.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544258): Western Carriers (India) Ltd - 544258 - Disclosure Under Regulation 29 (2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Western Carriers (India) Ltd\nExchange: BSE: 544258\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Western Carriers (India) Ltd - 544258 - Disclosure Under Regulation 29 (2) Of Securities And Exchange Board Of India (Substantial Acquisition Of Shares And Takeovers) Regulations, 2011\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/2d44bdc9-f155-47e9-b845-d8a5c3619a63.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-533339-0ef79e15-cb2e-4ae6-a724-05e27bffacc2",
-      "company": "ZEN Technologies Ltd",
-      "ticker": "BSE: 533339 | NSE: ZENTEC",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "ZEN Technologies Ltd - 533339 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/ZENTEC_19122026131552_Draft_Outcome_of_Board_Meeting_19-12-2026_F.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 533339): ZEN Technologies Ltd - 533339 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Zen Technologies Limited\nExchange: NSE: ZENTEC\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Zen Technologies Limited has informed the Exchange about Acquisition\nOfficial Link: https://nsearchives.nseindia.in/corporate/ZENTEC_19122026131552_Draft_Outcome_of_Board_Meeting_19-12-2026_F.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-545000-d2f44f10-b065-43db-8a5e-19af9208e28f",
-      "company": "Zetwerk Manufacturing Businesses Ltd",
-      "ticker": "BSE: 545000 | NSE: ZETWERK",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-19",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Zetwerk Manufacturing Businesses Ltd - 545000 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/ZETWERK_19122026170944_BMRegulation30Kadet.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 545000): Zetwerk Manufacturing Businesses Ltd - 545000 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Zetwerk Manufacturing Businesses Limited\nExchange: NSE: ZETWERK\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-19\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Zetwerk Manufacturing Businesses Limited has informed the Exchange about acquisition of additional stake in Kadet Defence Systems Private Limited.\nOfficial Link: https://nsearchives.nseindia.in/corporate/ZETWERK_19122026170944_BMRegulation30Kadet.pdf",
+      "fullFilingDocument": "Company: Neelkanth Rockminerals Ltd\nExchange: BSE: 531049\nCategory: Rights / Preference\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/358dca59-57cf-4d01-b26d-a29ed8c5beec.pdf",
       "source": "BSE"
     },
     {
