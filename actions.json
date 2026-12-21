@@ -1,67 +1,10 @@
 {
-  "updatedAt": "20 Dec 2026, 09:23 PM IST",
-  "lastUpdated": "20 Dec 2026, 09:23 PM IST",
-  "updated_at": "20 Dec 2026, 09:23 PM IST",
-  "last_updated_ist": "20 Dec 2026, 09:23 PM IST",
-  "source_status": "BSE: 6 raw | NSE: 49 raw | Active Unique: 4",
+  "updatedAt": "22 Dec 2026, 01:28 AM IST",
+  "lastUpdated": "22 Dec 2026, 01:28 AM IST",
+  "updated_at": "22 Dec 2026, 01:28 AM IST",
+  "last_updated_ist": "22 Dec 2026, 01:28 AM IST",
+  "source_status": "BSE: 23 raw | NSE: 30 raw | Active Unique: 3",
   "deals": [
-    {
-      "id": "bse-ann-542752-1218799e-e443-4556-9584-e5745277f5de",
-      "company": "Affle 3I Ltd",
-      "ticker": "BSE: 542752 | NSE: AFFLE",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-20",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Affle 3I Ltd - 542752 - Intimation Under Regulation 30 Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015  - Update On Acquisition Of Perion Network Ltd.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/AFFLE_20122026195513_Stock_exchangeintimation_Perion_Withdrawal_Competing_Proposal.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 542752): Affle 3I Ltd - 542752 - Intimation Under Regulation 30 Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015  - Update On Acquisition Of Perion Network Ltd.",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Affle 3i Limited\nExchange: NSE: AFFLE\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Affle 3i Limited has informed the Exchange about Update on acquisition of Perion Network Ltd.\nOfficial Link: https://nsearchives.nseindia.in/corporate/AFFLE_20122026195513_Stock_exchangeintimation_Perion_Withdrawal_Competing_Proposal.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-506122-465082c7-26a7-47f2-be4f-f6356825c602",
-      "company": "Kairosoft AI Solutions Ltd",
-      "ticker": "BSE: 506122",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-20",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Kairosoft AI Solutions Ltd - 506122 - Corporate Action-Outcome of Right issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/78a358da-8c7f-4b90-a637-3f332286d6de.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 506122): Kairosoft AI Solutions Ltd - 506122 - Corporate Action-Outcome of Right issue",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Kairosoft AI Solutions Ltd\nExchange: BSE: 506122\nCategory: Rights / Preference\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: Kairosoft AI Solutions Ltd - 506122 - Board Meeting Outcome for Submission Of Revised Outcome Of Board Meeting - Rectification Of Inadvertent Error In Relevant Dates Of Rights Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/78a358da-8c7f-4b90-a637-3f332286d6de.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-531049-4d8985d6-6cd0-4ea6-9093-d66d067296be",
-      "company": "Neelkanth Rockminerals Ltd",
-      "ticker": "BSE: 531049",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-20",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/358dca59-57cf-4d01-b26d-a29ed8c5beec.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 531049): Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Neelkanth Rockminerals Ltd\nExchange: BSE: 531049\nCategory: Rights / Preference\nEx-Date: 2026-12-20\nRecord / Key Date: TBA (See PDF)\nSummary: Neelkanth Rockminerals Ltd - 531049 - Announcement under Regulation 30 (LODR)-Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/358dca59-57cf-4d01-b26d-a29ed8c5beec.pdf",
-      "source": "BSE"
-    },
     {
       "id": "bse-ca-500530-23Dec2026",
       "company": "Bosch Ltd",
@@ -79,6 +22,44 @@
         }
       ],
       "fullFilingDocument": "Company: Bosch Ltd\nExchange: BSE: BOSCHLTD (500530)\nCategory: Split / Bonus\nEx-Date: 23 Dec 2026\nRecord / Key Date: 23 Dec 2026\nSummary: Bonus issue 3:1 | Ex-Date: 23 Dec 2026 | Record Date: 23 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-513097-24Dec2026",
+      "company": "Shivalik Bimetal Controls Ltd",
+      "ticker": "BSE: SBCL (513097) | NSE: SBCL",
+      "category": "Split / Bonus",
+      "exDate": "24 Dec 2026",
+      "recordDate": "24 Dec 2026",
+      "summary": "Bonus issue 2:1 | Ex-Date: 24 Dec 2026 | Record Date: 24 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: SBCL (513097)): Bonus issue 2:1 | Ex-Date: 24 Dec 2026 | Record Date: 24 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 24 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Shivalik Bimetal Controls Ltd\nExchange: BSE: SBCL (513097)\nCategory: Split / Bonus\nEx-Date: 24 Dec 2026\nRecord / Key Date: 24 Dec 2026\nSummary: Bonus issue 2:1 | Ex-Date: 24 Dec 2026 | Record Date: 24 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-539724-30Dec2026",
+      "company": "Hypersoft Technologies Ltd",
+      "ticker": "BSE: HYPERSOFT (539724)",
+      "category": "Split / Bonus",
+      "exDate": "30 Dec 2026",
+      "recordDate": "30 Dec 2026",
+      "summary": "Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: HYPERSOFT (539724)): Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026",
+          "plain": "Category: Split / Bonus. Key Date: 30 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Hypersoft Technologies Ltd\nExchange: BSE: HYPERSOFT (539724)\nCategory: Split / Bonus\nEx-Date: 30 Dec 2026\nRecord / Key Date: 30 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     }
   ]
