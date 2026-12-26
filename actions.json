@@ -1,236 +1,122 @@
 {
-  "updatedAt": "25 Dec 2026, 10:55 PM IST",
-  "lastUpdated": "25 Dec 2026, 10:55 PM IST",
-  "updated_at": "25 Dec 2026, 10:55 PM IST",
-  "last_updated_ist": "25 Dec 2026, 10:55 PM IST",
-  "source_status": "BSE: 13 raw | NSE: 83 raw | Active Unique: 17",
+  "updatedAt": "26 Dec 2026, 10:12 PM IST",
+  "lastUpdated": "26 Dec 2026, 10:12 PM IST",
+  "updated_at": "26 Dec 2026, 10:12 PM IST",
+  "last_updated_ist": "26 Dec 2026, 10:12 PM IST",
+  "source_status": "BSE: 11 raw | NSE: 55 raw | Active Unique: 11",
   "deals": [
     {
-      "id": "bse-ann-543499-e9eef602-9a1f-4e01-b241-b48da2834d3e",
-      "company": "Achyut Healthcare Ltd",
-      "ticker": "BSE: 543499",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Achyut Healthcare Ltd - 543499 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders ",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/530e4640-19d7-4035-96ce-92183c4a401d.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 543499): Achyut Healthcare Ltd - 543499 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders ",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Achyut Healthcare Ltd\nExchange: BSE: 543499\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Achyut Healthcare Ltd - 543499 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders \nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/530e4640-19d7-4035-96ce-92183c4a401d.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-515055-d57d42af-d73f-4596-a42a-cb145d4668b3",
-      "company": "Anant Raj Ltd-$",
-      "ticker": "BSE: 515055 | NSE: ANANTRAJ",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Anant Raj Ltd-$ - 515055 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/ANANTRAJ_25122026152241_Intimation_BSE_NOC_updated_25122026.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 515055): Anant Raj Ltd-$ - 515055 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Anant Raj Limited\nExchange: NSE: ANANTRAJ\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Scheme of Arrangement: Anant Raj Limited has informed the Exchange about Receipt of Updated No-Objection Letter from BSE Limited in relation to the Composite Scheme of Arrangement amongst Anant Raj Limited, Anant Raj Cloud Private Limited and Ashok Cloud Limit\nOfficial Link: https://nsearchives.nseindia.in/corporate/ANANTRAJ_25122026152241_Intimation_BSE_NOC_updated_25122026.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "nse-ann-bohraind-106898488",
-      "company": "Bohra Industries Limited",
-      "ticker": "NSE: BOHRAIND",
+      "id": "bse-ann-532694-6559abb6-d753-44a1-aad1-345c98f876f6",
+      "company": "Avio Smart Market Stack Ltd",
+      "ticker": "BSE: 532694 | NSE: ASMS",
       "category": "Rights / Preference",
-      "exDate": "2026-12-25",
+      "exDate": "2026-12-26",
       "recordDate": "TBA (See PDF)",
-      "summary": "Forfeiture: BOHRAIND: Bohra Industries Limited has informed the Exchange about Forfeiture of 20,25,002 convertible warrants issued under SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/BOHRAINDUSTRIES_25122026171759_Warrants_Forfeit_Intimation_signed.pdf",
+      "summary": "Avio Smart Market Stack Ltd - 532694 - Corporate Action- Fixed Record Date For Rights Issue",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/BARTRONICS1_26122026163344_ASMS_Intimation_of_Record_date.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "NSE Filing (NSE: BOHRAIND): Forfeiture: BOHRAIND: Bohra Industries Limited has informed the Exchange about Forfeiture of 20,25,002 convertible warrants issued under SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018.",
+          "original": "BSE Filing (BSE: 532694): Avio Smart Market Stack Ltd - 532694 - Corporate Action- Fixed Record Date For Rights Issue",
           "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Bohra Industries Limited\nExchange: NSE: BOHRAIND\nCategory: Rights / Preference\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Forfeiture: BOHRAIND: Bohra Industries Limited has informed the Exchange about Forfeiture of 20,25,002 convertible warrants issued under SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018.\nOfficial Link: https://nsearchives.nseindia.in/corporate/BOHRAINDUSTRIES_25122026171759_Warrants_Forfeit_Intimation_signed.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-519477-bec30603-996f-4b5a-8954-5e6d3e6707fc",
-      "company": "CIAN Agro Industries & Infrastructure Ltd",
-      "ticker": "BSE: 519477",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "CIAN Agro Industries & Infrastructure Ltd - 519477 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/2c17000e-8cb5-43a9-b18f-6feec2f0a117.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 519477): CIAN Agro Industries & Infrastructure Ltd - 519477 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: CIAN Agro Industries & Infrastructure Ltd\nExchange: BSE: 519477\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: CIAN Agro Industries & Infrastructure Ltd - 519477 - Announcement under Regulation 30 (LODR)-Scheme of Arrangement\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/2c17000e-8cb5-43a9-b18f-6feec2f0a117.pdf",
+      "fullFilingDocument": "Company: Avio Smart Market Stack Limited\nExchange: NSE: ASMS\nCategory: Rights / Preference\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Record Date: Avio Smart Market Stack Limited has informed the Exchange that Record date for the purpose of Rights  is 30-Dec-2026.\nOfficial Link: https://nsearchives.nseindia.in/corporate/BARTRONICS1_26122026163344_ASMS_Intimation_of_Record_date.pdf",
       "source": "BSE"
     },
     {
-      "id": "nse-ann-elgirubco-106898291",
-      "company": "Elgi Rubber Company Limited",
-      "ticker": "NSE: ELGIRUBCO",
+      "id": "bse-ann-530655-c94fc799-5202-4d87-a28e-e4425993d670",
+      "company": "Goodluck India Ltd",
+      "ticker": "BSE: 530655",
       "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
+      "exDate": "2026-12-26",
       "recordDate": "TBA (See PDF)",
-      "summary": "Acquisition: Elgi Rubber Company Limited has informed the Exchange about conversion of the outstanding loans into equity shares of Elgi Rubber Company Holdings B.V., the Netherlands, a wholly owned subsidiary",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/ELGIRUBCO_25122026134038_ELGIRUBCO_BM_Outcome_25122026.pdf",
+      "summary": "Goodluck India Ltd - 530655 - Board Meeting Intimation for To Consider And Approve Scheme Of Amalgamation",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5769668-f083-4eca-bd65-0d2e18e76535.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "NSE Filing (NSE: ELGIRUBCO): Acquisition: Elgi Rubber Company Limited has informed the Exchange about conversion of the outstanding loans into equity shares of Elgi Rubber Company Holdings B.V., the Netherlands, a wholly owned subsidiary",
+          "original": "BSE Filing (BSE: 530655): Goodluck India Ltd - 530655 - Board Meeting Intimation for To Consider And Approve Scheme Of Amalgamation",
           "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Elgi Rubber Company Limited\nExchange: NSE: ELGIRUBCO\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Elgi Rubber Company Limited has informed the Exchange about conversion of the outstanding loans into equity shares of Elgi Rubber Company Holdings B.V., the Netherlands, a wholly owned subsidiary\nOfficial Link: https://nsearchives.nseindia.in/corporate/ELGIRUBCO_25122026134038_ELGIRUBCO_BM_Outcome_25122026.pdf",
-      "source": "NSE"
+      "fullFilingDocument": "Company: Goodluck India Ltd\nExchange: BSE: 530655\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Goodluck India Ltd - 530655 - Board Meeting Intimation for To Consider And Approve Scheme Of Amalgamation\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5769668-f083-4eca-bd65-0d2e18e76535.pdf",
+      "source": "BSE"
     },
     {
-      "id": "nse-ann-healthx-106898119",
-      "company": "Health X Platform Limited",
-      "ticker": "NSE: HEALTHX",
+      "id": "bse-ann-530443-ff814dbe-1ca1-479b-af9b-d2db39f2ce21",
+      "company": "Kiran Syntex Ltd",
+      "ticker": "BSE: 530443",
       "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
+      "exDate": "2026-12-26",
       "recordDate": "TBA (See PDF)",
-      "summary": "General Updates: Health X Platform Limited has informed the Exchange about Disclosure under Regulation 30 read with Schedule III of SEBI LODR Regulations   Intimation regarding receipt of Observation Letters from BSE Limited and National Stock Exchange of Indi",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/SASTASUNDR_25122026015240_Reg30IntimationStockExchangeNOC_Signed.pdf",
+      "summary": "Kiran Syntex Ltd - 530443 - Board Meeting Intimation for Considering The Scheme Of Merger Between Kiran Syntex Limited (Transferee Company) And Gujarat Kiran Polytex Limited (Transferor Company).",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/4eae3d60-5b9c-4842-9082-840e6bf00995.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "NSE Filing (NSE: HEALTHX): General Updates: Health X Platform Limited has informed the Exchange about Disclosure under Regulation 30 read with Schedule III of SEBI LODR Regulations   Intimation regarding receipt of Observation Letters from BSE Limited and National Stock Exchange of Indi",
+          "original": "BSE Filing (BSE: 530443): Kiran Syntex Ltd - 530443 - Board Meeting Intimation for Considering The Scheme Of Merger Between Kiran Syntex Limited (Transferee Company) And Gujarat Kiran Polytex Limited (Transferor Company).",
           "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Health X Platform Limited\nExchange: NSE: HEALTHX\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Health X Platform Limited has informed the Exchange about Disclosure under Regulation 30 read with Schedule III of SEBI LODR Regulations   Intimation regarding receipt of Observation Letters from BSE Limited and National Stock Exchange of Indi\nOfficial Link: https://nsearchives.nseindia.in/corporate/SASTASUNDR_25122026015240_Reg30IntimationStockExchangeNOC_Signed.pdf",
-      "source": "NSE"
+      "fullFilingDocument": "Company: Kiran Syntex Ltd\nExchange: BSE: 530443\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Kiran Syntex Ltd - 530443 - Board Meeting Intimation for Considering The Scheme Of Merger Between Kiran Syntex Limited (Transferee Company) And Gujarat Kiran Polytex Limited (Transferor Company).\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/4eae3d60-5b9c-4842-9082-840e6bf00995.pdf",
+      "source": "BSE"
     },
     {
-      "id": "nse-ann-mgel-106898312",
-      "company": "Mangalam Global Enterprise Limited",
-      "ticker": "NSE: MGEL",
+      "id": "bse-ann-544008-7322ab68-6d87-4e3f-9c0d-98d5eb76dfa4",
+      "company": "Max Estates Ltd",
+      "ticker": "BSE: 544008 | NSE: MAXESTATES",
+      "category": "Demerger / Spin-off",
+      "exDate": "2026-12-26",
+      "recordDate": "TBA (See PDF)",
+      "summary": "Max Estates Ltd - 544008 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/MEL_26122026210256_MEL_Intimation_Incorporation_Habitat_and_Spaces_26122026.pdf",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: 544008): Max Estates Ltd - 544008 - Announcement under Regulation 30 (LODR)-Updates on Acquisition",
+          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Max Estates Limited\nExchange: NSE: MAXESTATES\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Acquisition: Max Estates Limited has informed the Exchange about Incorporation of two wholly owned subsidiaries.\nOfficial Link: https://nsearchives.nseindia.in/corporate/MEL_26122026210256_MEL_Intimation_Incorporation_Habitat_and_Spaces_26122026.pdf",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ann-544750-f521d891-b806-45db-999b-45913bf02999",
+      "company": "Om Power Transmission Ltd",
+      "ticker": "BSE: 544750",
+      "category": "Demerger / Spin-off",
+      "exDate": "2026-12-26",
+      "recordDate": "TBA (See PDF)",
+      "summary": "Om Power Transmission Ltd - 544750 - Intimation Under Regulation 30 Of The Securities And Exchange Board Of India (Listing Obligations And Disclosure Requirements) Regulations, 2015 - Acquisition Of The Balance Equity Shares Of OPTL Green Energy Private Limite",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/ca89edb8-0b4a-49ad-9e39-7a917478eb16.pdf",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: 544750): Om Power Transmission Ltd - 544750 - Intimation Under Regulation 30 Of The Securities And Exchange Board Of India (Listing Obligations And Disclosure Requirements) Regulations, 2015 - Acquisition Of The Balance Equity Shares Of OPTL Green Energy Private Limite",
+          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Om Power Transmission Ltd\nExchange: BSE: 544750\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Om Power Transmission Ltd - 544750 - Intimation Under Regulation 30 Of The Securities And Exchange Board Of India (Listing Obligations And Disclosure Requirements) Regulations, 2015 - Acquisition Of The Balance Equity Shares Of OPTL Green Energy Private Limite\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/ca89edb8-0b4a-49ad-9e39-7a917478eb16.pdf",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ann-530025-d65fdc66-118f-451a-92eb-68b1f01d62b2",
+      "company": "Samyak International Ltd",
+      "ticker": "BSE: 530025",
       "category": "Rights / Preference",
-      "exDate": "2026-12-25",
+      "exDate": "2026-12-26",
       "recordDate": "TBA (See PDF)",
-      "summary": "General Updates: Mangalam Global Enterprise Limited has informed the Exchange about the receipt of in-principle approvals for the preferential issue of 3,00,00,000 (Three Crore) convertible warrants.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://nsearchives.nseindia.in/corporate/MGEL_25122026141702_MGEL_Disclosure_InPrinciple_Approval_Signed.pdf",
+      "summary": "Samyak International Ltd - 530025 - Announcement under Regulation 30 (LODR)-Preferential Issue",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/7c715969-be73-41cc-bc98-6dec6b4aa08a.pdf",
       "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
       "clauses": [
         {
-          "original": "NSE Filing (NSE: MGEL): General Updates: Mangalam Global Enterprise Limited has informed the Exchange about the receipt of in-principle approvals for the preferential issue of 3,00,00,000 (Three Crore) convertible warrants.",
+          "original": "BSE Filing (BSE: 530025): Samyak International Ltd - 530025 - Announcement under Regulation 30 (LODR)-Preferential Issue",
           "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
         }
       ],
-      "fullFilingDocument": "Company: Mangalam Global Enterprise Limited\nExchange: NSE: MGEL\nCategory: Rights / Preference\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: General Updates: Mangalam Global Enterprise Limited has informed the Exchange about the receipt of in-principle approvals for the preferential issue of 3,00,00,000 (Three Crore) convertible warrants.\nOfficial Link: https://nsearchives.nseindia.in/corporate/MGEL_25122026141702_MGEL_Disclosure_InPrinciple_Approval_Signed.pdf",
-      "source": "NSE"
-    },
-    {
-      "id": "bse-ann-544607-6fca5103-ca08-4888-9aa0-a9c40fd6f128",
-      "company": "Shining Tools Ltd",
-      "ticker": "BSE: 544607",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Shining Tools Ltd - 544607 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/8cb5207e-c087-4739-a95d-561f21011229.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544607): Shining Tools Ltd - 544607 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Shining Tools Ltd\nExchange: BSE: 544607\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Shining Tools Ltd - 544607 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/8cb5207e-c087-4739-a95d-561f21011229.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-544582-a83f7145-e50a-498a-9c26-91b885a61d0b",
-      "company": "Shlokka Dyes Ltd",
-      "ticker": "BSE: 544582",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Shlokka Dyes Ltd - 544582 - Board Meeting Outcome for Allotment Of 27,00,000 (Twenty-Seven Lakhs) Equity Shares Of The Company At Issue Price Of Rupees 35/- Each Including Premium Of Rupees 25/- Each On Preferential Basis To Non-Promoter Allottees.",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/ae0d0de0-acec-4b7f-94e9-10046b5363f5.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 544582): Shlokka Dyes Ltd - 544582 - Board Meeting Outcome for Allotment Of 27,00,000 (Twenty-Seven Lakhs) Equity Shares Of The Company At Issue Price Of Rupees 35/- Each Including Premium Of Rupees 25/- Each On Preferential Basis To Non-Promoter Allottees.",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Shlokka Dyes Ltd\nExchange: BSE: 544582\nCategory: Rights / Preference\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Shlokka Dyes Ltd - 544582 - Board Meeting Outcome for Allotment Of 27,00,000 (Twenty-Seven Lakhs) Equity Shares Of The Company At Issue Price Of Rupees 35/- Each Including Premium Of Rupees 25/- Each On Preferential Basis To Non-Promoter Allottees.\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/ae0d0de0-acec-4b7f-94e9-10046b5363f5.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-534755-261e0ff6-d6aa-4334-bf17-39564373ab77",
-      "company": "Trio Mercantile & Trading Ltd",
-      "ticker": "BSE: 534755",
-      "category": "Rights / Preference",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/c8112eee-eefb-41a3-8ea6-7de7e2ebc48c.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 534755): Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Preferential Issue",
-          "plain": "Category: Rights / Preference. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Trio Mercantile & Trading Ltd\nExchange: BSE: 534755\nCategory: Rights / Preference\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/c8112eee-eefb-41a3-8ea6-7de7e2ebc48c.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-534755-7563cd21-3628-45c3-bfd2-a046f59622b8",
-      "company": "Trio Mercantile & Trading Ltd",
-      "ticker": "BSE: 534755",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Acquisition",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/9fe4029c-a9a4-46b6-a70b-3e5880df01d1.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 534755): Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Acquisition",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Trio Mercantile & Trading Ltd\nExchange: BSE: 534755\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Trio Mercantile & Trading Ltd - 534755 - Announcement under Regulation 30 (LODR)-Acquisition\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/9fe4029c-a9a4-46b6-a70b-3e5880df01d1.pdf",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ann-530665-d36105ed-2dae-4d7c-b2be-6f4d062ec38c",
-      "company": "Zenith Healthcare Ltd",
-      "ticker": "BSE: 530665",
-      "category": "Demerger / Spin-off",
-      "exDate": "2026-12-25",
-      "recordDate": "TBA (See PDF)",
-      "summary": "Zenith Healthcare Ltd - 530665 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders ",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/645a0042-6ba2-460f-b210-b562eb68cc0c.pdf",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: 530665): Zenith Healthcare Ltd - 530665 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders ",
-          "plain": "Category: Demerger / Spin-off. Key Date: TBA (See PDF). Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Zenith Healthcare Ltd\nExchange: BSE: 530665\nCategory: Demerger / Spin-off\nEx-Date: 2026-12-25\nRecord / Key Date: TBA (See PDF)\nSummary: Zenith Healthcare Ltd - 530665 - Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareholders \nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/645a0042-6ba2-460f-b210-b562eb68cc0c.pdf",
+      "fullFilingDocument": "Company: Samyak International Ltd\nExchange: BSE: 530025\nCategory: Rights / Preference\nEx-Date: 2026-12-26\nRecord / Key Date: TBA (See PDF)\nSummary: Samyak International Ltd - 530025 - Announcement under Regulation 30 (LODR)-Preferential Issue\nOfficial Link: https://www.bseindia.com/xml-data/corpfiling/AttachLive/7c715969-be73-41cc-bc98-6dec6b4aa08a.pdf",
       "source": "BSE"
     },
     {
