@@ -1,14 +1,14 @@
 {
-  "updatedAt": "27 Dec 2026, 10:39 PM IST",
-  "lastUpdated": "27 Dec 2026, 10:39 PM IST",
-  "updated_at": "27 Dec 2026, 10:39 PM IST",
-  "last_updated_ist": "27 Dec 2026, 10:39 PM IST",
-  "source_status": "BSE: 5 raw | NSE: 8 raw | Active Unique: 5",
+  "updatedAt": "29 Dec 2026, 02:43 AM IST",
+  "lastUpdated": "29 Dec 2026, 02:43 AM IST",
+  "updated_at": "29 Dec 2026, 02:43 AM IST",
+  "last_updated_ist": "29 Dec 2026, 02:43 AM IST",
+  "source_status": "BSE: 11 raw | NSE: 26 raw | Active Unique: 5",
   "deals": [
     {
       "id": "bse-ca-544780-29Dec2026",
       "company": "Vedanta Aluminium Metal Ltd",
-      "ticker": "BSE: VAML (544780)",
+      "ticker": "BSE: VAML (544780) | NSE: VAML",
       "category": "Buyback / OFS / Delisting",
       "exDate": "29 Dec 2026",
       "recordDate": "29 Dec 2026",
@@ -22,6 +22,25 @@
         }
       ],
       "fullFilingDocument": "Company: Vedanta Aluminium Metal Ltd\nExchange: BSE: VAML (544780)\nCategory: Buyback / OFS / Delisting\nEx-Date: 29 Dec 2026\nRecord / Key Date: 29 Dec 2026\nSummary: Buy Back of Shares | Ex-Date: 29 Dec 2026 | Record Date: 29 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
+      "source": "BSE"
+    },
+    {
+      "id": "bse-ca-532694-30Dec2026",
+      "company": "Avio Smart Market Stack Ltd",
+      "ticker": "BSE: ASMS (532694)",
+      "category": "Rights / Preference",
+      "exDate": "30 Dec 2026",
+      "recordDate": "30 Dec 2026",
+      "summary": "Right Issue of Equity Shares | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026",
+      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
+      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
+      "clauses": [
+        {
+          "original": "BSE Filing (BSE: ASMS (532694)): Right Issue of Equity Shares | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026",
+          "plain": "Category: Rights / Preference. Key Date: 30 Dec 2026. Open the official filing link to read signed terms."
+        }
+      ],
+      "fullFilingDocument": "Company: Avio Smart Market Stack Ltd\nExchange: BSE: ASMS (532694)\nCategory: Rights / Preference\nEx-Date: 30 Dec 2026\nRecord / Key Date: 30 Dec 2026\nSummary: Right Issue of Equity Shares | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
@@ -41,25 +60,6 @@
         }
       ],
       "fullFilingDocument": "Company: Hypersoft Technologies Ltd\nExchange: BSE: HYPERSOFT (539724)\nCategory: Split / Bonus\nEx-Date: 30 Dec 2026\nRecord / Key Date: 30 Dec 2026\nSummary: Stock  Split From Rs.10/- to Rs.2/- | Ex-Date: 30 Dec 2026 | Record Date: 30 Dec 2026\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
-      "source": "BSE"
-    },
-    {
-      "id": "bse-ca-532694-07Jan2027",
-      "company": "Avio Smart Market Stack Ltd",
-      "ticker": "BSE: ASMS (532694)",
-      "category": "Rights / Preference",
-      "exDate": "07 Jan 2027",
-      "recordDate": "07 Jan 2027",
-      "summary": "Right Issue of Equity Shares | Ex-Date: 07 Jan 2027 | Record Date: 07 Jan 2027",
-      "playbook": "Verify official exchange terms, T+1 cut-off, and eligibility in the filing link: https://www.bseindia.com/corporates/corporate_act",
-      "watchlist": "Confirm final dates, pricing, and regulatory approvals directly on BSE/NSE before acting.",
-      "clauses": [
-        {
-          "original": "BSE Filing (BSE: ASMS (532694)): Right Issue of Equity Shares | Ex-Date: 07 Jan 2027 | Record Date: 07 Jan 2027",
-          "plain": "Category: Rights / Preference. Key Date: 07 Jan 2027. Open the official filing link to read signed terms."
-        }
-      ],
-      "fullFilingDocument": "Company: Avio Smart Market Stack Ltd\nExchange: BSE: ASMS (532694)\nCategory: Rights / Preference\nEx-Date: 07 Jan 2027\nRecord / Key Date: 07 Jan 2027\nSummary: Right Issue of Equity Shares | Ex-Date: 07 Jan 2027 | Record Date: 07 Jan 2027\nOfficial Link: https://www.bseindia.com/corporates/corporate_act",
       "source": "BSE"
     },
     {
